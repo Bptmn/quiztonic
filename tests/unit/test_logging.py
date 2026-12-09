@@ -1,6 +1,5 @@
 import io
 import json
-from collections.abc import Iterator
 from typing import Any
 
 import pytest
@@ -12,13 +11,6 @@ from quiztonic.observability.logging import configure_logging
 class _Terminal(io.StringIO):
     def isatty(self) -> bool:
         return True
-
-
-@pytest.fixture(autouse=True)
-def _restore_structlog() -> Iterator[None]:
-    saved = structlog.get_config()
-    yield
-    structlog.configure(**saved)
 
 
 def _log_once(stream: io.StringIO, monkeypatch: pytest.MonkeyPatch, **kwargs: Any) -> str:
@@ -42,7 +34,7 @@ def test_auto_renders_for_humans_on_a_terminal(monkeypatch: pytest.MonkeyPatch) 
 
 
 def test_console_format_is_forced_without_a_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
-    # start_demo.sh writes the logs to a file it streams to the terminal.
+    # start.sh writes the logs to a file it streams to the terminal.
     monkeypatch.delenv("NO_COLOR", raising=False)
     out = _log_once(io.StringIO(), monkeypatch, log_format="console")
     assert "demo_event" in out and not out.startswith("{") and "\x1b[" in out

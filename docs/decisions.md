@@ -4,13 +4,13 @@ The lasting choices still in force, each with its reason and the alternatives se
 
 Identifiers are stable and cited from code, tests and reports:
 
-- **`D-n`**: product decisions (formerly [product §11](product.md#11-decisions-and-trade-offs));
-- **`C-n`**: design choices (formerly [decisions](decisions.md));
+- **`Dn`** (D1, D2…): product decisions (formerly [product §11](product.md#11-decisions-and-trade-offs));
+- **`C-n`**: design choices (formerly DESIGN §22);
 - repository decisions have no number: they are headings in the first section.
 
-On a branch, a new design choice is written `C-60`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
+On a branch, a new design choice is written `C-new`; it gets its number in the last commit, after merging the base branch, since parallel branches would otherwise take the same number.
 
-Each `D-n` and `C-n` entry gives the date it was decided and, when it changed later, the date of its last change; then the decision, the alternatives set aside and the reason (and, for `D-n`, the trade-off accepted). Section references of the former PRD and DESIGN point to the topic pages listed in [index.md](index.md).
+Each `Dn` and `C-n` entry gives the date it was decided and, when it changed later, the date of its last change; then the decision, the alternatives set aside and the reason (and, for `Dn`, the trade-off accepted). Section references of the former PRD and DESIGN point to the topic pages listed in [index.md](index.md).
 
 ## Repository and way of working
 
@@ -32,7 +32,7 @@ Code, comments, tests, commit messages and every document in the repository are 
 
 - **A guide for people, exhaustive pages for agents.** [`docs/README.md`](README.md) is the page a person reads, short sections with links; the reference pages keep every detail, because the agents that work on the project do better with the many details a classic developer documentation leaves out. [`docs/index.md`](index.md) is the agents' map, which `AGENTS.md` sends them to first.
 - **Each fact on one page,** linked from the others: facts written twice drift apart.
-- **Topic pages rather than two large documents.** The former PRD and DESIGN, over 1,700 lines together, are split into one page per part, so that a task opens only what it needs. Identifiers (`F-n`, `N-n`, `D-n`, `C-n`, `Q-n`) stay as they are.
+- **Topic pages rather than two large documents.** The former PRD and DESIGN, over 1,700 lines together, are split into one page per part, so that a task opens only what it needs. Identifiers (`F-n`, `N-n`, `Dn`, `C-n`, `Q-n`) stay as they are.
 - **The README presents the project, not its author:** what it does, how it works, how quality is measured with its weak points, how to run it, how it is secured.
 
 ### Rules for agents in the repository, generic
@@ -47,7 +47,7 @@ Agent sessions share only what is committed, so the working rules live in `AGENT
 
 Quality decisions (prompts, models, verifier, generation settings) rest on the frozen quality bench, with the cheapest measurement first (replays of stored questions, then a `smoke` run, then `dev`), a decision rule written before the run, and a report with a status line for each conclusion. Paid runs state their estimated cost first.
 
-## Product decisions (`D-n`)
+## Product decisions (`Dn`)
 
 ### D1 — Synchronous API, a single JSON response, no streaming
 
@@ -81,6 +81,8 @@ One-shot use, no persistence: the passage index lives in memory and belongs to a
 **Trade-off accepted:**
 - The initial requirement of a "persistent vector store" is dropped.
 - The document is ingested again (and OCRed again) on every request: the cost is measured, and a cache can be considered through F-34.
+
+**Scope:** D2 covers the document, its passages and embeddings. Delivered quizzes are kept for their owner by the quiz memory (F-42, C-66), which stores no document text beyond the quotes.
 
 ### D3 — Generation from a coverage plan; similarity search serves verification
 
@@ -128,15 +130,15 @@ LangSmith is used for observability and evaluation.
 
 ### D6 — Static API keys from the environment, rate and concurrency limits
 
-*Decided 2026-10-21.*
+*Decided 2026-10-21; limits deferred 2026-12-07.*
 
-Static API keys come from the environment, with rate and concurrency limits.
+Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([OPEN_SOURCE.md](OPEN_SOURCE.md) §5, [status.md](status.md)).
 
 **Alternatives set aside:** keys issued by an admin with a dollar budget per key; open sign-up.
 
 **Why:** simplicity; no database needed.
 
-**Trade-off accepted:** no budget per client key: financial protection rests on the credit limit of the OpenRouter key and on the rate limits (N-25).
+**Trade-off accepted:** no budget per client key: financial protection rests on the credit limit of the OpenRouter key (N-25), and, once a shared instance exists, on the rate limits it will need.
 
 ### D7 — A verifier from another family than the generator, and a blind solver from a third
 
@@ -161,6 +163,8 @@ No UI in v1, but a core ready for a UI (F-12).
 **Alternatives set aside:** a static page; Streamlit or Gradio.
 
 **Why:** the target user is a developer; a UI will come later, on any technology.
+
+**Revisited by C-67 (2026-12-09):** the `/demo` page is now the product's interface, a React app shipped prebuilt; the API stays the product's core and contract.
 
 **Trade-off accepted:** less telling for a non-technical audience, offset by the README and the traces.
 
@@ -1273,6 +1277,47 @@ Review mode on the test page ([api.md](api.md)):
 - Pre-filling the verdicts limits clicks to disagreements; not pre-filling the perceived difficulty and hiding the level until the answers are shown avoids anchoring the judgement.
 - The documents are personal: no Git, no Docker, no logs, no versioned reports.
 
+#### C-62 — The client key is checked before the body; a quiz stops when its client leaves
+
+*Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
+
+- A pure ASGI middleware (`ApiKeyGateMiddleware`) answers the 401 problem to a `POST` on a protected route without a valid key, before the body is read. The `require_api_key` dependency stays: it gives the route the key identifier and declares the scheme in OpenAPI.
+- The quiz routes run the generation beside a watcher of `receive`. When the server reports `http.disconnect` before the answer, the generation is cancelled and the access log records 499.
+
+**Alternatives set aside:**
+
+- Reading the body by hand inside the routes, after the dependency: it would change the OpenAPI contract (no declared `file` and `options` fields).
+- Polling `request.is_disconnected()`: a delay between polls, and one more loop per request.
+- Keeping the generation running for a client that left: it pays model calls, up to the 120 s deadline, for nobody.
+
+**Why:** FastAPI parses a JSON or multipart body before resolving any dependency, so an unauthenticated client could make the server receive and parse up to the upload cap (about 21 MiB). Starlette does not cancel a route whose client left. Both cost money or resources for no one, and neither changes the contract a client sees.
+
+#### C-66 — The quiz memory: delivered quizzes in one SQLite file, per client key, never the document
+
+*Decided 2026-12-09 by the maintainer (option "SQLite, standard library" of three proposed).*
+
+- Every delivered quiz is stored, with its attempts, so that its owner can list it, review it, retake it and delete it (F-42, [api.md](api.md#quiz-memory)). The `/demo` page shows them in "My quizzes".
+- One SQLite file, through Python's own `sqlite3`: no new dependency. `storage/quizzes.py` (`QuizStore`) opens one connection per operation in a worker thread; the schema version is `PRAGMA user_version`, with hand-written migrations.
+- A row holds the API response as JSON (`QuizResult`) plus the columns a list needs; attempts are a second table, scored by the server against the right answers.
+- The owner is the client key's identifier. Scope `key` (default): a key sees only its own quizzes, another key's answers 404 as a missing one. Scope `instance`: every key sees the whole memory, for `./start.sh`, whose key changes at every run. No user accounts.
+- Kept: the response (its quotes included) and a title (file name, address or first line of a pasted text). Never kept: the document, its passages, its embeddings, the uploaded file.
+- Retention 90 days and 500 quizzes per scope by default; purged at startup and at every new quiz; `secure_delete` on; file `0600`, folder `0700`. The memory can be turned off.
+- The API stores the quiz after generation (`api/routes.py`); `service` and the graph know nothing of it, so measurement commands never write to it. A quiz that cannot be stored is still delivered, with `id: null`.
+
+**Alternatives set aside:**
+
+- SQLAlchemy or SQLModel with Alembic: automatic migrations and an easier move to Postgres, for two or three dependencies and more code than two tables need.
+- Postgres (Supabase, Dokploy): a server to run beside the API and for every tester, while the instance is local and single-user (Q-1 set aside).
+- Normalized tables for questions and options: nothing queries inside a quiz; the JSON is the response the client already knows, read back whole.
+- Keeping the source text, to regenerate or re-read later: personal documents on disk, against D2 and the privacy promise; the quotes are enough to review a quiz.
+- Quizzes kept in the browser (`localStorage`): lost with the browser's data, invisible to an API client, and the API is the product.
+
+**Why:**
+
+- The maintainer asked for quizzes saved in a database and available in the interface to review and retake.
+- A single file needs no server, works offline for testers and in the Docker volume, and is backed up by a copy. The store is the only module that knows SQL: moving to Postgres later replaces one module.
+- Scoring on the server keeps attempts consistent with the stored right answers, whatever the client.
+
 ### Measurement
 
 #### C-19 — Compare series of 3 runs (`--repeat 3`) on the cost per delivered question
@@ -1336,7 +1381,7 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
 - **Published:** only the exact key and faithfulness are published as measurements (`CALIBRATED_JUDGE`, [quality-bench.md](quality-bench.md)).
 
 **Alternatives set aside:**
-- The reference's strict rule for the exact key (`../evals/datasets/bench-v1/components/verifier/GUIDE.md` §7).
+- The strict rule of C-26 for the exact key (any undeterminable option rejects the question).
 - Effort `low`.
 - Changing the judge model.
 - Measuring on the reference's own defects only.
@@ -1442,7 +1487,7 @@ Calibration of the evaluation judge (N-3): `evals/bench/judge_calibration.py`, c
   - the **quality bench** (`quiztonic quality`, `make quality-*`): bench-v1 generates quizzes and measures them;
   - the **reading bench** (`make reading-*`, `quiztonic reading check`): how files are read, without a model.
 - The `mini`, `fiction` and `long` suites, `quiztonic eval` and `quiztonic benchmark` are retired.
-- The old command names stay for one version as deprecated aliases (`make eval` runs `quality-smoke`; `quiztonic eval` and `benchmark` say where to go).
+- The old command names stayed for a while as deprecated aliases; they were removed on 2026-12-08 (whole-project review).
 
 **Alternatives set aside:**
 - Keep the suites for quick checks.
@@ -1527,3 +1572,125 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 
 - The audit of the generation rules found the form cues (length, stem echo, absolutes, balanced halves) and "plausible to a non-reader" covered, but nothing on the domain-knowledge share of guessable questions (about a third, [research/guessability.md](research/guessability.md) §3.4) or on distractors that general knowledge refutes.
 - D15 does not require questions unique to the document, so the rule stays a lever to measure, not a product change.
+
+#### C-63 — The test page: one card at a time, and typefaces served by the API
+
+*Decided 2026-12-09.*
+
+The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much as a test bench:
+
+- Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time (once checked, a **See the quotes** button unfolds the cited passage and the explanation; review mode shows them open), then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
+- The look ("Carnet": light, flash cards, hard shadows) uses two typefaces under the SIL Open Font License, Bricolage Grotesque and Literata, kept in `api/static/fonts/` (latin subset, about 140 KB) and served by `GET /demo/fonts/{name}` from an allow-list, cached a week.
+- Review mode (C-49) keeps its data, draft and route; its controls appear on each card once checked, and the save button sits on the results page.
+
+**Alternatives set aside:**
+
+- Google Fonts or another CDN: a third party sees each visit, the page stops working offline, and a strict CSP would have to allow that host.
+- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project (revisited by C-67: the page became a React app, built once and shipped prebuilt).
+- System fonts only: works, but the page is the portfolio's first impression.
+- The whole quiz on one page: long multi-answer questions and their quotes made it a wall of text; one card keeps the focus and the quote next to its answer.
+
+**Why:**
+
+- The API answers once, at the end, so the waiting screen shows time, not invented progress; its steps describe the work.
+- Same-origin fonts keep the page self-contained (`tests/api/test_demo.py`) and compatible with a `'self'`-only CSP.
+
+#### C-64 — `start.sh` runs the app as a user gets it; review and reload are options
+
+*Decided 2026-12-09.*
+
+`./start.sh` (and `make demo`) starts QuizTonic the way a user meets it:
+
+- no review mode: the script clears `QUIZTONIC_DEMO__REVIEW_DIR` for its server unless `--review` is given;
+- no reload on code changes, unless `--dev`;
+- the page opens with its session key and shows no key box; a refused key there means the session stopped, and the page says to run `./start.sh` again;
+- the terminal speaks of the app and its activity, not of keys or uvicorn.
+
+**Alternatives set aside:**
+
+- Review mode on by default, `--no-review` to turn it off: every visitor met a tool for the maintainer's judgements.
+- A separate script for the maintainer: two scripts to keep in step for one flag.
+
+**Why:**
+
+- The page is the portfolio demo: a first visit should look like a finished product.
+- Review mode copies each document to disk (C-49): an explicit choice, not a default.
+- Reload restarts the server, and so revokes its key, on every edit of `src/`: useful for development only.
+
+#### C-65 — A landing page as a static site on GitHub Pages
+
+*Decided 2026-12-09.*
+
+The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main` or `feat/mvp`; the job is skipped while the repository is private.
+
+- It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
+- It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
+- No script and nothing loaded from another site; the figures are those of the README and its reports.
+
+**Alternatives set aside:**
+
+- Serving it from the API at `/`: every self-hosted copy would show a presentation page instead of the tool.
+- A subdomain on the maintainer's own server: a server to run for a static page.
+
+**Why:**
+
+- Free, with no server, versioned and reviewed like the code.
+- One file is enough to edit by hand.
+
+
+#### C-67 — The `/demo` app in React, built once and shipped prebuilt
+
+*Decided 2026-12-09 by the maintainer, revisiting D8 and C-63's "no front-end framework".*
+
+The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#demo-page), [development.md](development.md#web-app)):
+
+- **Stack:** React and TypeScript, built by Vite, in `web/`. Runtime dependencies: `react` and `react-dom` only; no UI kit and no router library (five addresses, a few lines in `web/src/lib/router.ts`). The API types are generated from the OpenAPI snapshot (openapi-typescript), the calls use the browser's `fetch`.
+- **Shipped prebuilt:** the build goes into `src/quiztonic/api/static/app/` and is committed. Users still run `./start.sh` with uv only, and the Docker image has no Node; Node is needed only to change the app. CI rebuilds it and fails if the committed build, or the generated client, differs from the source.
+- **Screens with addresses:** new quiz `/demo`, quiz `/demo/play`, results `/demo/results`, "My quizzes" `/demo/quizzes` (the library, from the header) and a kept quiz `/demo/quizzes/{id}`; the server sends the same page on each. Back, reload and links work.
+- **What "presentable" adds:** an empty "My quizzes" that invites to make a first quiz, loading placeholders, errors that say what to do, a phone layout (full-width card and actions), a keyboard (letters pick, Enter checks and moves on, arrows move between cards), a skip link, visible focus, reduced motion respected. A strict Content-Security-Policy (`'self'` only, no inline script).
+- **Kept from C-63 and C-49:** the Carnet style and its two typefaces (shared with `site/`), one card at a time with folded quotes, the waiting screen, the report in plain words, review mode and its draft, and the `#key=` hand-off from `start.sh`.
+
+**Alternatives set aside:**
+
+- Keeping the single hand-written HTML file: 1,500 lines of DOM code that grew with each view; every new screen made it harder to change safely, and nothing typed its contract with the API.
+- Building the app at install or at start (`start.sh` runs `npm`): Node for every user and every tester, a network step at start, and a build that can differ from the reviewed one.
+- A UI kit (MUI, Chakra, shadcn) or a CSS framework: the Carnet style is already written and shared with the landing page; a kit would bring its own look and weight.
+- A router library, a state library or a data-fetching library: five screens and one state object do not need them.
+- Next.js or another server framework: a Node server beside FastAPI, while a static build served by the API is enough.
+
+**Why:**
+
+- The maintainer wants the interface to be presentable as a product (2026-12-09), for the portfolio and the testers.
+- Components, types generated from the contract and tests in the browser's terms make the interface changeable without fear, while users keep the one-command start.
+- A committed, reproducible build keeps the Python package self-contained: what was reviewed is what runs.
+
+**Trade-off accepted:** a second toolchain (Node, npm) for contributors who change the interface, a CI job, and about 85 KB of compressed script for a page that was 0 KB of library before.
+
+#### C-68 — Secrets in `.env`, settings in an optional `quiztonic.toml`, defaults in the code
+
+*Decided 2026-12-09 by the maintainer.*
+
+`src/quiztonic/config.py` is the one place for defaults; users write only what differs ([configuration.md](configuration.md#secrets-and-settings)):
+
+- **`.env` holds the secrets only:** the OpenRouter key, the client key hashes and the LangSmith variables. `.env.example` lists them and nothing else; `start.sh` writes a `.env` with the pasted key only.
+- **An optional `quiztonic.toml`** holds the settings someone changes: top-level names, then one table per group (`[models]`, `[generation]`, …). Absent by default, ignored by git and Docker, mounted read-only in Compose when wanted; `QUIZTONIC_CONFIG_FILE` names another path. Read by pydantic-settings' own `TomlConfigSettingsSource` with the standard library's `tomllib`: no new dependency.
+- **Order:** code arguments, environment, `.env`, `quiztonic.toml`, defaults. The environment stays first, so `start.sh`'s throwaway key hash and container platforms keep working.
+- **Strict file:** an unknown name stops startup, a misspelled table included (the environment ignores an unknown group name, as pydantic-settings does). A credential in the file stops startup too, naming the key, never its value.
+- **Tidying an older `.env`:** `quiztonic config check` and `migrate` list its lines that repeat a default or would better live in `quiztonic.toml`, by name only, and on a yes remove or move them after a private backup. `start.sh` runs them and `quiztonic config get` for the quiz memory's settings, so the shell repeats no default. These commands are in the installed package, beside `hash-key`.
+- **Docs held to the code:** a test checks that each default shown in the variables table of `configuration.md` is the code's.
+
+**Alternatives set aside:**
+
+- Keeping the full `.env.example`: forty copies of the defaults that `start.sh` wrote into every user's `.env`, where they beat the code. A default changed later (the model of a task, the concurrency raised from 10 to 20) never reached those users, and the file was long enough to put people off.
+- Warning, not refusing, for a secret in the settings file: the file is the one people copy, share and paste into an issue, and a warning scrolls by in the logs while the key sits in it.
+- YAML or JSON for the settings file: YAML needs a dependency, JSON has no comments; TOML is in the standard library and is already the project's format (`pyproject.toml`).
+- The settings file above `.env`: a `.env` line would then lose to the file silently, against the rule that the closer, more private source wins; and the environment must stay above both.
+- Rewriting an existing `quiztonic.toml` when migrating: the standard library cannot write TOML and a rewrite would drop the user's comments; `migrate` lists what to copy instead.
+- The defaults repeated in `start.sh` to detect redundant lines: a second copy that drifts; Python reads them from `config.py`.
+
+**Why:**
+
+- Baptiste found the `.env` too long and complex for users (2026-12-09), and a user should need one line, the key.
+- One source of defaults means a default changed in the code reaches every user who did not choose otherwise.
+
+**Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.

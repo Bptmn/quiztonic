@@ -5,8 +5,7 @@ from collections.abc import Sequence
 from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_graph import Outcome, always_pass, valid
+from tests.support.graph import GraphRunner, Outcome, always_pass, valid
 
 
 def _fragment(

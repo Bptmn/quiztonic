@@ -1,6 +1,6 @@
 # Trying QuizTonic: tester guide
 
-This guide is for you if someone asked you to try QuizTonic and you are not necessarily a developer. Allow 15 minutes the first time. QuizTonic runs **on your computer**, with **your own OpenRouter key**: your documents never go through a server of the project's author.
+This guide is for you if someone asked you to try QuizTonic and you are not necessarily a developer. Allow 10 minutes the first time. QuizTonic runs **on your computer**, with **your own OpenRouter key**: your documents never go through a server of the project's author.
 
 ## What you need
 
@@ -13,45 +13,35 @@ This guide is for you if someone asked you to try QuizTonic and you are not nece
 
 ## Install and start
 
-### Recommended: `make demo`
+### Recommended: `./start.sh`
 
-1. **Install uv**, the tool that installs Python and the dependencies. In a terminal:
-
-   ```bash
-   curl -LsSf https://astral.sh/uv/install.sh | sh
-   ```
-
-   Close the terminal and open a new one.
-
-2. **Download QuizTonic**:
+1. **Download QuizTonic**, in a terminal:
 
    ```bash
    git clone https://github.com/Bptmn/quiztonic.git
    cd quiztonic
    ```
 
-3. **Add your key**: copy the configuration template, open `.env` in a text editor and paste your key after `OPENROUTER_API_KEY=`. **Change nothing else.**
+2. **Start**:
 
    ```bash
-   cp .env.example .env
-   open -e .env        # macOS; on Linux: nano .env
+   ./start.sh
    ```
 
-4. **Start**:
+   The script explains each step as it goes:
+   - if **uv** (the tool that installs Python and the dependencies) is missing, it offers to install it: press Enter;
+   - it asks for your **OpenRouter key** the first time: paste it and press Enter (it stays hidden, and is saved in the `.env` file, on your computer only; that file holds nothing else). It then checks with OpenRouter that the key works, for free;
+   - it installs QuizTonic (a minute or two the first time), starts it and **opens QuizTonic in your browser, ready to use**: there is nothing to copy or paste.
 
-   ```bash
-   make demo
-   ```
+3. **To stop**: `Ctrl+C` in the terminal. Next time, `./start.sh` again: it no longer asks anything.
 
-   The first time, installing takes a minute or two. Then the terminal shows "QuizTonic is ready!" with a **client key** (it starts with `qt_`, and on macOS it is already copied to the clipboard). The test page opens in your browser.
-
-5. **To stop**: `Ctrl+C` in the terminal. The client key then stops working; a new one is made at the next `make demo`.
+To give feedback on the questions, start with `./start.sh --review` instead ([Give your feedback](#give-your-feedback)).
 
 ### Other path: Docker
 
 If you already have [Docker Desktop](https://www.docker.com/products/docker-desktop/):
 
-1. Steps 2 and 3 above (download, then copy `.env.example` to `.env` and paste the OpenRouter key into it).
+1. Download QuizTonic (step 1 above), copy `.env.example` to `.env` and paste your OpenRouter key after `OPENROUTER_API_KEY=`.
 2. Create a client key:
 
    ```bash
@@ -67,22 +57,22 @@ If you already have [Docker Desktop](https://www.docker.com/products/docker-desk
 
 4. To stop: `docker compose down`.
 
-The review mode (below) only exists on the `make demo` path. With Docker, give your opinion directly in the feedback form.
+The review mode (below) only exists on the `./start.sh --review` path. With Docker, give your opinion directly in the feedback form.
 
 ## Make a quiz
 
 The quiz follows the language of your document (French or English).
 
-1. Paste the **client key** (`qt_…`) into the field at the top of the page ("Client API key").
-2. Pick a document: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. You can also paste a text (500 characters at least) or give a web page address.
-3. Set the number of questions and the difficulty, then click **Generate the quiz**. It takes 30 seconds to 2 minutes.
-4. Answer, then click **Corriger** (check): the page shows the right answers, the explanation, and the passage of the document that proves it.
+1. Pick a document under **A file**: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. The **Some text** tab takes a pasted text (500 characters at least), **A web page** an address.
+2. Choose the number of questions, the level (**A mix**, **Warm-up**, **Solid** or **Tough**) and the language.
+3. Click **Make my quiz**. (With `./start.sh` there is no key to paste; with Docker, paste yours under **Client key**, a box that opens by itself while it is empty.) It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
+4. The quiz comes one card at a time. Answer, then click **Check**: the card shows the right answers; **See the quotes** opens the passage of the document that proves them, and the explanation. At the end, the results page gives the score by level, your answers with their quotes, and what the quiz cost.
 
 **Use documents you know well** (a course, an article, a manual): that is how you will see whether the questions are right and worth asking. Avoid confidential documents or documents with other people's personal data: their text goes to OpenRouter and to the model providers (with no retention or reuse, by configuration).
 
 ## Give your feedback
 
-With `make demo`, the page is in **review mode**: under each question you can say whether each answer is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the quiz, click **Enregistrer la relecture** (save the review).
+Start with `./start.sh --review` to put the page in **review mode**: once you have checked a card, its quotes are open and you can say under each answer whether it is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the results page, click **Save review**.
 
 Your reviews stay **on your computer**, in the project's `.reviews/` folder, with a copy of your documents. **Nothing is sent.**
 
@@ -108,9 +98,10 @@ The most useful questions: were the questions right? worth asking? does the quot
 |---|---|
 | `uv not found.` | Redo step 1, then open a new terminal. |
 | `The .env file was not found.` | Run `cp .env.example .env` in the `quiztonic` folder. |
-| `Port 8000 is already in use.` | Run `make demo PORT=8001`, or follow the suggestion shown. |
+| `Port 8000 is already in use.` | Run `./start.sh --port 8001`, or follow the suggestion shown. |
 | `… the OpenRouter catalog check fails …` | Check your connection. If it is fine, the terminal shows the reason. |
 | The quiz fails with `credit_limit_reached` | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
-| The quiz fails with a 401 error | The pasted client key is wrong: take the one the terminal shows (it changes at every `make demo`). |
+| "This session has ended" | QuizTonic was stopped or restarted since the page opened: run `./start.sh` again, it opens a new page. |
+| The quiz fails with a 401 error (Docker) | The pasted client key is wrong: take the one `uv run quiztonic hash-key` printed. |
 
 To report a bug, use the [bug report form](https://github.com/Bptmn/quiztonic/issues/new?template=bug_report.yml), without attaching any document. The `request_id` shown under an error helps a lot.

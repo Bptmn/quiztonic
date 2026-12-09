@@ -17,7 +17,7 @@ from quiztonic.domain.review import ReviewRecord
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
 from tests.api.conftest import API_KEY, AUTH
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 
 MD = markdown_course(SECTIONS)
 MARKER = "Zorglub relecture unique 4b1d"
@@ -115,9 +115,10 @@ async def test_review_mode_is_off_by_default(api_client: httpx.AsyncClient) -> N
 async def test_page_opens_in_review_mode_with_a_review_dir(
     review_client: httpx.AsyncClient,
 ) -> None:
-    page = (await review_client.get("/demo")).text
-    assert '<body data-review-mode="on">' in page
-    assert "Save review" in page and 'id="difficulty"' in page
+    # Every screen, the results included, where the review is saved (web/src/test/).
+    for path in ("/demo", "/demo/results", "/demo/quizzes/q_0123456789abcdef"):
+        page = (await review_client.get(path)).text
+        assert '<body data-review-mode="on">' in page
 
 
 async def test_review_route_needs_the_demo(
@@ -146,7 +147,8 @@ async def test_saves_a_text_review_with_its_source(
     assert record.source.kind == "markdown" and record.source.stored_as == "source/text.md"
     assert record.source.sha256 == hashlib.sha256(MD.encode()).hexdigest()
     assert record.source.size_bytes == len(MD.encode()) and record.source.filename is None
-    assert record.result.model_dump(mode="json") == result  # the full API response
+    # The full API response, less the quiz memory's id.
+    assert record.result.model_dump(mode="json") == {k: v for k, v in result.items() if k != "id"}
     assert record.review.questions[0].verdicts[-1] == "undeterminable"
     assert record.review.questions[2].skipped and record.review.tags == ["repetitive"]
     assert record.server.settings["models"]["generation"]

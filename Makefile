@@ -1,9 +1,7 @@
-.PHONY: install lint format typecheck test run demo \
+.PHONY: install lint format typecheck test run demo web-install web-dev web-check web-build \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-screen quality-dev quality-test \
-	quality-compare quality-publish \
-	eval corpus corpus-check bench-fetch bench-verify bench-check bench-estimate bench-smoke \
-	bench-dev bench-test bench-compare
+	quality-compare quality-publish
 
 # Load .env into the environment when it exists: pydantic-settings reads QUIZTONIC_* and
 # OPENROUTER_API_KEY from it by itself, but the LangSmith SDK only sees real variables.
@@ -24,14 +22,14 @@ check: lint typecheck test
 lint:
 	uv run ruff check .
 	uv run ruff format --check .
-	uv run shellcheck start_demo.sh
+	uv run shellcheck start.sh
 
 format:
 	uv run ruff check --fix .
 	uv run ruff format .
 
 typecheck:
-	uv run mypy src evals
+	uv run mypy src evals tests/support
 
 test:
 	uv run pytest -q
@@ -39,10 +37,28 @@ test:
 run:
 	uv run $(ENV_FILE) uvicorn quiztonic.api.app:create_app --factory --reload --no-access-log
 
-# One-command local demo: ephemeral client key, reload, /demo opened, live logs (start_demo.sh).
-# Options: make demo PORT=8001 ARGS=--no-open
+# One-command local start (start.sh), the app as a user gets it: OpenRouter key asked once, /demo opened ready.
+# Options: make demo PORT=8001 ARGS="--review --dev --no-open"
 demo:
-	@./start_demo.sh $(ARGS)
+	@./start.sh $(ARGS)
+
+# The web app (web/, C-67): React + TypeScript built by Vite into src/quiztonic/api/static/app/,
+# which is committed, so running QuizTonic needs uv only. Node is needed to change the app.
+web-install:
+	cd web && npm ci
+
+# Vite serves the app with live reload at http://localhost:5173/demo; run `make run` beside it
+# for the API (calls to /v1 go to port 8000).
+web-dev:
+	cd web && npm run dev
+
+# What CI checks for web/: the typed client matches the OpenAPI snapshot, types, lint, tests.
+web-check:
+	cd web && npm run gen:api && npm run typecheck && npm run lint && npm test
+
+# Rebuild the committed app after a change to web/ (CI fails if it differs from the source).
+web-build:
+	cd web && npm run build
 
 # Two measurement benches (C-25, C-37):
 # - reading bench: how files are read, no model, free and offline;
@@ -108,22 +124,3 @@ quality-compare:
 # per document): make quality-publish RUN="evals/results/bench-v1/runs/<a>.json ..." ARGS=--yes
 quality-publish:
 	uv run $(ENV_FILE) quiztonic quality publish $(RUN) $(ARGS)
-
-# Former names, kept for one version (C-37). `make eval` ran the retired mini suite; it
-# now runs the quality bench smoke tier, which holds the same kind of documents, under a budget.
-define deprecated
-	@echo "warning: 'make $@' is deprecated, use 'make $(1)'" >&2
-	@$(MAKE) --no-print-directory $(1)
-endef
-
-eval: ; $(call deprecated,quality-smoke)
-corpus: ; $(call deprecated,reading-fetch)
-corpus-check: ; $(call deprecated,reading-check)
-bench-check: ; $(call deprecated,reading-bench-check)
-bench-fetch: ; $(call deprecated,quality-fetch)
-bench-verify: ; $(call deprecated,quality-verify)
-bench-estimate: ; $(call deprecated,quality-estimate)
-bench-smoke: ; $(call deprecated,quality-smoke)
-bench-dev: ; $(call deprecated,quality-dev)
-bench-test: ; $(call deprecated,quality-test)
-bench-compare: ; $(call deprecated,quality-compare)

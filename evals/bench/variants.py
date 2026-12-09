@@ -68,6 +68,7 @@ def parse_markdown(markdown: str) -> list[ooxml.Block]:
         ordered = _ORDERED.match(line)
         if heading:
             flush()
+            # _KINDS values are valid Block kinds, typed as plain str
             blocks.append(ooxml.Block(_KINDS[len(heading.group(1))], heading.group(2)))  # type: ignore[arg-type]
         elif line.startswith("- "):
             flush()

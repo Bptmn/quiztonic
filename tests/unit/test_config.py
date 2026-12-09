@@ -201,7 +201,7 @@ def test_empty_reasoning_env_means_model_default(monkeypatch: pytest.MonkeyPatch
 def test_environment_variable_beats_the_env_file(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    # start_demo.sh relies on this: its ephemeral hash, set in the environment, must win over
+    # start.sh relies on this: its ephemeral hash, set in the environment, must win over
     # the hashes of `.env` (uv's --env-file never overrides an existing variable either).
     env_file = tmp_path / ".env"
     env_file.write_text(f"OPENROUTER_API_KEY=sk-or-test\nQUIZTONIC_API_KEY_HASHES={HASH_B}\n")
@@ -254,21 +254,6 @@ def test_unknown_nested_setting_in_the_env_file_fails(tmp_path: Path) -> None:
     )
     with pytest.raises(ValidationError, match=r"extra_forbidden|Extra inputs"):
         Settings(_env_file=env_file)
-
-
-def test_env_example_holds_only_known_settings(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Every line of .env.example, commented ones included, must name a real setting.
-    example = Path(__file__).parents[2] / ".env.example"
-    lines = [line.lstrip("# ").strip() for line in example.read_text().splitlines()]
-    assignments = dict(
-        line.split("=", 1) for line in lines if line.startswith("QUIZTONIC_") and "=" in line
-    )
-    assert "QUIZTONIC_MODELS__GENERATION" in assignments
-    for name, value in assignments.items():
-        monkeypatch.setenv(name, value)
-    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
-    Settings(_env_file=None)
 
 
 def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(

@@ -219,7 +219,7 @@ def annotate_llm_command(
             )
 
     inputs = {"model": model, "dataset": dataset, "items": items.name}
-    with command_tracing(langsmith, root="bench annotate-llm", inputs=inputs):
+    with command_tracing(langsmith, root="quality annotate-llm", inputs=inputs):
         run = asyncio.run(_run())
     out.write_text(run.to_json(), encoding="utf-8")
     typer.echo(

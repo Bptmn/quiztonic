@@ -2,7 +2,7 @@
 
 Each document is sent once, whole, with all its blind items (``Item.blind``: no key, no verdict),
 under the rules of the annotation guide (prompt ``annotation``). The result is a label file in
-the format the annotation page exports, so ``bench agreement`` compares it with any other
+the format the annotation page exports, so ``quality agreement`` compares it with any other
 annotator. A document whose answer is missing an item, or has the wrong number of option labels,
 is left unlabelled and listed in ``failed``. A provider that is busy (``UpstreamUnavailable``,
 such as a 429 from a shared pool) is retried after a growing wait; such a refusal costs nothing.

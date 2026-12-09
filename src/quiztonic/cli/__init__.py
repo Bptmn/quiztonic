@@ -1,6 +1,7 @@
 """``quiztonic``: the product's command line, plus the measurement commands in a checkout.
 
-The installed package (the Docker image) has one command, ``hash-key``. The measurement
+The installed package (the Docker image) has two commands, ``hash-key`` and ``config`` (check and
+tidy the configuration, quiztonic.cli.config_command). The measurement
 commands (the quality and reading benches, replays, checks: ``quiztonic.cli.measure``) need the
 ``evals`` folder of the repository, so they are added only when the checkout this package was
 installed from has it, never from the current directory.
@@ -10,10 +11,12 @@ from typing import Annotated
 
 import typer
 
+from quiztonic.cli import config_command
 from quiztonic.cli.tracing import tracing_off_by_default
 from quiztonic.domain.api_keys import generate_api_key, hash_api_key
 
 app = typer.Typer(help="QuizTonic command line.", no_args_is_help=True)
+app.add_typer(config_command.app, name="config")
 
 
 @app.callback()

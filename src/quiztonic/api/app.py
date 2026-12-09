@@ -3,8 +3,9 @@
 ``create_app`` builds the app around one ``QuizService``: the lifespan opens the real wiring
 (HTTP clients, model catalog, embeddings) once, unless tests pass a fake ``service`` and
 ``catalog``. Middleware order matters: the request context (request and trace ids) wraps
-everything, so every log line and problem response carries them; the body limit rejects
-oversized uploads before a route reads them.
+everything, so every log line and problem response carries them; CORS comes next, so a browser
+can read the errors too; the key gate answers 401 before anything reads the body, and the body
+limit rejects oversized uploads before a route reads them.
 """
 
 from collections.abc import AsyncIterator
@@ -15,8 +16,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
+from quiztonic.api.auth import ApiKeyGateMiddleware
 from quiztonic.api.demo import router as demo_router
-from quiztonic.api.limits import BodyLimitMiddleware
+from quiztonic.api.limits import (
+    QUIZ_PATH_PREFIX,
+    REVIEW_PATH,
+    STORED_QUIZ_PREFIX,
+    UPLOAD_PATH,
+    BodyLimitMiddleware,
+)
+from quiztonic.api.memory import router as memory_router
 from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.review import router as review_router
@@ -24,7 +33,23 @@ from quiztonic.api.routes import router
 from quiztonic.config import Settings
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
+from quiztonic.storage.quizzes import QuizStore
 from quiztonic.wiring import CatalogMonitor, open_wiring
+
+
+def open_store(settings: Settings) -> QuizStore | None:
+    """The quiz memory the settings ask for, opened (migrated and purged), or None when off."""
+    memory = settings.memory
+    if not memory.enabled:
+        return None
+    store = QuizStore(
+        memory.path,
+        shared=memory.scope == "instance",
+        retention_days=memory.retention_days,
+        max_quizzes=memory.max_quizzes,
+    )
+    store.open()
+    return store
 
 
 def create_app(
@@ -32,12 +57,14 @@ def create_app(
     *,
     service: QuizService | None = None,
     catalog: CatalogMonitor | None = None,
+    store: QuizStore | None = None,
 ) -> FastAPI:
     """Build the application.
 
     By default the lifespan creates the real wiring (shared HTTP client, catalog check,
     ``QuizService``). Passing ``service`` (and optionally ``catalog``) skips it entirely: no
     client is built and no network call is made, which is how the tests inject scripted models.
+    The quiz memory is then the ``store`` passed, none by default: tests give a temporary one.
     """
     settings = settings or Settings()
     configure_logging(log_format=settings.log_format)
@@ -52,6 +79,7 @@ def create_app(
         async with open_wiring(settings) as wiring:
             app.state.catalog = wiring.catalog
             app.state.service = wiring.service
+            app.state.store = open_store(settings)
             yield
 
     app = FastAPI(
@@ -62,10 +90,17 @@ def create_app(
     app.state.settings = settings
     app.state.service = service
     app.state.catalog = catalog
+    app.state.store = store
     app.add_middleware(
         BodyLimitMiddleware,
         max_file_mb=settings.limits.max_file_mb,
         max_chars=settings.limits.max_chars,
+    )
+    review_mode = settings.demo_enabled and settings.demo.review_dir is not None
+    app.add_middleware(
+        ApiKeyGateMiddleware,
+        paths={QUIZ_PATH_PREFIX, UPLOAD_PATH, *([REVIEW_PATH] if review_mode else [])},
+        prefixes=[STORED_QUIZ_PREFIX],
     )
     if settings.cors_origins:
         app.add_middleware(
@@ -78,8 +113,9 @@ def create_app(
     app.add_middleware(RequestContextMiddleware)
     install_problem_handlers(app)
     app.include_router(router, prefix="/v1")
+    app.include_router(memory_router, prefix="/v1")
     if settings.demo_enabled:
         app.include_router(demo_router)
-        if settings.demo.review_dir is not None:  # review mode (C-49)
-            app.include_router(review_router)
+    if review_mode:  # C-49
+        app.include_router(review_router)
     return app

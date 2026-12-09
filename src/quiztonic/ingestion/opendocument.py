@@ -75,6 +75,8 @@ _PRESENTATION = "{urn:oasis:names:tc:opendocument:xmlns:presentation:1.0}"
 _MANIFEST = "{urn:oasis:names:tc:opendocument:xmlns:manifest:1.0}"
 
 _MAX_HEADING_LEVEL = 6
+# Caps on attribute-declared repeats (``number-*-repeated``, ``text:c``): a hostile file cannot
+# expand one element into millions (N-14).
 _MAX_REPEAT = 64
 _MAX_SPACES = 64
 # Lists deeper than this are indented as this level; a start value above the cap is ignored.

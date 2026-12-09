@@ -145,6 +145,8 @@ DOMAIN_ERRORS = [
     ("UrlNotAllowed", "url_not_allowed", 422),
     ("FocusEmpty", "focus_empty", 422),
     ("NoValidQuestion", "no_valid_question", 422),
+    ("QuizNotFound", "quiz_not_found", 404),
+    ("MemoryDisabled", "memory_disabled", 404),
     ("UrlFetchFailed", "url_fetch_failed", 502),
     ("UpstreamUnavailable", "upstream_unavailable", 503),
     ("CreditLimitReached", "credit_limit_reached", 503),
@@ -182,11 +184,11 @@ async def test_unknown_route_is_a_404_problem(tclient: httpx.AsyncClient) -> Non
 
 
 async def test_wrong_method_is_a_405_problem_with_allow(tclient: httpx.AsyncClient) -> None:
-    r = await tclient.get("/v1/quizzes")
+    r = await tclient.put("/v1/quizzes")
     assert r.status_code == 405
     assert r.headers["content-type"].startswith("application/problem+json")
     assert r.json()["code"] == "method_not_allowed" and r.json()["status"] == 405
-    assert r.headers["allow"] == "POST"
+    assert r.headers["allow"] == "POST"  # Starlette names the first route on the path
 
 
 @pytest.mark.parametrize("raw", [b'{"n": ', b"not json", b'{"n": 1,}'])
@@ -223,7 +225,7 @@ def test_cli_hash_key_prints_key_and_matching_hash() -> None:
 
 
 def test_cli_hash_key_plain_prints_only_the_key_then_its_hash() -> None:
-    # Machine-readable form read by start_demo.sh: exactly two lines, nothing else.
+    # Machine-readable form read by start.sh: exactly two lines, nothing else.
     result = CliRunner().invoke(cli_app, ["hash-key", "--plain"])
     assert result.exit_code == 0
     key, digest = result.output.splitlines()

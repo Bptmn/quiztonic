@@ -2,7 +2,7 @@
 
 How QuizTonic is built: its principles, the layers and their import rules, the repository tree, the path of a request, and the LangGraph graph that plans, writes, checks and replaces questions (state, runtime context, control objects, deadline, concurrency). For a short tour, read [the architecture in brief](README.md#the-architecture-in-brief) in the guide first.
 
-> Formerly `DESIGN.md` §1 (principles), §2 (overview and tree), §3 (request flow) and §7 (graph). Identifiers: `F-n`, `N-n`, `Q-n` are in [product.md](product.md); `D-n` and `C-n` in [decisions.md](decisions.md).
+> Identifiers: `F-n`, `N-n`, `Q-n` are in [product.md](product.md); `Dn` and `C-n` in [decisions.md](decisions.md).
 
 ## Principles
 
@@ -45,12 +45,16 @@ flowchart LR
 
 ```text
 quiztonic/
-├── README.md, AGENTS.md, CLAUDE.md, LICENSE (MIT)
+├── README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md, SECURITY.md, LICENSE (MIT)
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
-├── Makefile                      # install, lint, typecheck, test, run, demo, quality-*, reading-*
+├── Makefile                      # install, lint, typecheck, test, run, demo, web-*, quality-*, reading-*
+├── start.sh                      # ./start.sh or make demo: asks the OpenRouter key once, opens /demo ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
-├── .github/workflows/ci.yml
+├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
+├── site/                         # landing page: index.html and its fonts (C-65)
+├── web/                          # the /demo web app's source: React, TypeScript, Vite (C-67)
+├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
 │   ├── service.py                # QuizService: the core's public entry point
@@ -65,6 +69,8 @@ quiztonic/
 │   │   ├── options.py            # QuizOptions, distributions, focus
 │   │   ├── quiz.py               # Question, Citation, Quiz
 │   │   ├── report.py             # GenerationReport, CostBreakdown
+│   │   ├── review.py             # demo review records: ReviewSubmission, ReviewRecord (C-49)
+│   │   ├── memory.py             # quiz memory: stored quiz, summary, attempt, scoring (F-42)
 │   │   └── errors.py             # domain exceptions with a stable machine code
 │   ├── ingestion/
 │   │   ├── sources.py            # ingest(): source → Document; ingest_page(): web page → Document
@@ -92,6 +98,7 @@ quiztonic/
 │   │   ├── openrouter.py         # ChatOpenRouter implementation, error classification
 │   │   ├── upstream.py           # shared rule for OpenRouter statuses (402/403: credit limit)
 │   │   ├── costs.py              # CostTracker (LangChain callback)
+│   │   ├── hedge.py              # HedgedModel: hedged verification calls (C-52, C-54)
 │   │   ├── cache.py              # response cache of the measurement commands (C-30), never the API
 │   │   ├── catalog.py            # model validation at startup, CatalogMonitor (/v1/ready)
 │   │   ├── ocr.py                # OCR of page images by a vision model (F-35)
@@ -102,21 +109,29 @@ quiztonic/
 │   │   ├── schemas.py            # output schemas of the models
 │   │   ├── generator.py          # generation node
 │   │   ├── checks.py             # deterministic prechecks
+│   │   ├── grid.py               # hard-question grid and its precheck (C-53)
+│   │   ├── quotes.py             # quote resolution and optional extension to sentences (C-51)
 │   │   ├── verifier.py           # verification node and aggregation
 │   │   ├── blind.py              # blind check of undeterminable options
 │   │   ├── nodes.py              # steps and routers of the slot subgraph
 │   │   ├── runtime.py            # runtime context: budget, deadline, collector
 │   │   ├── graph.py              # parent graph and slot subgraph
 │   │   └── assemble.py           # final quiz and report
+│   ├── storage/
+│   │   └── quizzes.py            # QuizStore: the quiz memory in one SQLite file (F-42, C-66)
 │   ├── api/
-│   │   ├── app.py                # FastAPI factory, lifespan
-│   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog)
-│   │   ├── demo.py               # test page GET /demo
+│   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
+│   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
+│   │   ├── demo.py               # web app: GET /demo and its screens, assets, fonts
+│   │   ├── static/app/           # its committed build (from web/, C-67)
+│   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
 │   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
-│   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
-│   │   ├── schemas.py            # API DTOs of the requests; the response reuses the domain QuizResult
-│   │   ├── auth.py               # FastAPI dependency: client key required
+│   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready; stores each quiz
+│   │   ├── memory.py             # quiz memory routes: list, read, delete, attempts (F-42)
+│   │   ├── schemas.py            # API DTOs of the requests; the response is the domain QuizResult plus its id
+│   │   ├── auth.py               # client key: gate before the body, and the route dependency
+│   │   ├── disconnect.py         # cancels a quiz whose client disconnected
 │   │   ├── problems.py           # RFC 9457 errors
 │   │   └── middleware.py         # request_id, access logs, 500 response
 │   ├── observability/
@@ -130,25 +145,32 @@ quiztonic/
 │           ├── replays.py, ocr.py       # replays of recorded questions, ocr-check
 │           ├── baseline.py, judge.py, annotate.py, belebele.py   # quality-bench tooling
 │           ├── reviews.py        # quiztonic reviews summary: the owner's reviews (C-49)
-│           └── costs.py          # spending of the measurements: --judge, response cache (C-30)
+│           ├── costs.py          # spending of the measurements: --judge, response cache (C-30)
+│           └── common.py         # options and helpers shared by the measurement commands
 ├── evals/
 │   ├── datasets/bench-v1/        # frozen quality bench (C-25); corpus/: reading bench (C-37)
-│   ├── bench/                    # quality-bench tooling
-│   ├── judge.py, metrics.py, runner.py   # runner: per-document evaluator
+│   ├── bench/                    # quality-bench tooling: run, compare, stats, annotation, baselines
+│   ├── corpus/                   # reading-bench tooling: fetch, check, synthetic files
+│   ├── runner.py, judge.py, metrics.py, report.py   # runner: per-document evaluator
+│   ├── replay.py, answer.py, blind.py, key_rules.py, retrieval.py, ocr.py   # replays and checks
+│   ├── anchoring.py, candidates.py   # anchoring indicator, candidate questions of the replays
+│   ├── benchmark/                # reports of the retired eval suites (history)
 │   └── results/                  # versioned reports
 └── tests/
     ├── unit/, graph/, api/
+    ├── support/                  # fakes.py, service.py, cli.py, tracing.py, office.py, open_formats.py, timing.py
     └── fixtures/                 # small royalty-free PDFs and texts
 ```
 
 ### Layering rule
 
-`domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` depends on those three; `service` orchestrates; `api` depends only on `service`, `domain` and `wiring`, the composition root that builds the real dependencies. Every layer may use `config`, `observability.logging` and `png`. Further details:
+`domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` depends on those three; `service` orchestrates; `storage` (the quiz memory, F-42) depends on `domain` only; `api` depends only on `service`, `storage`, `domain` and `wiring`, the composition root that builds the real dependencies. Every layer may use `config`, `observability.logging` and `png`. Further details:
 
 - `retrieval` may use `llm`: the embeddings adapter is a model call and shares cost tracking, the response cache and error classification;
+- `storage` stays out of `service` and the graph: generation knows nothing of the quiz memory, the API stores the quiz it delivers (`api/routes.py`) and the lifespan opens the store, so the measurement commands never write to it;
 - `observability.tracing` sits at the level of `service`: a trace's metadata names prompt versions and costs;
 - `smoke` (live check) renders the real prompts: it sits above `generation`;
-- the product command line (`cli`) has `hash-key` only. The measurement commands (`cli.measure`: benches, replays, checks) measure the internal packages and may therefore use them (`generation`, `ingestion`, `llm`, `wiring`), but nothing in the product imports them. They run the code of the `evals/` folder, which the installed package does not ship: `cli` adds them only if the checkout the package is installed from (editable install, `uv sync`) contains `evals/`, never from the current directory. The Docker image therefore has only `hash-key`.
+- the product command line (`cli`) has `hash-key` and `config` (check and tidy the configuration, [configuration.md](configuration.md#tidying-an-older-env)) only. The measurement commands (`cli.measure`: benches, replays, checks) measure the internal packages and may therefore use them (`generation`, `ingestion`, `llm`, `wiring`), but nothing in the product imports them. They run the code of the `evals/` folder, which the installed package does not ship: `cli` adds them only if the checkout the package is installed from (editable install, `uv sync`) contains `evals/`, never from the current directory. The Docker image therefore has only `hash-key` and `config`.
 
 CI checks the rule with `tests/unit/test_layers.py`, which reads the imports with `ast`, without any dependency; `tests/unit/test_cli_package.py` checks that a copy of the package without `evals/` has only `hash-key`.
 
@@ -165,7 +187,7 @@ sequenceDiagram
     participant O as OpenRouter
     C->>A: POST /v1/quizzes/from-file (file + options)
     A->>A: auth, validation, request_id, trace_id
-    A->>S: generate(source, options, deadline)
+    A->>S: generate(source, options, request_id, trace_id)
     S->>I: extraction (thread): page text, images of the pages to read
     opt pages without usable text (F-35)
         S->>O: OCR page by page ("ocr" model, in parallel, own budget)
@@ -182,10 +204,11 @@ sequenceDiagram
     end
     G->>G: replan (replacements) or finalize
     S-->>A: QuizResult (quiz + report)
-    A-->>C: 200 JSON
+    A->>A: quiz memory: store it under the key (F-42)
+    A-->>C: 200 JSON (quiz, report, id)
 ```
 
-The deadline starts when the request is received: ingestion (OCR included) and indexing use the same time budget as generation.
+The service creates the deadline when the request is received: ingestion (OCR included) and indexing use the same time budget as generation.
 
 ## The graph
 
@@ -217,17 +240,17 @@ flowchart TD
     end
 ```
 
-- **Parent graph:** `plan` → fan-out `Send("solve_slot", {"slot": s})` for each slot → `replan`. LangGraph runs `replan` only once every slot of the wave has finished. `replan` starts a wave of replacements through `Send`, or moves on to `finalize`. A wave holds at most as many slots as there are attempts left in the budget (v0.37): a replacement that could not start would inflate `report.replacements`. The first failed slots, in the order of their ids, are replaced.
-- **`solve_slot` subgraph:** a compiled graph used as a node. Each step (generation, precheck, verification, blind check) is a visible step in the LangSmith trace. `blind_check` runs only when the verifier confirms the key without being able to decide on at least one option ([verification.md](verification.md#blind-check), v0.18).
-- **No checkpointer:** a request is a single, stateless run (D2, N-12).
+- **Parent graph:** `plan` → fan-out `Send("solve_slot", {"slot": s})` for each slot → `replan`. LangGraph runs `replan` only once every slot of the wave has finished. `replan` starts a wave of replacements through `Send`, or moves on to `finalize`. A wave holds at most as many slots as there are attempts left in the budget: a replacement that could not start would inflate `report.replacements`. The first failed slots, in the order of their ids, are replaced.
+- **`solve_slot` subgraph:** a compiled graph used as a node. Each step (generation, precheck, verification, blind check) is a visible step in the LangSmith trace. `blind_check` runs only when the verifier confirms the key without being able to decide on at least one option ([verification.md](verification.md#blind-check)).
+- **No checkpointer:** a request is a single, stateless run (D2, N-12); the quiz memory keeps the delivered quiz, outside the graph (F-42).
 
 ### State and context
 
 | Item | Where | Content |
 |---|---|---|
 | Parent state | `TypedDict` | `slots_pending`, `results: Annotated[list[SlotResult], operator.add]`, `wave` |
-| Slot state | `TypedDict` | `slot`, `attempt`, `candidate`, `failures` (accumulated reasons), `outcome` |
-| Runtime context | `context_schema` (dataclass), passed by `graph.ainvoke(..., context=...)` | `document`, `index`, `options`, `models` (per task), `budget`, `deadline`, `collector`, `settings` |
+| Slot state | `TypedDict` (`SlotState`, `nodes.py`) | `slot`, `attempt`, `candidate`, `citations`, `evidence_ids`, `undetermined`, `failures` (accumulated reasons), `history`, `feedback`, `upstream_errors`, `blind_checks`, `blind_failures`, `step_ok` (routing), `results` |
+| Runtime context | `context_schema` (dataclass), passed by `graph.ainvoke(..., context=...)` | `GenerationContext` (`runtime.py`): `document`, `index`, `options`, `models` (per task), `budget`, `deadline`, `collector`, `settings`, among others (`language`, `zones`, `focus_ids`, `rng`, `first_candidates`…) |
 
 - Objects that cannot be serialized (index, models, budget, collector) live in the context, not in the state. This is the intended use of `Runtime[Context]` in LangGraph 1.x.
 - The `solve_slot` subgraph also declares the `results` key (same `operator.add` reducer): through it each slot returns its `SlotResult` to the parent graph. The subgraph's other keys stay private.
@@ -238,7 +261,7 @@ flowchart TD
 In `generation/runtime.py`:
 
 - **`AttemptBudget`:** global budget of generation attempts (default 2 × N, F-16). `try_acquire()` is called before each generation. The test and the increment are guarded by a `threading.Lock`: the graph's routers are `async` functions (run on the event loop), but a synchronous router would run in LangGraph's thread pool and make "test then increment" non-atomic. Parallel waves thus respect the budget strictly.
-- **`Deadline`:** a monotonic time limit. `remaining()` decides whether to start an attempt (at least 15 s must remain *(default choice)*) and bounds the timeout of each model call.
+- **`Deadline`:** a monotonic time limit. `remaining()` decides whether to start an attempt (at least `min_attempt_s` must remain, [configuration.md](configuration.md)) and bounds the timeout of each model call.
 - **`ResultCollector`:** records each question **as soon as it is accepted**, and holds duplicate detection (an asyncio lock, since it awaits an embedding). If the deadline is crossed abruptly, the partial quiz is assembled from the collector, and no accepted question is lost.
 
 ### Three-level deadline
@@ -246,22 +269,22 @@ In `generation/runtime.py`:
 F-16, N-8.
 
 1. **Cooperative:** a slot does not start an attempt when the remaining time is not enough, nor when it is zero, even with `min_attempt_s` at 0; `replan` does not start a wave after the deadline.
-   - **No model call starts once the deadline has passed** (v0.37): neither the verification nor the blind check of a question generated too late, nor the own call of a slot whose batched call failed (C-38). The step fails as `timeout`, the candidate stays in the slot's history, and this failure does not count against the provider.
+   - **No model call starts once the deadline has passed**: neither the verification nor the blind check of a question generated too late, nor the own call of a slot whose batched call failed (C-38). The step fails as `timeout`, the candidate stays in the slot's history, and this failure does not count against the provider.
    - Each call gets as timeout the shorter of its own timeout and the remaining time: if it expires after the deadline has passed, the deadline cut it, and it does not count as a provider error either for the 422/503 choice (Q-5).
    - Only provider failures can therefore turn a quiz without any question into a 503; a quiz without any question at the deadline is a 422 `no_valid_question`, whose message says the deadline ended generation.
    - The verifier's search for evidence passages (an embeddings call) is also bounded by the remaining time.
-2. **Per node:** `timeout=TimeoutPolicy(run_timeout=…)` on the nodes that call a model (LangGraph ≥ 1.2), with `llm_timeout_s + 15 s` as a safety net above the adapter's own timeout. `build_graph(settings)` therefore receives the settings, since these timeouts are fixed at `add_node`. A `NodeTimeoutError` is caught by an `error_handler` declared in `add_node(error_handler=…)`: it counts as a failed attempt, and as a provider error for the 422/503 choice (Q-5).
+2. **Per node:** `timeout=TimeoutPolicy(run_timeout=…)` on the nodes that call a model (LangGraph ≥ 1.2), as a safety net above the adapter's own timeout: `llm_timeout_s + 15 s` for `generate` and `verify`, `blind_timeout_s + 15 s` for `blind_check`. `build_graph(settings)` therefore receives the settings, since these timeouts are fixed at `add_node`. A `NodeTimeoutError` is caught by an `error_handler` declared in `add_node(error_handler=…)`: it counts as a failed attempt, and as a provider error for the 422/503 choice (Q-5).
 3. **Safety net:** `QuizService` wraps the run in `asyncio.timeout(remaining + 5 s)`, that is the absolute deadline plus 5 s. If this net fires, the quiz is assembled from the collector with the reason `deadline_exceeded`.
 
-**Before the graph:** building the index (embeddings calls and their retries) is bounded by the remaining time **minus `min_attempt_s`** (v0.37). Finished later, it would start a graph where no attempt can start, hence a 422 `no_valid_question` that would blame the document for the provider's slowness; past this bound, the request answers 503 `upstream_unavailable`.
+**Before the graph:** building the index (embeddings calls and their retries) is bounded by the remaining time **minus `min_attempt_s`**. Finished later, it would start a graph where no attempt can start, hence a 422 `no_valid_question` that would blame the document for the provider's slowness; past this bound, the request answers 503 `upstream_unavailable`.
 
 ### Concurrency and retries
 
 - **`max_concurrency`** (top-level configuration key at invocation) caps the graph's parallel tasks.
-  - Default: 20, the size of the largest quiz (`QuizOptions.count` ≤ 20), so that the whole first wave starts at once *(0.46, C-52; before: 10, raised from 8 to 10 in task 12b for the 10-question reference quiz)*.
+  - Default: 20, the size of the largest quiz (`QuizOptions.count` ≤ 20), so that the whole first wave starts at once *(C-52)*.
   - At 10, the last ten questions of a 20-question quiz waited about 26 s for a free place, and those documents had the bench's worst time in nearly half the runs ([research/latency.md](research/latency.md), §3.3.1).
   - Adjustable to OpenRouter's rate limits.
-- **Hedging of stuck verifications** *(0.46, C-52; on by default at 20 s since 0.48, C-54; 0 turns it off)*: with `QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S` (in seconds), the verification model is wrapped in `HedgedModel` (`llm/hedge.py`).
+- **Hedging of stuck verifications** *(C-52, C-54; on by default at 20 s, 0 turns it off)*: with `QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S` (in seconds), the verification model is wrapped in `HedgedModel` (`llm/hedge.py`).
   - A call that has not answered after this delay is sent a second time, identical; the first valid answer wins and the other request is cancelled (hedged request, Dean and Barroso, *The Tail at Scale*).
   - The copy gets the time left before `llm_timeout_s` and is not sent if less than 5 s remain.
   - A failure before the delay stays a failure (no retry); after it, the attempt fails only if both requests fail.

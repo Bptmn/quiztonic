@@ -1,0 +1,35 @@
+"""The landing page in site/, published by GitHub Pages (C-65): static, self-contained."""
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SITE = ROOT / "site"
+PAGE = SITE / "index.html"
+API_FONTS = ROOT / "src" / "quiztonic" / "api" / "static" / "fonts"
+
+
+def test_landing_page_loads_nothing_from_another_site() -> None:
+    page = PAGE.read_text(encoding="utf-8")
+    # No script at all, no third-party stylesheet or font: links to GitHub are plain anchors.
+    assert "<script" not in page
+    assert '<link rel="stylesheet"' not in page
+    assert "fonts.googleapis.com" not in page
+    for url in re.findall(r"url\(\"?([^\")]+)\"?\)", page):
+        assert not url.startswith(("http:", "https:", "//")), url
+
+
+def test_landing_page_fonts_are_next_to_it() -> None:
+    page = PAGE.read_text(encoding="utf-8")
+    fonts = re.findall(r'url\("(fonts/[^"]+)"\)', page)
+    assert fonts
+    for font in fonts:
+        assert (SITE / font).is_file(), font
+
+
+def test_landing_page_fonts_match_the_demo_page() -> None:
+    # One typeface set for the product: the site keeps a copy because Pages serves site/ alone.
+    for font in API_FONTS.iterdir():
+        copy = SITE / "fonts" / font.name
+        assert copy.is_file(), font.name
+        assert copy.read_bytes() == font.read_bytes(), font.name

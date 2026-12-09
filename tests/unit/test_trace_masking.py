@@ -12,6 +12,7 @@ from typing import Any
 import langsmith
 import langsmith.run_trees as run_trees
 import pytest
+from langchain_core.exceptions import OutputParserException
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
 from langchain_core.messages import AIMessage, HumanMessage
 from langsmith import traceable
@@ -21,9 +22,10 @@ from quiztonic.config import Settings
 from quiztonic.domain.options import QuizOptions
 from quiztonic.generation.schemas import CriterionVerdict, OptionVerdict
 from quiztonic.ingestion.sources import TextSource
+from quiztonic.llm.port import ModelOutputError
 from quiztonic.observability import tracing
 from quiztonic.observability.tracing import MaskingClient, install_trace_masking, mask_content
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 from tests.support.service import build_service
 
 MARKER = "Zorglub quantique unique 7f3a9c"
@@ -225,3 +227,52 @@ async def test_no_document_text_in_any_run_of_a_masked_quiz(
     for _, body in SECTIONS:  # no sentence of any section, quoted or not
         for sentence in body.split(". "):
             assert sentence[:40] not in payloads
+
+
+@traceable(run_type="parser", name="parse")
+def _parse(completion: str) -> str:
+    raise OutputParserException(f"Failed to parse Question from completion {completion}")
+
+
+@traceable(run_type="chain", name="root")
+def _parse_or_fail(completion: str) -> str:
+    try:
+        return _parse(completion)
+    except OutputParserException as error:
+        raise ModelOutputError("unreadable answer") from error
+
+
+def test_masked_runs_send_no_error_message(
+    settings: Settings, default_client: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A parser error quotes the model's answer, so the document: only class names go out."""
+    monkeypatch.setattr(tracing, "MaskingClient", RecordingMaskingClient)
+    install_trace_masking(settings)
+    client = run_trees._CLIENT
+    assert isinstance(client, RecordingMaskingClient)
+    with tracing_context(enabled=True), pytest.raises(ModelOutputError):
+        _parse_or_fail(f'{{"question": "{MARKER}"}}')
+    errors = [run["error"] for run in client.updated if run.get("error")]
+    assert len(errors) == 2  # the parser run and the root run, sent by update_run
+    assert MARKER not in client.payloads()
+    assert "OutputParserException" in errors[0]
+    assert "ModelOutputError" in errors[1]
+
+
+def test_masked_error_on_run_creation(default_client: None) -> None:
+    client = RecordingMaskingClient()
+    client.create_run(
+        name="parse",
+        inputs={},
+        run_type="parser",
+        error=f"OutputParserException('{MARKER}')\n\nTraceback ...\nValueError: {MARKER}",
+    )
+    (created,) = client.created
+    assert MARKER not in str(created)
+    assert created["error"].startswith("<masked: OutputParserException, ValueError")
+
+
+def test_full_content_sends_the_error_message(default_client: None) -> None:
+    client = RecordingPlainClient()
+    client.create_run(name="parse", inputs={}, run_type="parser", error=f"ValueError('{MARKER}')")
+    assert MARKER in client.created[0]["error"]

@@ -21,8 +21,8 @@ from quiztonic.domain.options import QuizOptions
 from quiztonic.ingestion.sources import FileSource, ingest
 from quiztonic.service import QuizService
 from tests.support.fakes import ScriptedVisionModel, transcribe
+from tests.support.ocr import OCR_TEXTS, PDF_DIR
 from tests.support.service import build_service
-from tests.unit.test_service_ocr import OCR_TEXTS, PDF_DIR
 
 DOC = "drawn-fr"
 

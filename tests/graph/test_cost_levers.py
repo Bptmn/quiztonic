@@ -1,57 +1,15 @@
 """Cost levers of C-38: batch generation of first attempts and the prompt-cache marker."""
 
-import re
 from collections.abc import Sequence
 
-from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import BaseMessage, SystemMessage
 from pydantic import BaseModel
 
 from quiztonic.generation.generator import batch_groups
 from quiztonic.generation.planner import Slot
-from quiztonic.generation.schemas import CandidateBatch, CandidateQuestion
 from quiztonic.llm.port import ModelOutputError
-from tests.graph.conftest import GraphRunner
-from tests.graph.test_graph import always_pass, always_valid
-from tests.support.fakes import Script, ScriptedStructuredModel, candidate_from_prompt
-
-_SLOT_HEADER = re.compile(r"^## Slot \d+$", re.MULTILINE)
-_TYPE = re.compile(r"Question type: (single|multiple)")
-
-
-def _slot_messages(messages: Sequence[BaseMessage]) -> list[list[BaseMessage]]:
-    """One pseudo prompt per slot of a batch request, for ``candidate_from_prompt``."""
-    sections = _SLOT_HEADER.split(str(messages[-1].content))[1:]
-    return [[HumanMessage(section)] for section in sections]
-
-
-def _batch_question(section: list[BaseMessage], variant: int) -> CandidateQuestion:
-    match = _TYPE.search(str(section[0].content))
-    assert match is not None
-    multiple = match.group(1) == "multiple"
-    return candidate_from_prompt(
-        section,
-        type="multiple" if multiple else "single",
-        n_correct=2 if multiple else 1,
-        variant=variant,
-    )
-
-
-def batching(*, drop_last: bool = False, fail: bool = False) -> Script:
-    """Answer batch calls with one valid question per slot, single calls as ``always_valid``."""
-
-    def script(
-        schema: type[BaseModel], messages: Sequence[BaseMessage], tags: Sequence[str]
-    ) -> BaseModel | Exception:
-        if schema is not CandidateBatch:
-            return always_valid(schema, messages, tags)
-        if fail:
-            return ModelOutputError("unparsable batch")
-        sections = _slot_messages(messages)
-        numbers = [int(tag.split("-")[1]) for tag in tags if tag.startswith("slot:")]
-        questions = [_batch_question(s, n) for s, n in zip(sections, numbers, strict=True)]
-        return CandidateBatch(questions=questions[:-1] if drop_last else questions)
-
-    return script
+from tests.support.fakes import ScriptedStructuredModel
+from tests.support.graph import GraphRunner, always_pass, always_valid, batching
 
 
 def _generation_calls(run: GraphRunner) -> list[tuple[str, list[str]]]:

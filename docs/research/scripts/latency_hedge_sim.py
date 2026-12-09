@@ -1,7 +1,7 @@
-"""Simulated p95 per document if stalled verification calls were hedged (LATENCY.md, free).
+"""Simulated p95 per document if stalled verification calls were hedged (latency.md, free).
 
 For every stored ``dev`` run of bench-v1 up to the reference, a slot that lost ``k`` attempts to
-the 60 s call timeout (the verifier's, LATENCY.md section 3.3.2) is assumed to finish
+the 60 s call timeout (the verifier's, latency.md section 3.3.2) is assumed to finish
 ``k * (60 - H - 5)`` seconds earlier with a hedge at ``H`` seconds: the hedge answers in the
 verifier's median 5 s. The regeneration the timeout also caused is not counted, which makes the
 gain conservative on that side; assuming the timed-out slot ends the document makes it

@@ -1,9 +1,10 @@
 """In-memory capture of the runs LangSmith would receive."""
 
+import functools
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
-from typing import Any
+from typing import Any, cast
 
 import langsmith
 import langsmith.run_trees as run_trees
@@ -24,7 +25,7 @@ class RecordingClient(langsmith.Client):
     def create_run(self, **kwargs: Any) -> None:  # type: ignore[override]
         self.created.append(kwargs)
 
-    def update_run(self, run_id: Any, **kwargs: Any) -> None:  # type: ignore[override]
+    def update_run(self, run_id: Any, **kwargs: Any) -> None:
         self.updated.append({"run_id": run_id, **kwargs})
 
     def roots(self) -> list[dict[str, Any]]:
@@ -35,6 +36,11 @@ class RecordingClient(langsmith.Client):
 
     def tags(self) -> set[str]:
         return {tag for run in self.created for tag in run.get("tags") or []}
+
+
+def _clear_env_cache() -> None:
+    """Forget the SDK's cached environment reads (an ``lru_cache`` under ``@overload``s)."""
+    cast("functools._lru_cache_wrapper[object]", ls_utils.get_env_var).cache_clear()
 
 
 @contextmanager
@@ -52,7 +58,7 @@ def capture_runs(*, from_env: bool = False) -> Iterator[RecordingClient]:
     run_trees._CLIENT = client
     if from_env:
         os.environ.update(_ENV)
-    ls_utils.get_env_var.cache_clear()  # the SDK caches environment reads
+    _clear_env_cache()
     try:
         if from_env:
             yield client
@@ -66,4 +72,4 @@ def capture_runs(*, from_env: bool = False) -> Iterator[RecordingClient]:
             else:
                 os.environ[name] = value
         run_trees._CLIENT = saved_client
-        ls_utils.get_env_var.cache_clear()
+        _clear_env_cache()

@@ -14,6 +14,8 @@ JSON_BYTES_PER_CHAR = 6
 JSON_OVERHEAD_BYTES = 64 * 1024
 QUIZ_PATH_PREFIX = "/v1/quizzes"
 UPLOAD_PATH = f"{QUIZ_PATH_PREFIX}/from-file"
+# Routes on one stored quiz, such as POST /v1/quizzes/{id}/attempts (api/memory.py).
+STORED_QUIZ_PREFIX = f"{QUIZ_PATH_PREFIX}/"
 # The demo's review mode re-sends the source with the review (api/review.py).
 REVIEW_PATH = "/demo/reviews"
 REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024
@@ -21,6 +23,18 @@ REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024
 
 class _BodyTooLarge(Exception):
     pass
+
+
+def route_path(scope: Scope) -> str:
+    """The path the routes match: behind a proxy, uvicorn keeps the ``root_path`` prefix in
+    ``path``, and Starlette strips it before routing (``starlette._utils.get_route_path``)."""
+    path: str = scope["path"]
+    root_path: str = scope.get("root_path", "")
+    if root_path and path.startswith(root_path):
+        rest = path[len(root_path) :]
+        if not rest or rest.startswith("/"):
+            return rest
+    return path
 
 
 class BodyLimitMiddleware:
@@ -49,7 +63,7 @@ class BodyLimitMiddleware:
         if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope, receive, send)
             return
-        path = scope["path"]
+        path = route_path(scope)
         if path == REVIEW_PATH:
             limit = self._review_limit
         elif path.startswith(QUIZ_PATH_PREFIX):

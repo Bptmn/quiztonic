@@ -29,8 +29,6 @@ from evals.bench.run import (
 )
 from evals.key_rules import check_inputs_profile
 from evals.replay import (
-    ReplayMetrics,
-    ReplayReport,
     check_one_profile,
     read_reports,
     run_profiles,
@@ -39,16 +37,16 @@ from evals.runner import config_hash
 from quiztonic.cli.measure.common import ProfileName
 from quiztonic.config import Settings
 from quiztonic.domain.options import Focus, QuizOptions
+from tests.support.bench import DOCS, bench_doc, bench_run, replay_of
 from tests.support.cli import option_names
 from tests.unit import test_bench_tooling as tooling
-from tests.unit.test_bench_tooling import DOCS, _doc, _run
 
 EASY = "easy-single"
 bench = tooling.bench  # the small benchmark fixture of the tooling tests
 
 
 def _profiled(profile: str, docs: tuple[str, ...] = DOCS, **changes: Any) -> BenchRun:
-    run = _run([_doc(d, delivery=1.0) for d in docs], **changes)
+    run = bench_run([bench_doc(d, delivery=1.0) for d in docs], **changes)
     return run.model_copy(update={"pins": run.pins.model_copy(update={"profile": profile})})
 
 
@@ -130,7 +128,7 @@ def test_cli_choices_mirror_the_profiles() -> None:
 
 
 def test_runs_recorded_before_profiles_read_as_mixed(tmp_path: Path) -> None:
-    data = _run([_doc("a", delivery=1.0)]).model_dump(mode="json")
+    data = bench_run([bench_doc("a", delivery=1.0)]).model_dump(mode="json")
     del data["pins"]["profile"]
     path = tmp_path / "old.json"
     path.write_text(json.dumps(data), encoding="utf-8")
@@ -259,27 +257,12 @@ def test_replays_refuse_runs_of_two_profiles(tmp_path: Path) -> None:
         check_one_profile([("r", MIXED), ("r", EASY)])
 
 
-def _replay_of(tmp_path: Path, source: Path) -> Path:
-    metrics = ReplayMetrics(
-        items=0, errors=0, invalid_outputs=0, agreement=None, reference_rejected=0,
-        caught_by_code={}, missed_critical=0, extra_rejections=0, extra_by_code={},
-    )  # fmt: skip
-    report = ReplayReport(
-        date="2026-12-04", suite="bench-v1", model="x/y", reasoning=None, sources=[source.stem],
-        budget_usd=0.1, spent_usd=0.0, stopped_by_budget=False, cost_per_verification_usd=None,
-        output_tokens_per_call=None, metrics=metrics, outcomes=[],
-    )  # fmt: skip
-    path = tmp_path / f"replay-{source.stem}.json"
-    path.write_text(report.model_dump_json(), encoding="utf-8")
-    return path
-
-
 def test_runs_and_replays_must_share_a_profile(tmp_path: Path) -> None:
     results = tmp_path / "results"
     (results / "bench-v1").mkdir(parents=True)
     easy = _write(results / "bench-v1", "easy", _profiled(EASY))
     mixed = _write(tmp_path, "mixed", _profiled(MIXED))
-    replay = _replay_of(tmp_path, easy)  # its profile is the profile of the run it read
+    replay = replay_of(tmp_path, easy)  # its profile is the profile of the run it read
     check_inputs_profile([easy], [replay], results)
     with pytest.raises(ValueError, match="different request profiles"):
         check_inputs_profile([mixed], [replay], results)

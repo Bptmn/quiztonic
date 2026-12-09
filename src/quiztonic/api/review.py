@@ -1,6 +1,6 @@
 """The demo's review mode: ``POST /demo/reviews`` saves the owner's judgment of a quiz.
 
-Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start_demo.sh`` sets it), and out of
+Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start.sh`` sets it), and out of
 the OpenAPI contract like the demo page itself (C-49).
 
 The page re-sends the source with the review instead of the server keeping each upload in
@@ -123,7 +123,8 @@ def send_review_feedback(trace_id: str, review_id: str, scores: Mapping[str, flo
     retention, which LangSmith bills as an extended trace.
     """
     client = get_cached_client()
-    project_id = _project_id(client, get_tracer_project())  # LangSmith wants it from now on
+    # create_feedback needs the run's project id (session_id)
+    project_id = _project_id(client, get_tracer_project())
     for name, score in scores.items():
         client.create_feedback(
             run_id=trace_id,

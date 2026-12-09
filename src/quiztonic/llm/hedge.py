@@ -29,8 +29,9 @@ from typing import Any
 
 import structlog
 from langchain_core.messages import BaseMessage
+from pydantic import BaseModel
 
-from quiztonic.llm.port import StructuredModel, T
+from quiztonic.llm.port import StructuredModel
 
 logger = structlog.get_logger("quiztonic.llm")
 
@@ -66,7 +67,7 @@ class HedgedModel:
         self.min_hedge_s = min_hedge_s
         self._clock = clock
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -105,7 +106,7 @@ class HedgedModel:
                 if not task.done():
                     task.cancel()
 
-    async def _first_answer(
+    async def _first_answer[T: BaseModel](
         self,
         first: asyncio.Future[T],
         second: asyncio.Future[T],

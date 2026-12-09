@@ -16,7 +16,8 @@ from quiztonic.domain.options import QuestionType
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
 from quiztonic.llm.costs import CostTracker
 from quiztonic.llm.ocr import PageTranscription
-from quiztonic.llm.port import T
+from quiztonic.llm.port import StructuredModel, VisionModel
+from quiztonic.retrieval.embeddings import TrackableEmbeddings
 
 DIMENSIONS = 64
 _WORD = re.compile(r"\w+", re.UNICODE)
@@ -84,7 +85,7 @@ class ScriptedStructuredModel:
         self._script = script
         self.calls: list[tuple[str, list[str]]] = []
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -216,7 +217,7 @@ class ScriptedVisionModel:
         self.max_running = 0
         self.interrupted: list[int] = []
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],
@@ -249,3 +250,11 @@ class ScriptedVisionModel:
                 callback.record("ocr", self._cost_usd, 1500, 300)
         assert isinstance(outcome, schema)
         return outcome
+
+
+def _conformance(
+    model: ScriptedStructuredModel, vision: ScriptedVisionModel, embeddings: FakeEmbeddings
+) -> tuple[StructuredModel, VisionModel, TrackableEmbeddings]:
+    """Never called: mypy (``make typecheck``) checks that each fake still matches its port,
+    and the subclasses in tests/support/service.py match through their overrides."""
+    return model, vision, embeddings

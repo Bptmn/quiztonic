@@ -8,6 +8,7 @@ problem. It does not propagate: Starlette's ServerErrorMiddleware would re-raise
 server would log it a second time as multiline plain text, breaking the JSON log.
 """
 
+import asyncio
 import time
 import uuid
 
@@ -38,7 +39,8 @@ class RequestContextMiddleware:
         state["request_id"] = request_id
         structlog.contextvars.clear_contextvars()
         structlog.contextvars.bind_contextvars(request_id=request_id)
-        status = 500
+        status: int | None = 500
+        cancelled = False
         started = False
         start = time.perf_counter()
 
@@ -55,6 +57,11 @@ class RequestContextMiddleware:
 
         try:
             await self.app(scope, receive, send_wrapper)
+        except asyncio.CancelledError:  # shutdown: no answer, and not a server error
+            cancelled = True
+            if not started:
+                status = None
+            raise
         except Exception:
             if started:
                 raise  # nothing left to answer with: the server closes the connection
@@ -69,6 +76,7 @@ class RequestContextMiddleware:
                     method=scope["method"],
                     path=scope["path"],
                     status=status,
+                    **({"cancelled": True} if cancelled else {}),
                     duration_ms=round((time.perf_counter() - start) * 1000, 1),
                 )
             structlog.contextvars.clear_contextvars()

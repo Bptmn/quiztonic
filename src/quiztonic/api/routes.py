@@ -2,9 +2,11 @@
 
 Routes only translate HTTP into a ``Source`` and ``QuizOptions`` and hand them to
 ``QuizService.generate``; every domain error becomes an RFC 9457 problem (``problems.py``).
-Uploads are read in chunks so the size cap applies before the whole file is in memory.
+Uploads are read in chunks so the size cap applies before the whole file is in memory, and a
+client that disconnects stops its quiz (``disconnect.py``).
 """
 
+import sqlite3
 import uuid
 from typing import Annotated, Any
 
@@ -15,12 +17,15 @@ from pydantic import ValidationError
 
 from quiztonic import __version__
 from quiztonic.api.auth import require_api_key
-from quiztonic.api.deps import CatalogDep, ServiceDep, SettingsDep
+from quiztonic.api.deps import CatalogDep, OptionalStoreDep, ServiceDep, SettingsDep
+from quiztonic.api.disconnect import until_disconnect
 from quiztonic.api.schemas import Problem, QuizFromTextRequest, UrlSourceIn
 from quiztonic.domain.errors import InvalidRequest, PayloadTooLarge, UpstreamUnavailable
+from quiztonic.domain.memory import QuizResponse, SourceKind, title_of
 from quiztonic.domain.options import QuizOptions
 from quiztonic.domain.report import QuizResult
 from quiztonic.domain.sources import FileSource, Source, TextSource, UrlSource
+from quiztonic.storage.quizzes import QuizStore
 
 router = APIRouter()
 
@@ -89,9 +94,11 @@ async def create_quiz(
     body: QuizFromTextRequest,
     request: Request,
     service: ServiceDep,
+    store: OptionalStoreDep,
     api_key_id: ApiKeyId,
-) -> QuizResult:
-    """Generate a quiz from plain text, Markdown or the address of a public web page."""
+) -> QuizResponse:
+    """Generate a quiz from plain text, Markdown or the address of a public web page; the
+    quiz memory keeps it under the returned ``id``."""
     source: Source
     if isinstance(body.source, UrlSourceIn):
         source = UrlSource(url=body.source.url)
@@ -100,7 +107,8 @@ async def create_quiz(
             text=body.source.text,
             format="markdown" if body.source.type == "markdown" else "plain",
         )
-    return await _generate(service, source, body.options, request, api_key_id)
+    result = await _generate(service, source, body.options, request, api_key_id)
+    return await _remember(store, result, source, api_key_id)
 
 
 @router.post("/quizzes/from-file", responses=_FILE_PROBLEMS)
@@ -108,6 +116,7 @@ async def create_quiz_from_file(
     request: Request,
     service: ServiceDep,
     settings: SettingsDep,
+    store: OptionalStoreDep,
     api_key_id: ApiKeyId,
     file: Annotated[
         UploadFile,
@@ -120,14 +129,40 @@ async def create_quiz_from_file(
         ),
     ],
     options: Annotated[str, Form(description="Quiz options, as a JSON object.")] = "{}",
-) -> QuizResult:
+) -> QuizResponse:
     """Generate a quiz from an uploaded file: PDF, Word, PowerPoint, OpenDocument, EPUB,
-    subtitles, image, Markdown or plain text."""
+    subtitles, image, Markdown or plain text; the quiz memory keeps it under the returned
+    ``id``."""
     parsed = _parse_options(options)
     data = await read_limited(file, settings.limits.max_file_mb)
-    return await _generate(
-        service, FileSource(data=data, filename=file.filename), parsed, request, api_key_id
-    )
+    source = FileSource(data=data, filename=file.filename)
+    result = await _generate(service, source, parsed, request, api_key_id)
+    return await _remember(store, result, source, api_key_id)
+
+
+async def _remember(
+    store: QuizStore | None, result: QuizResult, source: Source, api_key_id: str
+) -> QuizResponse:
+    """Store the delivered quiz in the quiz memory, when it is on. A quiz that cannot be stored
+    (disk full, file locked) is still delivered, with a null ``id``: it is paid for."""
+    quiz_id: str | None = None
+    if store is not None:
+        kind: SourceKind
+        match source:
+            case FileSource():
+                kind, label = "file", source.filename or ""
+            case UrlSource():
+                kind, label = "url", source.url
+            case TextSource():
+                kind, label = ("markdown" if source.format == "markdown" else "text"), source.text
+        title = title_of(label)
+        try:
+            quiz_id = await store.save(result, owner=api_key_id, title=title, source_kind=kind)
+        except (OSError, sqlite3.Error) as exc:
+            structlog.get_logger("quiztonic.api").warning(
+                "quiz_not_stored", error=type(exc).__name__
+            )
+    return QuizResponse(quiz=result.quiz, report=result.report, id=quiz_id)
 
 
 async def _generate(
@@ -142,12 +177,16 @@ async def _generate(
     # included, and every later log line of the request carries it (docs/operations.md#6-logs).
     request.state.trace_id = str(trace_id)
     structlog.contextvars.bind_contextvars(trace_id=str(trace_id))
-    return await service.generate(
-        source,
-        options,
-        request_id=str(request.state.request_id),
-        trace_id=trace_id,
-        api_key_id=api_key_id,
+    # The body is read by now: a client that leaves stops the generation (C-62).
+    return await until_disconnect(
+        request.receive,
+        service.generate(
+            source,
+            options,
+            request_id=str(request.state.request_id),
+            trace_id=trace_id,
+            api_key_id=api_key_id,
+        ),
     )
 
 

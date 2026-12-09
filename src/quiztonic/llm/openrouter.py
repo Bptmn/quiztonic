@@ -26,7 +26,7 @@ from langchain_core.outputs import ChatResult
 from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openrouter import ChatOpenRouter
 from openrouter.errors import NoResponseError, OpenRouterError
-from pydantic import SecretStr
+from pydantic import BaseModel, SecretStr
 
 from quiztonic.config import ReasoningEffort, Settings
 from quiztonic.domain.errors import CreditLimitReached, QuizTonicError, UpstreamUnavailable
@@ -34,13 +34,14 @@ from quiztonic.llm.catalog import FUNCTION_CALLING_MODELS
 from quiztonic.llm.costs import openrouter_call_cost
 from quiztonic.llm.hedge import HedgedModel
 from quiztonic.llm.ocr import OCR_TEMPERATURE
-from quiztonic.llm.port import ModelOutputError, ModelSet, StructuredModel, T
+from quiztonic.llm.port import ModelOutputError, ModelSet, StructuredModel
 from quiztonic.llm.upstream import is_credit_limit
 
 logger = structlog.get_logger("quiztonic.llm")
 
 _PROGRAMMING_ERRORS = (ImportError, NameError, NotImplementedError, AssertionError)
 
+# docs/generation.md#temperatures
 GENERATION_TEMPERATURE = 0.7
 VERIFICATION_TEMPERATURE = 0.0
 JUDGE_TEMPERATURE = 0.0
@@ -145,7 +146,7 @@ class OpenRouterStructuredModel:
         self._other_temperatures: dict[tuple[type[Any], float], Runnable[Any, Any]] = {}
 
     def _runnable_for(
-        self, schema: type[T], temperature: float | None = None
+        self, schema: type[BaseModel], temperature: float | None = None
     ) -> Runnable[Any, Any]:
         if temperature is None or temperature == self._temperature:
             runnable = self._runnables.get(schema)
@@ -158,7 +159,7 @@ class OpenRouterStructuredModel:
             runnable = self._other_temperatures[key] = self._build(schema, temperature)
         return runnable
 
-    def _build(self, schema: type[T], temperature: float) -> Runnable[Any, Any]:
+    def _build(self, schema: type[BaseModel], temperature: float) -> Runnable[Any, Any]:
         extra: dict[str, Any] = {}
         if self._reasoning_effort is not None:
             extra["reasoning"] = {"effort": self._reasoning_effort}
@@ -179,7 +180,7 @@ class OpenRouterStructuredModel:
         )
         return chat.with_structured_output(schema, method=method, strict=True, include_raw=True)
 
-    async def ainvoke(
+    async def ainvoke[T: BaseModel](
         self,
         messages: Sequence[BaseMessage],
         schema: type[T],

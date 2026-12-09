@@ -4,6 +4,7 @@
 import dataclasses
 import hashlib
 import json
+import re
 from collections.abc import Iterable, Mapping
 from typing import Any, get_args
 
@@ -43,13 +44,11 @@ _NOT_HASHED = {"ocr"}
 def config_hash(settings: Settings) -> str:
     """First 8 hex characters of the SHA-256 of the sorted model ids and prompt versions.
 
-    The reasoning settings join the payload only when at least one is set, and the cost levers
-    of C-38 (with the batch prompt's version) only when one is on: the prompt cache is on by
-    default since C-38, whose generation prompt changed anyway. The distractor levers
-    (C-43, with the easy-distractor fragment's version) join it only when one is on, and so
-    does the quote-faithfulness lever of the verifier (C-50, with its fragment's version),
-    and the widening of quotes to whole sentences (C-51). The guess-resistance rule (C-61,
-    with its fragment's version) joins it only when on.
+    The reasoning settings and each optional lever (C-38, C-43, C-50, C-51, C-53, C-55, C-61,
+    and the C-54 verification hedge) join the payload, with their prompt fragment's version when
+    they have one, only when they are on: turning a lever on changes the hash, and earlier hashes
+    stay valid. Levers on by default (prompt cache, deciding quotes, hedge) are therefore in the
+    default hash.
     """
     models = settings.models.model_dump(exclude=_NOT_HASHED)
     payload: dict[str, Any] = {
@@ -88,7 +87,7 @@ def config_hash(settings: Settings) -> str:
         payload["prompts"].append(f"verification_quotes={prompt_version('verification_quotes')}")
     if generation.quote_extension != "off":  # C-51
         payload["quote_levers"] = {"quote_extension": generation.quote_extension}
-    # C-52, C-54: on by default since C-54, so the default hash carries it; 0 drops it.
+    # C-52, C-54: on by default (C-54), so the default hash carries it; 0 drops it.
     if generation.verification_hedge_s > 0:
         payload["latency_levers"] = {"verification_hedge_s": generation.verification_hedge_s}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:8]
@@ -195,11 +194,36 @@ def mask_content(data: Mapping[str, Any]) -> dict[str, Any]:
     return {name: _mask(item, str(name)) for name, item in data.items()}
 
 
+# An exception class at the start of a line of the error the SDK sends: ``repr(exc)``
+# (``Name(...)``) or a traceback's last line (``module.Name: message``). Only names that end like
+# an exception class: a message's continuation line (``Question: ...``) is document text.
+_ERROR_CLASS = re.compile(
+    r"^([A-Za-z_][\w.]*(?:Error|Exception|Exit|Interrupt|Warning|Cancelled|Timeout|Group))[(:]",
+    re.MULTILINE,
+)
+
+
+def mask_error(error: str) -> str:
+    """A run's error without its messages: a parser error quotes the model's answer, so the
+    document (F-31). Keeps the exception class names, in order, and the length."""
+    names = dict.fromkeys(match.rsplit(".", 1)[-1] for match in _ERROR_CLASS.findall(error))
+    return f"<masked: {', '.join(names) or 'error'}; {len(error)} chars>"
+
+
 class MaskingClient(langsmith.Client):
-    """LangSmith client that masks the inputs and outputs of every run it sends."""
+    """LangSmith client that masks the inputs, outputs and errors of every run it sends."""
 
     def __init__(self, **kwargs: Any) -> None:
         super().__init__(hide_inputs=mask_content, hide_outputs=mask_content, **kwargs)
+
+    def _hide_run_error(self, error: Any) -> Any:
+        """Every run error goes through here, on run creation and on run update alike.
+
+        A private SDK hook (langsmith ``Client._hide_run_error``), so the tests of
+        ``test_trace_masking.py`` pin it on both paths.
+        """
+        error = super()._hide_run_error(error)
+        return None if error is None else mask_error(str(error))
 
 
 def install_trace_masking(settings: Settings) -> None:

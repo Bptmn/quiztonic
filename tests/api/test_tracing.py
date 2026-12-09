@@ -6,7 +6,7 @@ from typing import Any
 
 from quiztonic.config import Settings
 from tests.api.conftest import AUTH
-from tests.graph.conftest import SECTIONS, markdown_course
+from tests.support.course import SECTIONS, markdown_course
 from tests.support.service import build_service
 from tests.support.tracing import capture_runs
 

@@ -3,6 +3,8 @@
 **/.env
 **/.env.*
 !.env.example
+# The settings file is mounted read-only, never built into the image (compose.yaml).
+quiztonic.toml
 .git
 .github
 **/.venv
@@ -15,9 +17,15 @@
 .cache
 # The owner's reviews from the demo's review mode hold personal documents (C-49).
 .reviews
+# The landing page (C-65) is published by GitHub Pages, not by the API.
+site
+# The web app's source and its node_modules: the image serves the build committed in src/ (C-67).
+web
 # Claude worktrees (each with its own .venv) and the measurement data weigh gigabytes.
 .claude
 evals
 tests
 docs
 logs
+# The quiz memory of start.sh and make run (C-66).
+data

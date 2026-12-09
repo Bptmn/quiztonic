@@ -6,9 +6,6 @@ from quiztonic.domain.document import (
     Chapter,
     CueSpan,
     Document,
-    DocumentStats,
-    Page,
-    Passage,
     Section,
 )
 from quiztonic.generation.checks import (
@@ -18,54 +15,17 @@ from quiztonic.generation.checks import (
     inverted_stem,
     key_length_cue,
     key_passage_ids,
-    precheck,
 )
 from quiztonic.generation.planner import Slot
 from quiztonic.generation.schemas import CandidateCitation, CandidateQuestion
-
-P1 = "La mitochondrie produit l'essentiel de l'énergie de la cellule sous forme d'ATP."
-P2 = "Le noyau contient l'ADN et il dirige la plupart des activités de la cellule."
-P3 = "Le ribosome assemble les protéines à partir des acides aminés dans le cytoplasme."
-TEXT = f"{P1}\n\n{P2}\n\n{P3}"
-ALL = {"p-0001", "p-0002", "p-0003"}
-
-
-def _make_doc() -> Document:
-    s2 = len(P1) + 2
-    s3 = s2 + len(P2) + 2
-    spans = [(0, len(P1)), (s2, s2 + len(P2)), (s3, len(TEXT))]
-    return Document(
-        text=TEXT,
-        source_type="pdf",
-        pages=[
-            Page(number=1, start=0, end=s3, origin="text_layer"),
-            Page(number=2, start=s3, end=len(TEXT), origin="ocr"),
-        ],
-        sections=[Section(id="s-1", title=None, level=1, start=0, end=len(TEXT))],
-        passages=[
-            Passage(
-                id=f"p-{i:04d}",
-                start=a,
-                end=b,
-                page_start=1,
-                page_end=1,
-                section_id="s-1",
-                origin="ocr" if i == 3 else "text_layer",
-            )
-            for i, (a, b) in enumerate(spans, start=1)
-        ],
-        language="fr",
-        fingerprint="x",
-        stats=DocumentStats(pages=2, chars=len(TEXT), skipped_pages=[]),
-    )
+from tests.support.checks import P1, P2, SLOT_HARD, TEXT, make_doc, overlapping, run_checks
 
 
 @pytest.fixture
 def doc() -> Document:
-    return _make_doc()
+    return make_doc()
 
 
-SLOT_SINGLE = Slot(id="s-01", zone_id=0, difficulty="easy", type="single")
 SLOT_MULTI = Slot(id="s-02", zone_id=0, difficulty="easy", type="multiple")
 
 
@@ -103,13 +63,8 @@ def valid_multi() -> CandidateQuestion:
     )
 
 
-def run(q: CandidateQuestion, doc: Document, *, slot: Slot = SLOT_SINGLE, **kw):  # type: ignore[no-untyped-def]
-    args = {"allowed_ids": ALL, "focus_ids": ALL, "language": "fr"} | kw
-    return precheck(q, slot=slot, document=doc, **args)
-
-
 def test_precheck_accepts_and_resolves_citation(doc: Document) -> None:
-    cits = run(valid_single(), doc)
+    cits = run_checks(valid_single(), doc)
     assert isinstance(cits, list)
     c = cits[0]
     assert c.page == 1
@@ -129,7 +84,7 @@ def test_resolved_citation_uses_passage_offset_page_and_origin(doc: Document) ->
             ]
         }
     )
-    cits = run(q, doc)
+    cits = run_checks(q, doc)
     assert isinstance(cits, list)
     assert cits[0].char_start == TEXT.index("Le ribosome")
     assert cits[0].page == 2
@@ -149,10 +104,10 @@ def test_citations_say_when_in_a_video_and_in_which_chapter_of_a_book(doc: Docum
             "chapters": [Chapter(title="Les organites", start=0, end=s2)],
         }
     )
-    cits = run(valid_single(), timed)
+    cits = run_checks(valid_single(), timed)
     assert isinstance(cits, list)
     assert (cits[0].timestamp, cits[0].chapter) == ("00:01:02.000", "Les organites")
-    plain = run(valid_single(), doc)
+    plain = run_checks(valid_single(), doc)
     assert isinstance(plain, list)
     assert (plain[0].timestamp, plain[0].chapter) == (None, None)
 
@@ -227,49 +182,49 @@ def test_precheck_failures(
     mutate: Callable[[CandidateQuestion], CandidateQuestion],
     code: str,
 ) -> None:
-    result = run(mutate(valid_single()), doc)
+    result = run_checks(mutate(valid_single()), doc)
     assert isinstance(result, Failure)
     assert result.code == code
     assert result.detail
 
 
 def test_failure_detail_names_the_offender(doc: Document) -> None:
-    result = run(_with_passage(valid_single(), "p-9999"), doc)
+    result = run_checks(_with_passage(valid_single(), "p-9999"), doc)
     assert isinstance(result, Failure)
     assert "p-9999" in result.detail
 
 
 def test_first_failure_wins(doc: Document) -> None:
     q = valid_single().model_copy(update={"options": ["A", "A", "B", "C"], "correct_indices": [9]})
-    result = run(q, doc)
+    result = run_checks(q, doc)
     assert isinstance(result, Failure)
     assert result.code == "options_invalid"
 
 
 def test_multiple_requires_two_correct_and_one_wrong(doc: Document) -> None:
     for bad in ([0, 1, 2, 3], [0]):
-        result = run(
+        result = run_checks(
             valid_multi().model_copy(update={"correct_indices": bad}), doc, slot=SLOT_MULTI
         )
         assert isinstance(result, Failure)
         assert result.code == "key_invalid"
-    assert isinstance(run(valid_multi(), doc, slot=SLOT_MULTI), list)
+    assert isinstance(run_checks(valid_multi(), doc, slot=SLOT_MULTI), list)
 
 
 def test_precheck_out_of_focus(doc: Document) -> None:
-    result = run(valid_single(), doc, focus_ids={"p-0002"})
+    result = run_checks(valid_single(), doc, focus_ids={"p-0002"})
     assert isinstance(result, Failure)
     assert result.code == "citation_out_of_focus"
 
 
 def test_passage_not_allowed_is_not_found(doc: Document) -> None:
-    result = run(valid_single(), doc, allowed_ids={"p-0002"})
+    result = run_checks(valid_single(), doc, allowed_ids={"p-0002"})
     assert isinstance(result, Failure)
     assert result.code == "citation_not_found"
 
 
 def test_language_check_skipped_when_none(doc: Document) -> None:
-    assert isinstance(run(_in_english(valid_single()), doc, language=None), list)
+    assert isinstance(run_checks(_in_english(valid_single()), doc, language=None), list)
 
 
 # --- inverted stems --------------------------------------------------------------------------
@@ -355,7 +310,7 @@ LEGITIMATE_STEMS = [
 @pytest.mark.parametrize("stem", INVERTED_STEMS)
 def test_inverted_stems_are_rejected(doc: Document, stem: str) -> None:
     assert inverted_stem(stem) is not None
-    result = run(valid_single().model_copy(update={"stem": stem}), doc, language=None)
+    result = run_checks(valid_single().model_copy(update={"stem": stem}), doc, language=None)
     assert isinstance(result, Failure)
     assert result.code == "negated_stem"
     assert "ask for what is true" in result.detail
@@ -377,7 +332,7 @@ def test_stem_check_runs_before_the_citations(doc: Document) -> None:
     q = _with_passage(valid_single(), "p-9999").model_copy(
         update={"stem": "Laquelle de ces structures ne produit pas d'énergie ?"}
     )
-    result = run(q, doc)
+    result = run_checks(q, doc)
     assert isinstance(result, Failure) and result.code == "negated_stem"
 
 
@@ -433,17 +388,17 @@ def test_precheck_runs_the_key_length_check_only_when_asked(doc: Document) -> No
             ]
         }
     )
-    assert not isinstance(run(long_key, doc), Failure)
-    failure = run(long_key, doc, key_length_check=True)
+    assert not isinstance(run_checks(long_key, doc), Failure)
+    failure = run_checks(long_key, doc, key_length_check=True)
     assert isinstance(failure, Failure) and failure.code == "length_cue"
-    assert not isinstance(run(valid_single(), doc, key_length_check=True), Failure)
+    assert not isinstance(run_checks(valid_single(), doc, key_length_check=True), Failure)
 
 
 def test_precheck_widens_quotes_to_their_sentence_only_when_asked(doc: Document) -> None:
-    plain = run(valid_single(), doc)
+    plain = run_checks(valid_single(), doc)
     assert isinstance(plain, list)
     assert plain[0].quote == "produit l'essentiel de l'énergie de la cellule"
-    widened = run(valid_single(), doc, quote_extension="sentence")
+    widened = run_checks(valid_single(), doc, quote_extension="sentence")
     assert isinstance(widened, list)
     (citation,) = widened
     assert citation.quote == P1
@@ -464,9 +419,9 @@ def test_precheck_merges_quotes_that_widen_to_the_same_sentence(doc: Document) -
             ]
         }
     )
-    plain = run(q, doc, slot=SLOT_MULTI)
+    plain = run_checks(q, doc, slot=SLOT_MULTI)
     assert isinstance(plain, list) and len(plain) == 2
-    widened = run(q, doc, slot=SLOT_MULTI, quote_extension="sentence")
+    widened = run_checks(q, doc, slot=SLOT_MULTI, quote_extension="sentence")
     assert isinstance(widened, list)
     (citation,) = widened
     assert citation.quote == P1
@@ -492,14 +447,12 @@ def test_precheck_never_widens_past_the_section(doc: Document) -> None:
             ]
         }
     )
-    widened = run(q, split, quote_extension="sentence_next")
+    widened = run_checks(q, split, quote_extension="sentence_next")
     assert isinstance(widened, list)
     assert widened[0].quote == P2
 
 
 # --- difficulty features (C-48) -------------------------------------------------------
-
-SLOT_HARD = Slot(id="s-03", zone_id=0, difficulty="hard", type="single")
 
 
 def _hard(citations: list[tuple[str, str, list[int]]]) -> CandidateQuestion:
@@ -513,39 +466,32 @@ def _hard(citations: list[tuple[str, str, list[int]]]) -> CandidateQuestion:
     )
 
 
-def _overlapping(doc: Document) -> Document:
-    """``doc`` with p-0001 reaching into p-0002, as neighbours of one section do (§4.4)."""
-    first, second, third = doc.passages
-    widened = first.model_copy(update={"end": second.start + 10})
-    return doc.model_copy(update={"passages": [widened, second, third]})
-
-
 def test_hard_question_citing_two_distinct_passages_passes(doc: Document) -> None:
     candidate = _hard(
         [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [0])]
     )
-    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
+    assert not isinstance(run_checks(candidate, doc, slot=SLOT_HARD), Failure)
 
 
 def test_hard_question_citing_one_passage_is_refused_with_a_retry_message(doc: Document) -> None:
     candidate = _hard(
         [("p-0001", "La mitochondrie produit", [0]), ("p-0001", "l'essentiel de l'énergie", [0])]
     )
-    failure = run(candidate, doc, slot=SLOT_HARD)
+    failure = run_checks(candidate, doc, slot=SLOT_HARD)
     assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
     assert "(p-0001)" in failure.detail
     assert "a related passage, or a main passage that is not its neighbour" in failure.detail
     # The same question is fine at another level: the check is the hard level's only.
     medium = Slot(id="s-04", zone_id=0, difficulty="medium", type="single")
-    assert not isinstance(run(candidate, doc, slot=medium), Failure)
+    assert not isinstance(run_checks(candidate, doc, slot=medium), Failure)
 
 
 def test_overlapping_neighbours_count_as_one_passage(doc: Document) -> None:
     candidate = _hard(
         [("p-0001", "La mitochondrie produit", [0]), ("p-0002", "Le noyau contient", [0])]
     )
-    assert not isinstance(run(candidate, doc, slot=SLOT_HARD), Failure)
-    failure = run(candidate, _overlapping(doc), slot=SLOT_HARD)
+    assert not isinstance(run_checks(candidate, doc, slot=SLOT_HARD), Failure)
+    failure = run_checks(candidate, overlapping(doc), slot=SLOT_HARD)
     assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
 
 
@@ -553,14 +499,14 @@ def test_a_quote_that_supports_only_a_distractor_does_not_count(doc: Document) -
     candidate = _hard(
         [("p-0001", "La mitochondrie produit", [0]), ("p-0003", "Le ribosome assemble", [2])]
     )
-    failure = run(candidate, doc, slot=SLOT_HARD)
+    failure = run_checks(candidate, doc, slot=SLOT_HARD)
     assert isinstance(failure, Failure) and failure.code == "hard_one_passage"
 
 
 def test_answer_passage_count_counts_distinct_passages_behind_the_key(doc: Document) -> None:
     pairs = [("p-0001", [0]), ("p-0002", [0]), ("p-0003", [1])]
     assert answer_passage_count(doc, pairs, [0]) == 2
-    assert answer_passage_count(_overlapping(doc), pairs, [0]) == 1
+    assert answer_passage_count(overlapping(doc), pairs, [0]) == 1
     assert answer_passage_count(doc, pairs, [0, 1]) == 3
     assert key_passage_ids(pairs, [1]) == ["p-0003"]
 

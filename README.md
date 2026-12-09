@@ -10,7 +10,7 @@
 
 A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitles, an image or a web page into a quiz whose every answer is quoted from the document and re-checked by a second model, for about two cents per ten questions.
 
-[Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
+[Website](https://bptmn.github.io/quiztonic/) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
 
 </div>
 
@@ -25,7 +25,7 @@ Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, 
 - 📄 **Many formats**: PDF (scans read by OCR), Word, PowerPoint, OpenDocument, EPUB, SRT and WebVTT subtitles, PNG, JPEG and WebP images, Markdown, plain text, a public web page. French and English documents.
 - 💸 **About $0.02 for 10 questions**, with the cost of each quiz reported per task, in real provider dollars, never a silent zero.
 - ⏱️ **Graceful limits**: a 120 s deadline yields a partial quiz with the questions already accepted; errors are RFC 9457 problems with stable codes.
-- 🐳 **One container, nothing stored**: no database, no document or quiz kept; your own OpenRouter key pays the model calls.
+- 🐳 **One container, your quizzes kept, never your documents**: each quiz is saved in one local SQLite file to review or retake later (90 days by default, deletable, can be turned off); your own OpenRouter key pays the model calls.
 
 ## 🧭 How it works
 
@@ -45,10 +45,11 @@ A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The
 
 ## 🧱 Architecture
 
-One stateless API in one container:
+One API in one container, whose only state is the quiz memory, a SQLite file:
 
-- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and a `/demo` test page with a review mode that keeps reviews on your machine.
+- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and the `/demo` web app (React, shipped prebuilt) with a review mode that keeps reviews on your machine.
 - **`service`**: `QuizService` chains ingestion, index and graph for one request.
+- **`storage`**: the quiz memory, delivered quizzes and attempts in one SQLite file (Python's own `sqlite3`), per client key.
 - **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
 - **`ingestion`**, **`retrieval`**, **`llm`**: one reader per format, the passage index, the model port and OpenRouter adapter with routing per task and cost tracking.
 
@@ -69,13 +70,13 @@ Quality is not asserted, it is measured, and the unflattering results are publis
 
 | Bench | What it measures | Cost |
 |---|---|---|
-| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | about $0.08 (smoke) to $0.55 (dev) per run |
-| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about $0.16 per run |
+| **Quality bench** ([`evals/datasets/bench-v1/`](evals/datasets/bench-v1/README.md)) | Generates quizzes on 33 frozen documents (75 % French, 2 to 86 pages: courses, theses, public reports, invented-fact fiction), with a `dev` split for tuning and a `test` split read at most 3 times per version. Files are pinned by SHA-256: changing one fails the tests. | under $0.10 (smoke) to about $0.45 (dev) per run ([tiers](docs/quality-bench.md#splits-and-tiers)) |
+| **Screening subset** (`--subset screen`) | 6 of the 16 `dev` documents, chosen to cover lengths, languages and genres. A first filter for model swaps and big prompt changes: only a clear trend goes on to full `dev`, where the response cache replays the 6 documents already paid for. | about a third of a `dev` run |
 | **Reading bench** ([`evals/datasets/corpus/`](evals/datasets/corpus/README.md)) | Reads files in every supported format, with no model, and flags any change in the extracted text. | free, offline |
 
 Runs are compared with confidence intervals (`quiztonic quality compare`), a response cache replays model calls already paid for, and every conclusion lives in a dated report in [`evals/results/`](evals/results/README.md).
 
-**Current `dev` reference** (2026-12-07, default configuration, three runs of 16 documents):
+**Current `dev` reference** (2026-12-07, three runs of 16 documents; one generation-rule change behind the current defaults):
 
 | Metric | Value |
 |---|---|
@@ -128,11 +129,10 @@ You need [uv](https://docs.astral.sh/uv/) (it installs Python 3.14 itself) or Do
 
 ```bash
 git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
-cp .env.example .env         # then set OPENROUTER_API_KEY, nothing else
-make demo                    # throwaway client key, opens http://127.0.0.1:8000/demo
+./start.sh                   # asks for the OpenRouter key once, opens http://127.0.0.1:8000/demo
 ```
 
-`make demo` creates a client key that lives as long as the server, opens the test page and streams readable logs. Paste the key, pick a file (or paste text, or give a web address), choose the number of questions and the difficulty, and generate. The page's review mode lets you judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace.
+`./start.sh` (or `make demo`) offers to install uv if it is missing, asks for your OpenRouter key the first time and saves it in `.env`, checks it with OpenRouter (free), installs the dependencies, then starts the server with a client key that lives as long as it and opens the web app with that key already in it. No Node is needed: the app comes prebuilt. Pick a file (or paste text, or give a web address), choose the number of questions and the level, and make the quiz; it comes one card at a time, each answer with the quote that proves it. `./start.sh --review` adds a review mode to judge each question; reviews stay on your machine, in `.reviews/`, and with LangSmith tracing on only their figures (agreement, defect counts) are copied to the quiz trace. `--dev` reloads the server on every code change. That `.env` holds the key and nothing else: every other setting has a default, and the few you may want to change go in an optional `quiztonic.toml` ([configuration](docs/configuration.md#settings-file)).
 
 With Docker, or to call the API directly:
 
@@ -150,7 +150,7 @@ The interactive API contract is served at `/docs`. A quiz takes tens of seconds 
 
 ## 🔒 Security
 
-- **Nothing stored**: no document, no quiz, no client key in clear (only SHA-256 hashes, in the environment).
+- **No document stored**: the quiz memory keeps each delivered quiz (with its quotes) and your scores in a local file, per client key, for 90 days by default; never the document, never a client key in clear (only SHA-256 hashes, in the environment).
 - **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, traces keep steps, models, verdicts, tokens and costs, and every text that may come from the document is replaced by its length (`QUIZTONIC_TRACE_CONTENT=masked`; `full` sends it whole, for debugging on your own documents).
 - **Hostile files**: archive checks before any office or book parser, caps on pages, characters, XML nodes and HTML tags, DRM refused.
 - **Web pages**: public addresses only (SSRF guard on every redirect), HTML only, 5 MB and 10 s at most, no cookies.

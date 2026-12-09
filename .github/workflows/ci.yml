@@ -16,10 +16,11 @@ permissions:
 # Actions are pinned by commit SHA (a tag can be moved to other code); the comment gives the
 # version, and Dependabot (.github/dependabot.yml) updates both.
 
-# A new push to the same branch or pull request cancels the run it makes obsolete.
+# A new push to a pull request cancels the run it makes obsolete. Runs on main and feat/mvp are
+# never cancelled, so every merge commit keeps its result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -31,13 +32,47 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          # Same uv as the Dockerfile (uv:0.11) and the build backend (uv_build<0.12).
+          # Same uv as the Dockerfile (uv:0.11). The build backend has its own range in
+          # pyproject.toml (uv_build>=0.11.3,<0.14.0).
           version: ">=0.11.3,<0.12"
       - run: uv sync --locked
       # The Makefile targets developers run before pushing, so CI and local checks match.
       - run: make lint
       - run: make typecheck
       - run: make test
+
+  # The web app (web/, C-67). Users run its committed build with uv only: this job checks the
+  # source and that the committed build is exactly the build of this source.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.node-version
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      # The typed client is generated from the OpenAPI contract snapshot.
+      - run: npm run gen:api
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Check that the committed build and client match the source
+        run: |
+          changed="$(git status --porcelain -- src/api/schema.ts ../src/quiztonic/api/static/app)"
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "::error::Rebuild the web app (make web-build) and commit src/quiztonic/api/static/app/ and web/src/api/schema.ts."
+            exit 1
+          fi
 
   secrets:
     runs-on: ubuntu-latest

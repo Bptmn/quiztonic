@@ -5,11 +5,6 @@ from evals.candidates import Candidate, apply_candidate
 from quiztonic.config import Settings
 
 
-@pytest.fixture
-def settings() -> Settings:
-    return Settings(_env_file=None, openrouter_api_key="sk-or-test", api_key_hashes=["0" * 64])
-
-
 def test_candidate_label_names_the_effort() -> None:
     assert Candidate(model="a/x").label == "a/x"
     assert Candidate(model="a/x", reasoning="low").label == "a/x@low"

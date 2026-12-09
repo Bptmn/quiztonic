@@ -10,9 +10,9 @@ from quiztonic.domain.document import Document
 from quiztonic.domain.quiz import Citation, Question, Quiz
 from quiztonic.domain.report import BlindCheckReport, CostBreakdown, GenerationReport, QuizResult
 from quiztonic.generation.schemas import Verification
-from tests.graph.conftest import SECTIONS, ingest_markdown, markdown_course
-from tests.graph.test_graph import verdict
+from tests.support.course import SECTIONS, ingest_markdown, markdown_course
 from tests.support.fakes import ScriptedStructuredModel
+from tests.support.graph import verdict
 
 DOCUMENT = ingest_markdown(markdown_course(SECTIONS))
 

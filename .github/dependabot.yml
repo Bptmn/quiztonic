@@ -1,7 +1,7 @@
 # Dependency updates, one grouped pull request per ecosystem and per week, into the default
 # branch. A release must be a week old before it is proposed: most malicious versions
 # are found and pulled within days. Review a uv.lock update like code: a new package needs a
-# permissive licence (CLAUDE.md, "Secrets, git and dependencies").
+# permissive licence (AGENTS.md, "Secrets, Git and dependencies").
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -29,11 +29,31 @@ updates:
     commit-message:
       prefix: build
 
+  # The web app's packages (web/package-lock.json, C-67): only its build is shipped, and a
+  # bump that changes the build must come with the rebuilt app (make web-build), or CI fails.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      web:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: build
+
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+    # Patch tags and digests only: the Python version moves deliberately, together with
+    # pyproject.toml (requires-python) and .python-version.
+    ignore:
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
     commit-message:
       prefix: build

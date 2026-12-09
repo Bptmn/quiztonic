@@ -60,7 +60,7 @@ What the status means:
 
 1. [`docs/quality-bench.md`](../../docs/quality-bench.md): how quality is measured.
 2. [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md): every quality bench run at a glance.
-3. The current documents, from most useful to most specialized: `RULE_B.md` and `PROMPT_A.md` (the two latest generation changes), `PLAIN_LLM.md`, `OCR.md`, then `JUDGE_CALIBRATION.md` before using the judge.
+3. The latest quality work: [`docs/research/difficulty-levels.md`](../../docs/research/difficulty-levels.md) and [`docs/research/citation-support.md`](../../docs/research/citation-support.md), then `bench-v1/GENERATOR_SCREEN.md` and `PLAIN_LLM.md`; `OCR.md`; `JUDGE_CALIBRATION.md` before using the judge; `RULE_B.md` and `PROMPT_A.md` for older generation changes.
 
 Historical and superseded documents only serve to find out why a decision was taken.
 

@@ -235,7 +235,8 @@ async def replay_item(
 ) -> ReplayOutcome:
     """Verify one recorded candidate with ``model``.
 
-    ``evidence_k`` passages are retrieved per option from ``index``, as in the product (§5.3);
+    ``evidence_k`` passages are retrieved per option from ``index``, as in the product
+    (docs/retrieval.md#three-uses-of-search);
     ``None`` gives the verifier every passage of the document instead, with the same prompt, and
     needs no index. ``quote_faithfulness`` is the verifier lever of C-50. Model failures
     and an invalid verifier output are non-verdicts (``accepted=None``).

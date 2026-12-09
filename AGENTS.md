@@ -20,23 +20,26 @@ Python 3.14 with uv.
 
 ```bash
 make install     # uv sync --locked, then installs the pre-commit hooks (ruff, gitleaks)
-make lint        # ruff check, ruff format --check, shellcheck start_demo.sh
+make lint        # ruff check, ruff format --check, shellcheck start.sh
 make format      # ruff fix and format
-make typecheck   # mypy --strict on src and evals
+make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
-make demo        # start_demo.sh: ephemeral client key, opens /demo, readable logs (PORT=, ARGS=--no-open)
+make demo        # ./start.sh, the app as a user gets it: OpenRouter key asked once (.env), /demo opened ready (PORT=, ARGS="--review --dev --no-open")
+make web-check   # the web app (web/, Node): typed client from the OpenAPI snapshot, tsc, eslint, vitest
+make web-build   # rebuild the committed web app into src/quiztonic/api/static/app/ (make web-install first)
 ```
 
 - **One test:** `uv run pytest tests/unit/test_pdf.py::test_name -q`.
 - **Intended OpenAPI contract change:** `UPDATE_SNAPSHOT=1 uv run pytest tests/api/test_openapi_contract.py`.
 - **Client key:** `uv run quiztonic hash-key` prints the key once, with its SHA-256. Only the hash goes in `QUIZTONIC_API_KEY_HASHES`.
 - **Container:** `docker compose up -d --build`. Compose reads `.env`.
-- **CI** (`.github/workflows/ci.yml`) runs these checks, gitleaks and `docker build`, on pull requests and on the default branch only: run `make lint typecheck test` before any push.
+- **CI** (`.github/workflows/ci.yml`) runs these checks, the web app's checks, gitleaks and `docker build`, on pull requests and on the default branch only: run `make lint typecheck test` before any push, and `make web-check web-build` too after a change to `web/` or to the OpenAPI contract.
+- **Web app:** `web/` (React, TypeScript, Vite; Node only to change it, version in `web/.node-version`). Its build is committed in `src/quiztonic/api/static/app/`, so users need uv only; CI fails if the committed build or `web/src/api/schema.ts` differs from a fresh one. How to work on it: `docs/development.md`, "Web app".
 - **Two measurement benches** (C-25, C-37):
   - **Quality bench** (`quiztonic quality …`, `make quality-*`): the frozen `evals/datasets/bench-v1/` generates quizzes and measures their quality (see "Benchmark" below).
   - **Reading bench** (`make reading-*`, `quiztonic reading check`): how files are read, no model, free and offline.
-  - The old names (`quiztonic bench`, `make bench-*`, `make corpus`, `make corpus-check`, `make eval`) are deprecated aliases for one version. The eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired: their documents are in bench-v1's `dev` split.
+  - The old names (`quiztonic bench`, `make bench-*`, `make corpus`, `make corpus-check`, `make eval`) were removed on 2026-12-08. The eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired: their documents are in bench-v1's `dev` split.
 - **Free offline commands:**
   - `make reading-fetch` downloads the multi-format corpus listed in `evals/datasets/corpus/`, checks the SHA-256 of each file and generates the synthetic files.
   - `make reading-check` runs that corpus through the current ingestion.
@@ -46,21 +49,21 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 ### Paid commands (real OpenRouter credits)
 
 - **Quality bench runs:** `make quality-smoke`, `make quality-dev`, `make quality-test` (`quiztonic quality run`, always with `--budget-usd`). Options through `ARGS=`: `--judge`, `--repeat N`, `--no-cache`, `--langsmith`.
-- **Other paid commands:** `quiztonic replay-verifier` (`--plant wrong_key|true_distractor|wrong_passage` measures planted defects), `quiztonic answer-check`, `uv run python -m quiztonic.smoke` (checks the configured models live, a few cents).
+- **Other paid commands:** `quiztonic replay-verifier` (`--plant wrong_key|true_distractor|uncited_true_distractor|wrong_passage` measures planted defects), `quiztonic answer-check`, `uv run python -m quiztonic.smoke` (checks the configured models live, a few cents).
 - **Before running any of them:** estimate the total cost of the whole task and state it. Ask the maintainer before the task as a whole goes above about $1.
 - **Reports** are written to `evals/results/` and versioned.
 - **LangSmith traces are off by default** for every `quiztonic` command, even with `LANGSMITH_TRACING=true` in `.env` (C-29). Pass `--langsmith` only when a trace is needed, on a small run: one trace per document for quality bench runs, one per command for replays. The API keeps tracing per `LANGSMITH_TRACING`, one trace per quiz.
 - **Mirroring a run into LangSmith:** `quiztonic quality publish RUN... --yes` (`make quality-publish RUN=...`) uploads a recorded quality-bench run as a LangSmith experiment, for the comparison view (C-58). No model call and no regeneration, but one long-lived trace (400-day retention) per document: publish references and milestone runs only, never every trial. Without `--yes` it only prints the trace count; an experiment name already in LangSmith is refused. The versioned report stays the measure.
-- **Judge off by default** (C-30): `quality run` calls it only with `--judge` (about $0.024 a question, $4.4 on `dev`). Use it for a change that can move answer correctness, or for a version's milestone run.
+- **Judge off by default** (C-30): `quality run` calls it only with `--judge` (about ten times the cost of generation; figures in `docs/quality-bench.md`, "Splits and tiers"). Use it for a change that can move answer correctness, or for a version's milestone run.
 - **Response cache** (C-30): `quality run` replays identical model calls from `.cache/quiztonic/llm.sqlite` in the main checkout (shared by worktrees), at their recorded cost and duration, so reports keep the product cost and latency and also show the money actually spent and the hit rate. Run `k` of `--repeat` replays only run `k`: `--repeat 2` after a single run pays for run 2 only. A run at 100 % hits is a copy, not a new sample. `--no-cache` pays every call.
 - **Cheapest measurement first:**
 
   | Change | Measure |
   |---|---|
-  | Verifier rules, key rules, judge, metrics, reports | Replay the saved questions: `replay-verifier`, `key-rules`, `blind-solve`, `answer-check` on stored bench-v1 runs (`--suite bench-v1` is the default; cents) |
+  | Verifier rules, key rules, judge, metrics, reports | Replay the saved questions on stored bench-v1 runs: `replay-verifier`, `answer-check` (`--suite bench-v1` is the default), `key-rules`, `blind-solve` (`--runs <run.json>`); cents |
   | Verifier model or prompt | Replay first; then a new run, where the cache replays every first generation and only verification is paid |
-  | Generation model, prompt or settings | New run: `smoke` (about $0.08) first, then one `dev` (about $0.55); a second `dev` run only if the first is `inconclusive` |
-  | Model swap or big prompt change (large effect expected) | Screening run first: `make quality-screen` (6 `dev` documents, about $0.16), compared free with `compare --subset screen` against a stored full `dev` run; full `dev` only if promoted (the cache replays the 6 documents). Rule and widths: `docs/quality-bench.md`, "Screening subset" |
+  | Generation model, prompt or settings | New run: `smoke` first, then one `dev`; a second `dev` run only if the first is `inconclusive`. Tier costs: `docs/quality-bench.md`, "Splits and tiers", or `make quality-estimate` |
+  | Model swap or big prompt change (large effect expected) | Screening run first: `make quality-screen` (6 `dev` documents), compared free with `compare --subset screen` against a stored full `dev` run; full `dev` only if promoted (the cache replays the 6 documents). Rule and widths: `docs/quality-bench.md`, "Screening subset" |
 
   Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, where `Ref.` marks references). Reports of the retired eval suites in `evals/results/*.md` are history only. Never re-run a baseline that already exists for that code.
 
@@ -88,8 +91,8 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 
 **Layering** (enforced by `tests/unit/test_layers.py`: a new top-level module needs a layer there)
 - `domain` depends on nothing. `ingestion`, `retrieval` and `llm` depend on `domain`, and `generation` on those three.
-- `service` orchestrates; `wiring` builds the real dependencies; `api` uses `service`, `domain` and `wiring`.
-- `cli` (the product CLI) has `hash-key` only. The measurement commands live in `cli/measure/` and are added only when the checkout holds `evals/`, so the Docker image has none of them (`tests/unit/test_cli_package.py`).
+- `service` orchestrates; `wiring` builds the real dependencies; `storage` (the quiz memory, one SQLite file) depends on `domain` only; `api` uses `service`, `storage`, `domain` and `wiring`.
+- `cli` (the product CLI) has `hash-key` and `config` (check and tidy `.env` and `quiztonic.toml`) only. The measurement commands live in `cli/measure/` and are added only when the checkout holds `evals/`, so the Docker image has none of them (`tests/unit/test_cli_package.py`).
 - The API request DTOs (`api/schemas.py`) are separate from the domain models; the success response reuses the domain `QuizResult`, and the OpenAPI snapshot test guards that contract.
 
 **Wiring:** `wiring.py` builds the real dependencies once (httpx clients, model catalog, models per task, embeddings). The API lifespan and the measurement commands share them. `create_app(settings=None, *, service=None, catalog=None)` takes fakes in tests.
@@ -118,6 +121,8 @@ make demo        # start_demo.sh: ephemeral client key, opens /demo, readable lo
 - Generation and verification must come from different model families, unless `QUIZTONIC_ALLOW_SAME_FAMILY` is set.
 - `CostTracker` is a LangChain callback, one per request, that adds up the cost per `task:*` tag. A cost is never a silent zero: when the provider omits it, it is estimated and flagged as estimated.
 - Prompts are versioned Markdown files in `llm/prompts/`.
+
+**Web app:** `/demo` is a plain client of the public endpoints, outside the OpenAPI contract; `api/demo.py` serves its committed build on each screen address (`PAGE_PATHS`) with a strict CSP, and marks review mode on `<body>`. Its types come from the OpenAPI snapshot (`npm run gen:api`), never written by hand.
 
 **Errors:** domain exceptions carry a stable machine code (`domain/errors.py`) and become RFC 9457 problems (`api/problems.py`). Any exception from a model call is turned into a domain error.
 
@@ -150,7 +155,7 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
 ## Docs and decisions
 
 - **Two tiers:** [`docs/README.md`](docs/README.md) is the guide for people (short, linked); the other pages in `docs/` are the exhaustive reference, one per part, listed in [`docs/index.md`](docs/index.md). Each fact lives on one page; others link to it.
-- **Identifiers:** `F-n` functional and `N-n` non-functional requirements, `Q-n` open questions (product reference); `D-n` product decisions and `C-n` design choices ([`docs/decisions.md`](docs/decisions.md)).
+- **Identifiers:** `F-n` functional and `N-n` non-functional requirements, `Q-n` open questions (product reference); `Dn` product decisions and `C-n` design choices ([`docs/decisions.md`](docs/decisions.md)).
 - **Behaviour changes:** update the part's reference page ([`docs/index.md`](docs/index.md) says which), [`docs/decisions.md`](docs/decisions.md) for a new lasting choice, and [`docs/status.md`](docs/status.md) when a version, a default, a bench reference or a pending decision changes.
 - **Measurements and their conclusions:** in `evals/results/*.md` (`COST.md`, `BENCHMARK.md`, `TUNING.md`…), `evals/results/bench-v1/` (runs, `HISTORY.md`) and `docs/research/`; `evals/results/README.md` lists them. Each conclusion document opens with a status line (`> **Status as of …**`, `> **État au …**` in older ones): keep it true.
 
@@ -158,8 +163,10 @@ Quality decisions (prompts, models, verifier, generation settings) rest on the q
 
 Each happened at least twice; the rule is what prevents it.
 
-- **`C-n` numbers collide between parallel branches.** On a branch, write `C-new`; give the real numbers in the last commit, after merging the base branch, then search for leftover markers.
+- **`C-n` numbers collide between parallel branches.** On a branch, write `C-new`; give the real numbers in the last commit, after merging the base branch, then search for leftover markers. Replace each marker by hand, never with a bulk replace: one rewrote the rule in `docs/decisions.md` that describes `C-new`.
 - **Pushing again while CI is red.** After each push, wait for the checks (`gh pr checks --watch`) and fix them before the next push.
 - **gitleaks false positives** on measurement reports: never name a field `key`, `token` or `secret` unless it is one. The pre-commit hook (installed by `make install`) and CI run gitleaks; check a new report type before pushing it.
 - **LangSmith left on by accident** (about 4,800 traces, quota gone): every new entry point that calls a model runs untraced unless `--langsmith`, with a test (`tests/unit/test_cli_tracing.py`).
+- **Figures and references copied into several pages drift apart** (bench costs were in eight files, in three versions; the benchmark skill named a stale reference run). A figure, default or reference run lives on its owning page ([`docs/index.md`](docs/index.md) says which; reference runs only in `docs/status.md`) and other pages link to it. `tests/unit/test_docs_links.py` and `tests/unit/test_configuration_doc.py` catch broken links and settings missing from `docs/configuration.md`.
+- **Comments and reference pages that tell the history** ("no longer", "since v0.xx", "§9.4" of a document that is gone) go stale at the next change. Describe current behaviour and cite a page anchor or a decision number; history goes in `docs/history.md`, `docs/decisions.md` and Git.
 - **Pull request titles:** in the commit format `type(scope): summary` (the title becomes the merge commit); the description in plain English, for people.

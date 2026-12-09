@@ -39,14 +39,14 @@ You give QuizTonic a document; it gives back a multiple-choice quiz where:
 - 🗺️ the questions **cover the whole document**, not just its first pages;
 - 💸 the response says **what the quiz cost**, task by task.
 
-It is an API, not an app: a client (a learning platform, a script, the bundled `/demo` page) sends a document and options, and receives JSON. Nothing is stored.
+It is an API, not an app: a client (a learning platform, a script, the bundled `/demo` page) sends a document and options, and receives JSON. The document is never kept; the quiz is, so that its owner can review or retake it ([quiz memory](api.md#quiz-memory)).
 
 ### A quiz in numbers
 
 Orders of magnitude from the quality bench, 2026-12-07; each figure is kept with its conditions in [status.md](status.md):
 
 - **Cost:** about $0.002 a question, $0.02 for 10, plus about $0.0015 per page read by OCR.
-- **Time:** tens of seconds; the slowest quiz of a bench run takes 81 s on average, under a 120 s deadline.
+- **Time:** tens of seconds; the slowest quiz of a bench run takes 81 s on average (target: 90 s; every request stops at 120 s).
 - **Delivery:** 544 questions out of 545 asked.
 - **Weak spots:** hard questions rarely need real multi-step reasoning (8 %); easy ones are often guessable (8 in 10).
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ## Index and plan
 
-- **Index:** the passages' embeddings in a numpy matrix, cosine similarity, built per request and never saved.
+- **Index:** a similarity search over the document's passages, built per request and never saved.
 - **Three uses:** related passages for hard questions, evidence for each option during verification, duplicate detection.
 - **Plan:** N equal zones for N questions, deterministic and seeded, so the same document gives the same plan.
 
@@ -129,31 +129,33 @@ flowchart LR
 
 - **One model per task,** through OpenRouter: generation, verification, blind check, OCR, embeddings (and a judge for measurements).
 - **Checked at startup:** every configured model must exist; generation and verification must come from different families.
-- **Cost tracking:** a callback adds up the real cost per task; a missing cost is estimated and flagged, never a silent zero.
+- **Cost tracking:** the real cost of every call is added up per task; a missing cost is estimated and flagged, never a silent zero.
 - **Data policy:** providers that keep or train on data are excluded by default.
 
-→ Reference: [models and costs](models-and-costs.md) · current defaults in [status.md](status.md#default-configuration)
+→ Reference: [models and costs](models-and-costs.md) · default models in its [routing table](models-and-costs.md#routing-per-task)
 
 ## API and demo page
 
 - **Endpoints:** a JSON route for text and web addresses, a multipart route for files, plus health and readiness.
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
-- **Errors:** RFC 9457 problems with stable machine codes.
-- **`/demo`:** a test page; with `make demo`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
+- **Errors:** a standard error format (RFC 9457) with stable machine codes.
+- **Quiz memory:** every quiz is kept in a local SQLite file for the key that made it, 90 days by default, with routes to list, read, retake and delete it; never the document.
+- **`/demo`:** the web app `./start.sh` (or `make demo`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
 
 ## Configuration
 
-- **Environment variables** prefixed `QUIZTONIC_`, nested with `__` (for example `QUIZTONIC_MODELS__GENERATION`).
+- **Secrets in `.env`, nothing else:** the OpenRouter key (`./start.sh` asks for it and writes it), and for a server of your own the client key hashes and the LangSmith key. `.env.example` lists them.
+- **Every other setting has a default** in the code. To change one, write it in an optional `quiztonic.toml` (`[models]`, `[generation]`, …); environment variables prefixed `QUIZTONIC_` still win over it.
 - **A typo stops the startup** instead of being ignored.
-- **`.env.example`** lists what a user sets, one comment each.
+- **An older `.env`** that copied every default: `./start.sh` offers to tidy it (`quiztonic config migrate`).
 
 → Reference: [configuration](configuration.md)
 
 ## Running it
 
-- **Locally:** `make demo` or `make run`; **in a container:** `docker compose up -d --build`.
+- **Locally:** `./start.sh` (or `make demo`) or `make run`; **in a container:** `docker compose up -d --build`.
 - **Spend:** capped by your OpenRouter key's credit limit.
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).
@@ -188,14 +190,14 @@ Versions, what is shipped, the default configuration, which bench runs are valid
 
 ## Decisions
 
-Each lasting choice with its reason and the alternatives set aside: product decisions (`D-n`), design choices (`C-n`), repository decisions.
+Each lasting choice with its reason and the alternatives set aside: product decisions (`Dn`), design choices (`C-n`), repository decisions.
 
 → [decisions.md](decisions.md)
 
 ## Development
 
 - `make install`, then `make lint typecheck test` before any push: about 2,000 tests, all offline (scripted models, fake embeddings, mocked HTTP).
-- CI adds gitleaks and a Docker build; it runs on pull requests and on `main`.
+- CI adds gitleaks and a Docker build; it runs on pull requests and on the default branch.
 - Dependencies: permissive licences only.
 
 → [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)
