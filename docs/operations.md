@@ -164,7 +164,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 
 - **The API** traces according to `LANGSMITH_TRACING`. With `true`, each quiz gives **exactly one trace**, failures included. Its id, the `trace_id`, is returned in the `X-Trace-ID` header and in `report.trace_id`. The catalog check, `/v1/ready` and embeddings send nothing.
 - **The `quiztonic` commands** (measurement benches, replays) never trace by default, even with `LANGSMITH_TRACING=true`. Trace one with `--langsmith`, for example `make quality-smoke ARGS=--langsmith`. Such a trace can hold thousands of calls: keep it for a small run.
-- **Quota:** the free plan gives about 5,000 traces a month. In November there were 4,901 root traces, only 92 of them quizzes: the rest came from the measurement tools (3,740 for `replay-verifier`, 589 for `answer-check`, 372 for `blind-solve`, 107 for the judge). The quota ran out on 2026-12-02, and no quiz was traced any more. Hence the current rule, tools untraced by default ([C-29](decisions.md)).
+- **Quota:** the free plan gives about 5,000 traces a month, and one replay can use thousands: hence the measurement tools untraced by default ([C-29](decisions.md)).
 - **Cost:** each model call carries the cost billed by OpenRouter, and the embeddings cost is on the trace itself. LangSmith therefore shows the quiz's real cost, the same as `report.cost`.
 - **Filtering:** each trace carries `config_hash`, the configuration hash that names quality-bench runs: filter the quizzes of a measured configuration with `metadata.config_hash:<hash>` (for example the one of a run in `evals/results/bench-v1/runs/`), slow quizzes with `metadata.latency_s:>90`.
 - **Retention:** 14 days on the free plan.
@@ -175,7 +175,7 @@ A **trace** is the record of a quiz in LangSmith: each step and each model call,
 ### One trace per quiz, and nothing else (C-29)
 
 - **API** (`make run`, `make demo`, Docker): one generation gives exactly one root run, `quiz_generation`, whose `run_id` is the `trace_id`. Everything else is inside it: ingestion, indexing, the graph, and every model call (generation, verification, blind check, regenerations, replacement waves), including when the generation fails. The startup catalog check, `/v1/ready` and embeddings are plain HTTP requests: they send no run. Tests check this offline, with an in-memory LangSmith client and test models called through a LangChain runnable like the OpenRouter adapter (`tests/unit/test_tracing.py`, `tests/api/test_tracing.py`).
-- **CLI:** the Typer root callback opens `tracing_context(enabled=False)` for the whole command (`quiztonic/cli/tracing.py`): LangChain's automatic tracer reads this context before the environment, and the SDK's cache would make an environment variable set at startup unreliable. `--langsmith` turns tracing back on for the command and requires `LANGSMITH_API_KEY` (otherwise a usage error); `--no-langsmith` is still accepted and does nothing. Commands concerned: `quality run`, `replay-verifier`, `answer-check`, `ocr-check`, `blind-solve`, `quality judge-calibrate`, `quality annotate-llm` and `quality belebele` (before C-37, also the retired `eval` and `benchmark`); `retrieval-check` only calls embeddings, which produce no run. The `python -m quiztonic.smoke` diagnostic never traces.
+- **CLI:** the Typer root callback opens `tracing_context(enabled=False)` for the whole command (`quiztonic/cli/tracing.py`): LangChain's automatic tracer reads this context before the environment, and the SDK's cache would make an environment variable set at startup unreliable. `--langsmith` turns tracing back on for the command and requires `LANGSMITH_API_KEY` (otherwise a usage error); `--no-langsmith` is accepted and does nothing. Commands concerned: `quality run`, `replay-verifier`, `answer-check`, `ocr-check`, `blind-solve`, `quality judge-calibrate`, `quality annotate-llm` and `quality belebele`; `retrieval-check` only calls embeddings, which produce no run. The `python -m quiztonic.smoke` diagnostic never traces.
 - **With `--langsmith`:** one trace per document for quality-bench runs (`eval_document`, which holds `quiz_generation` and a `judge` run with the judge's calls); one trace per command for replays and annotations (root named after the command, inputs reduced to the model and file names).
 
 ### Root run and metadata
@@ -227,7 +227,7 @@ The server writes its logs to standard output. With Docker, read them with `dock
 - **Format:** structlog. `QUIZTONIC_LOG_FORMAT=auto` (default) gives aligned, coloured lines when stdout is a terminal, as structlog's documentation recommends, and JSON elsewhere (Docker, files, collectors); `console` or `json` forces one or the other. `NO_COLOR=1` removes colours. `make demo` (`start.sh`) forces `console`, for a log read in the terminal.
 - **Correlation:** every line carries the `request_id` (bound by the middleware, also returned on every response in the `X-Request-ID` header), then the `trace_id` (bound by the quiz route as soon as it is generated), through `contextvars`: every later line of the request, access log included, carries both. When a client reports a problem, ask for one of these two ids: they are also on error responses.
 - **Access log:** Uvicorn runs with `--no-access-log`; the JSON access log is the application's. `/v1/health`, polled by the healthcheck every 30 s, is left out.
-- **Errors 500:** logged only once, in JSON with both ids. The request middleware logs it and answers itself, instead of letting it rise to `ServerErrorMiddleware`, which Starlette always re-raises and which uvicorn then wrote a second time as multi-line plain text.
+- **Errors 500:** logged only once, in JSON with both ids. The request middleware logs it and answers itself, instead of letting it rise to `ServerErrorMiddleware`, which Starlette always re-raises and Uvicorn would write a second time as plain text.
 - **Never content nor keys:** no document text, no key, which the tests check (N-19). A failed model call keeps only the error type.
 - **Diagnosing a partial quiz without a trace:** one event per request (`quiz_generated`), one per OCR phase (`ocr_finished`) and one per finished slot (`slot_finished`), detailed below.
 
@@ -333,16 +333,42 @@ The quizzes the API delivered and the attempts at them, in one SQLite file (F-42
 
 The repository describes no procedure to update an instance. With its commands: fetch the new code, then `make install` (without Docker) or `docker compose up -d --build` (the image is rebuilt). Compare your `.env` with `.env.example`, which lists the new settings, then check `/v1/ready`.
 
-### Deploying: not decided yet
+### Deploying a shared instance: not decided yet
 
-No production target is chosen. The hosting platform is an open question of the product reference (Q-1, planned for iteration 3): it must let a request last longer than the deadline, cost $20 a month at most, and preferably be in the EU. The public instance (N-25) does not exist yet.
+No production target is chosen, and none is needed while testers run QuizTonic on their own machine with their own key (decided on 2026-12-07, [decisions.md](decisions.md)). The hosting platform is an open question (Q-1): it must let a request last longer than the deadline, cost $20 a month at most, and preferably be in the EU.
 
-Before exposing the API beyond your machine, the repository lists:
+If a shared instance opens one day (N-25), this is what it needs first. Two of these are code not written yet: the rate limit per key (F-23) and reading files in an isolated process with bounded resources and no network (N-14); the future rate-limit counters will be in memory, hence a single instance.
 
-- a reverse proxy with TLS in front of the container (`compose.yaml`);
-- the test page turned off: `QUIZTONIC_DEMO_ENABLED=false` ([README](../README.md));
-- a monthly credit limit on the instance's OpenRouter key (N-25);
-- the rate limit per key, not done yet (F-23, "essential before the public instance opens");
-- reading files in an isolated process, with bounded resources and no network, not done yet (N-14);
-- an egress firewall that forbids the container the private ranges, the loopback and the cloud metadata address (169.254.169.254), and lets out only ports 80 and 443: a second line behind the code's checks for reading web pages ([ingestion](ingestion.md)). Failing that, `QUIZTONIC_WEB__ENABLED=false`;
-- a single instance, since the future rate-limit counters will be in memory ([product](product.md)).
+| # | Requirement | Why | How | Who | Effort |
+|---|---|---|---|---|---|
+| H1 | **Rate and concurrency limit** ([F-23](product.md)) | Without it, a key can start as many quizzes as it wants: only the credit limit stops the spending. | Code: 10 requests per minute and 2 concurrent quizzes per key, 4 in total (product reference values); 429 with `Retry-After`; in-memory counters, single instance. | Claude (dedicated session) | ½ day |
+| H2 | **Per-key quota** ([N-25](product.md), "low-quota demo keys") | Cap each tester, for example 30 quizzes a day, so a single one does not drain the budget. | Code: one daily counter per key, in memory (reset on restart, acceptable for a few testers); 429 `quota_exceeded`. Can go in the same PR as H1. | Claude | 2 h |
+| H3 | **Egress firewall, or web pages turned off** ([ingestion.md](ingestion.md)) | The code checks are a first line of defence. On a shared server, the container sees the other services on the same Docker network. | To start, `QUIZTONIC_WEB__ENABLED=false`. Later, `DOCKER-USER` (iptables) rules on the container's subnet: refuse private ranges, loopback, link-local and 169.254.169.254, and allow only ports 80 and 443 outbound. | The maintainer (server), with instructions from Claude | 0 (off) or 1 h |
+| H4 | **Dedicated OpenRouter key with a cap** | Keep the instance's spending apart from the measurements'. | New key on openrouter.ai, a limit of about $12 a month for example, monthly reset if the account offers it. | The maintainer | 5 min |
+| H5 | **One client key per tester** | Be able to cut off one person and read their usage. | `uv run quiztonic hash-key` once per tester; the key is sent over a private channel; changing the list requires a restart. | The maintainer | 10 min |
+| H6 | **HTTPS and proxy timeouts** | The key travels in the `Authorization` header. A quiz can last up to 120 s. | Traefik (Dokploy) with a Let's Encrypt certificate. **Caution:** if the domain goes through Cloudflare's proxy, it cuts at 100 s. Then a DNS-only subdomain is needed, or a deadline lowered to 90 s. | The maintainer | 30 min |
+| H7 | **Review mode off** | It copies each uploaded document to the server's disk ([C-49](decisions.md)), acceptable on the maintainer's machine, not on a shared instance. | Do not set `QUIZTONIC_DEMO__REVIEW_DIR` (off by default; only `./start.sh --review` sets it). | The maintainer | 0 |
+| H8 | **LangSmith traces** | A trace holds the prompts, hence excerpts of the testers' documents, kept 14 days, and the maintainer can read them. | `LANGSMITH_TRACING=false` on the instance. If the LangSmith session proposes collecting feedback, explicit consent in the page and the input masking planned by [F-31](product.md) will be needed. | LangSmith session | — |
+| H9 | **Note to testers** | They must know where their documents go. | A few lines in the invitation message, or at the top of `/demo`: documents sent to OpenRouter then to the model providers (no retention or training, by policy); QuizTonic keeps the quizzes (with their quotes) and scores on the machine that runs it, never the documents; no confidential documents or other people's personal data; whom to write to to have something removed. | Claude (text), the maintainer (sending) | 30 min |
+| H10 | **Container limits and logs** | On a shared server, a large document must not starve the neighbours. | 2 GB memory limit and 1 to 2 CPUs; Docker log rotation (`max-size`, `max-file`). | The maintainer | 15 min |
+
+**Later, if the trial widens:** HTTP security headers set by the proxy (CSP, HSTS, `X-Content-Type-Options`), `uvicorn --proxy-headers` for the real client address in the logs, restricting OpenRouter to providers with zero retention (`QUIZTONIC_OPENROUTER_ZDR=true`, to test with the default models), a tester feedback page without a copy of the document.
+
+#### Minimal deployment considered
+
+```text
+tester's browser ── HTTPS ──▶ Traefik (Let's Encrypt) ──▶ quiztonic:8000 container
+                                                            │  Docker network of its own
+                                                            │  2 GB, 1-2 CPU, no root rights
+                                                            └─▶ egress: OpenRouter only at first
+                                                                (web pages off)
+```
+
+- **Variables:** `OPENROUTER_API_KEY` (the dedicated key from H4); `QUIZTONIC_API_KEY_HASHES` (one fingerprint per tester); `QUIZTONIC_WEB__ENABLED=false`; `LANGSMITH_TRACING=false`; `QUIZTONIC_DEMO_ENABLED=true` (testers use `/demo`); `QUIZTONIC_LOG_FORMAT=json`.
+- **Check after deployment:** `/v1/ready` answers 200; a request without a key gets 401; a submitted URL gets 422 `url_not_allowed`; a test quiz succeeds and its cost appears in the report.
+
+| Option | Cost | For | Against |
+|---|---|---|---|
+| **The existing Dokploy server** (simplest) | $0 extra | Already in place, Traefik and certificates are managed, deployment from the GitHub repository | Shared host: the egress firewall (H3) and resource limits (H10) matter more |
+| Small dedicated VPS (Hetzner, OVH, Scaleway…) | about $6 a month | Full isolation, firewall simple to set up | One more server to keep up to date |
+| Managed service (Fly.io, Render, Railway, Cloud Run…) | $0 to about $12 a month | No server to manage | Maximum request duration to check for each (120 s; [Q-1](product.md)), and egress firewall often impossible: web pages to leave off |

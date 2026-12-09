@@ -26,8 +26,8 @@
 
 | Document | Version | Latest change |
 |---|---|---|
-| Former PRD, now [product.md](product.md) | 0.31 (last) | F-31: document text masked in traces by default, the full text becomes the option; before that, Q-15 (genuinely hard questions): third fix tried, with no effect (0.30) |
-| Former DESIGN, now the topic pages | 0.54 (last) | Recorded quality-bench runs mirrored into LangSmith experiments, `quiztonic quality publish` (0.54, C-58); a demo review's figures sent as feedback on the quiz's LangSmith trace (0.53); before that, document text masked in traces by default (0.52, C-57); `quiztonic reviews summary --share`: a tester's review summary without the text of their documents (0.51); before that, real OpenRouter cost and a configuration fingerprint in every LangSmith trace (0.50, C-56); deciding quotes on by default (0.49, C-55); hedged verification calls on by default (0.48, C-54) |
+| Former PRD, now [product.md](product.md) | 0.31 (last, frozen) | Its history is in [history.md](history.md) |
+| Former DESIGN, now the topic pages | 0.54 (last, frozen) | Its history is in [history.md](history.md) |
 | Quality bench ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.1 | Docs translated to English, nothing a run measures changed (1.2.1). Frozen since 2026-12-03: 33 documents, `dev` and `test` splits; versions 1.1 and 1.2 add the verifier reference and the Belebele questions |
 
 The detailed history is in [history.md](history.md), the bench's in its `CHANGELOG.md`. From now on, changes are recorded by pull requests.
@@ -52,15 +52,14 @@ The detailed history is in [history.md](history.md), the bench's in its `CHANGEL
   - three difficulty levels defined by what the learner must do: recognize a fact (easy), understand or apply a passage (medium), combine facts from two distinct passages (hard). A hard question that rests on one passage is refused before the verifier, at no cost; a document too short for two distinct passages gets medium questions instead of hard ones, with the warning `hard_as_medium`; bench profiles `medium-single` and `hard-single` (F-10, DESIGN 0.41);
   - three more protections against files built to tie up the server, with no effect on real files: a web page (address, pasted HTML or text file) with more than 50,000 tags, or tags nested too deeply, is refused before its text is extracted, which would have taken minutes or gigabytes; a Word or PowerPoint file can no longer make the server read more than 400,000 XML nodes, even by renaming its parts or declaring them as plain bytes; the page text of a PDF or a presentation is capped before cleaning, like the other formats (DESIGN 0.40);
   - review mode on the test page, on with `./start.sh --review`: the owner of the instance judges quizzes made from their own documents (a verdict on each option, perceived difficulty, defects, comments), and each review is saved on their machine only, in `.reviews/`, with a copy of the document; `quiztonic reviews summary` summarizes them, free and offline; the page also offers a difficulty choice (mixed, or all easy, medium or hard) (DESIGN 0.42, C-49);
-  - repository publication: English front page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms including a "Test feedback" form, a [tester guide](tester-guide.md) checked in a fresh clone with only an OpenRouter key; `quiztonic reviews summary --share` gives testers a summary of their reviews to send, without the text of their documents (DESIGN 0.51; [OPEN_SOURCE.md](OPEN_SOURCE.md));
+  - repository publication: English front page, `SECURITY.md`, `CONTRIBUTING.md`, issue forms including a "Test feedback" form, a [tester guide](tester-guide.md) checked in a fresh clone with only an OpenRouter key; `quiztonic reviews summary --share` gives testers a summary of their reviews to send, without the text of their documents (DESIGN 0.51); the repository is public since 2026-12-09;
   - LangSmith traces without document text by default: steps, models, verdicts, codes, tokens and costs are kept, every text that may come from the document becomes its length (`QUIZTONIC_TRACE_CONTENT=masked`, `full` to debug on your own documents); with tracing on, a demo review's figures (agreement, defect counts) are attached to the quiz's trace as feedback (F-31, DESIGN 0.52 and 0.53, C-57);
   - a screening subset of the quality bench: `make quality-screen` runs 6 of the 16 `dev` documents (about a third of the cost, [tiers](quality-bench.md#splits-and-tiers)) as a first filter for model swaps and big prompt changes, compared for free against a stored full `dev` run; a promoted idea then runs on full `dev`, where the response cache replays the 6 documents (C-60; [SCREEN.md](../evals/results/bench-v1/SCREEN.md)).
-  - a whole-project review before publication (2026-12-08, no paid call; [record](archive/2026-12-08-review.md)): documentation checked against the code, with tests for links and for the settings page; error messages masked in LangSmith traces like the rest of the document text; the deprecated command aliases removed; a quiz stops as soon as its client disconnects, instead of paying for model calls up to the deadline, and the client key is checked before the upload is read (C-62).
+  - a whole-project review before publication (2026-12-08, no paid call; [project reviews](history.md#project-reviews)): documentation checked against the code, with tests for links and for the settings page; error messages masked in LangSmith traces like the rest of the document text; the deprecated command aliases removed; a quiz stops as soon as its client disconnects, instead of paying for model calls up to the deadline, and the client key is checked before the upload is read (C-62).
   - the quiz memory (F-42, C-66): every delivered quiz is kept in one SQLite file for the client key that made it, with routes to list, read, retake (attempts scored by the server) and delete it, and a "My quizzes" view on the test page; never the document, 90 days and 500 quizzes per key by default, can be turned off; `./start.sh` keeps them in `data/` of the main checkout, Docker in a volume ([api.md](api.md#quiz-memory)).
 - **Not yet:**
   - flashcards (F-29);
-  - a public repository: the decisions are taken; what remains is merging, making `main` the default branch, flipping the visibility and turning on the GitHub protections (list in [OPEN_SOURCE.md](OPEN_SOURCE.md) §6);
-  - a public instance (question Q-1): set aside for now, decided on 2026-12-07; testers run QuizTonic on their own machine with their own key. If one opens some day, it will need rate limiting, a quota per key and an egress firewall ([ingestion](ingestion.md#web-pages); [OPEN_SOURCE.md](OPEN_SOURCE.md) §5);
+  - a public instance (question Q-1): set aside for now, decided on 2026-12-07; testers run QuizTonic on their own machine with their own key. If one opens some day, it will need rate limiting, a quota per key and an egress firewall ([operations](operations.md#deploying-a-shared-instance-not-decided-yet));
   - asynchronous processing (Q-14, after v1).
 
 ## Default configuration
@@ -84,7 +83,7 @@ Easy-question quality settings (C-43): off. Wrong options taken from the documen
 
 Response-time settings ([architecture](architecture.md#concurrency-and-retries), C-52):
 
-- **20 questions processed at once** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`, 10 before): the whole first wave of the largest quiz starts at once. A `.env` copied from the old `.env.example` still sets 10, which overrides this default;
+- **20 questions processed at once** (`QUIZTONIC_GENERATION__MAX_CONCURRENCY=20`): the whole first wave of the largest quiz starts at once;
 - **hedged verification calls**, on (`QUIZTONIC_GENERATION__VERIFICATION_HEDGE_S=20`, 0 turns it off): a verification that has not answered after 20 s is sent a second time. Over three runs the slowest quiz drops to 81 s on average, for less than 1 % more cost ([latency.md](research/latency.md) §5.4).
 
 Guess-resistance rule (`QUIZTONIC_GENERATION__GUESS_RESISTANCE=false`, C-61): off. On the screening subset it left guessability unchanged, 79 % as without it ([GENERATOR_SCREEN.md](../evals/results/bench-v1/GENERATOR_SCREEN.md)).
@@ -109,7 +108,14 @@ Runs are listed in [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-
 
 ## Pending decisions
 
-- **Decided on 2026-12-07 by the maintainer** (publication, [OPEN_SOURCE.md](OPEN_SOURCE.md)): publish this repository as is, history kept; `main` becomes the default branch; GitHub protections on right after; no hosted instance, testers use their own OpenRouter key; LangSmith in the EU region; all documentation in English.
+- **Decided on 2026-12-07 by the maintainer** (publication, [decisions.md](decisions.md)): publish this repository as is, history kept; `main` becomes the default branch; GitHub protections on right after; no hosted instance, testers use their own OpenRouter key; LangSmith in the EU region; all documentation in English.
+- **Left to the maintainer on GitHub since the repository went public** (read with `gh` on 2026-12-09):
+  - turn on *Private vulnerability reporting* (*Settings → Advanced Security*), which [SECURITY.md](../SECURITY.md) tells reporters to use; it is off, so a public repository has no private channel for a flaw. In the same page: *Dependabot alerts* and *security updates*, *Secret Protection* with *Push protection*, *CodeQL* in default setup;
+  - the default branch: `feat/mvp` is still the default and the pull requests' base. Either switch to `main` as decided (merge `feat/mvp` into `main` with a merge commit, *Settings → General → Default branch*, then the agents' rules and CI triggers follow), or record that `feat/mvp` stays;
+  - a branch ruleset on the default branch (*Settings → Rules*): no deletion, no force push, a pull request with the `check`, `secrets` and `docker` checks green;
+  - *Settings → General*: *Automatically delete head branches*; *About*: a description, topics and the site's address (`https://quiztonic.bvelabs.dev`); *Settings → Pages*: *Enforce HTTPS*;
+  - the `bench-v1` release text still says `make bench-fetch`: replace it with `make quality-fetch`;
+  - *Settings → Actions → General*: require approval for workflows of outside contributors.
 - **Decided on 2026-12-07, delegated** (recorded in [difficulty-levels.md](research/difficulty-levels.md) §2): the definition of "easy" and its thresholds; the verifier threshold read on the correct answer alone; questions on the important content of the document, with no guessability test during generation (D15); the default settings of the F-41 formats confirmed; the three difficulty levels (Q-13 settled).
 - **Decided on 2026-12-07, delegated:** the level threshold of medium questions becomes a blocking floor of 50 % and a target of 80 %; the tightened instructions stay the default; the slowest hard quiz is read against the 120 s deadline, the mixed profile keeping the 90 s of N-7 ([difficulty-levels.md](research/difficulty-levels.md) §5 and §6.6).
 - **Level of hard questions** (Q-15; [difficulty-levels.md](research/difficulty-levels.md) §7.6 and §7.7): 80 % targeted, 8 % measured. Decided on 2026-12-07: delivered as they are, with this honest label (two distinct passages cited, not yet genuine multi-step reasoning). The generator-built grid of wrong options was tried on 2026-12-07 ($0.12): no effect, setting off. Remaining lead: have the verifier check each cell of the grid (a quick test, about $0.12). A stronger generator for hard questions was screened on 2026-12-08 (DeepSeek V4 Pro, $1.68 for the whole study): no gain (1 hard question in 43 needs both passages, against 0 in 68), 63 % delivered, 4.4 times the cost ([GENERATOR_SCREEN.md](../evals/results/bench-v1/GENERATOR_SCREEN.md)).
@@ -125,5 +131,5 @@ Runs are listed in [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-
 ## Where to find the rest
 
 - The guide to the whole project: [docs/README.md](README.md); the agents' map: [docs/index.md](index.md).
-- The 2026-12-04 project review and its decisions: [docs/archive/2026-12-review.md](archive/2026-12-review.md).
+- The project reviews and what they changed: [history.md](history.md#project-reviews).
 - Measurements and their conclusions: [`evals/results/README.md`](../evals/results/README.md).

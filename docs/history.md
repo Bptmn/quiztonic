@@ -11,7 +11,7 @@ From the end of the migration on, changes are recorded by pull requests and the 
 - **DESIGN 0.54** — Bench runs mirrored into LangSmith experiments (C-58): `quiztonic quality publish`, `make quality-publish` ([§15.1](quality-bench.md)). *Why:* step 4 of [research/langsmith.md](research/langsmith.md): a comparison view for the demo.
 - **DESIGN 0.53** — A demo review's aggregate figures are sent as feedback on the quiz's trace when the API traces, without extending its retention ([§14](operations.md)). *Why:* step 3 of [research/langsmith.md](research/langsmith.md): see reviews next to cost and configuration.
 - **DESIGN 0.52** — Document text masked in traces by default (C-57, F-31). [§13](configuration.md): `QUIZTONIC_TRACE_CONTENT`. [§14](operations.md): `MaskingClient`, what is kept and what is dropped. *Why:* the repository is soon public, and anyone can turn tracing on ([research/langsmith.md](research/langsmith.md), step 2).
-- **DESIGN 0.51** — Tester feedback without their documents. [§12.6](api.md): `quiztonic reviews summary --share`, aggregates in Markdown for the "Test feedback" form, with no question stem, quote, file name or path. *Why:* publication of the repository: testers use their own key, with no hosted instance ([OPEN_SOURCE.md](OPEN_SOURCE.md), to be archived).
+- **DESIGN 0.51** — Tester feedback without their documents. [§12.6](api.md): `quiztonic reviews summary --share`, aggregates in Markdown for the "Test feedback" form, with no question stem, quote, file name or path. *Why:* publication of the repository: testers use their own key, with no hosted instance (the publication audit: `git show 6cb72d3:docs/OPEN_SOURCE.md`).
 - **DESIGN 0.50** — Real cost in LangSmith and a configuration fingerprint in every trace (C-56, C-7 completed). [§14](operations.md): `usage_metadata.total_cost` on every model call and on the root run (embeddings), `config_hash` and final numeric metadata. *Why:* step 1 of [research/langsmith.md](research/langsmith.md): LangSmith showed a zero cost for the three default models.
 - **DESIGN 0.49** — Deciding quotes, on by default (C-55). [§8.1](generation.md): rule `deciding_quotes.md` at the end of the generation instructions, through `QUIZTONIC_GENERATION__DECIDING_QUOTES`. [§13](configuration.md): the setting. Quotes of hard questions that do not prove the answer drop by two thirds on the `dev` split, with no loss elsewhere. *Why:* quotes that prove the whole answer ([research/citation-support.md](research/citation-support.md) §7).
 - **DESIGN 0.48** — Hedging of stalled verifications on by default at 20 s (C-54); 0 turns it off. [§7.5](architecture.md) and [§13](configuration.md): the default. [§11.3](models-and-costs.md): worst time over three `dev` runs, 81 s on average. *Why:* confirmation requested after C-52 ([research/latency.md](research/latency.md), §5.4).
@@ -90,7 +90,7 @@ From the end of the migration on, changes are recorded by pull requests and the 
   - [§4.2](ingestion.md), [§12.1](api.md), [§12.4](api.md): messages of the 415.
   - [§15.2](quality-bench.md): CER of the read text against the ground truth in the reading bench (`max_cer`).
   - `/demo` page: `.md` and `.txt` files go to upload, no longer as JSON.
-- **DESIGN 0.30** — Full project review ([archive/2026-12-review.md](archive/2026-12-review.md)), with no change to the API's responses.
+- **DESIGN 0.30** — Full project review of 2026-12-04 ([project reviews](#project-reviews)), with no change to the API's responses.
   - [§2](architecture.md): layering rule rewritten and checked by `tests/unit/test_layers.py` (source descriptions and client keys in `domain`, `CatalogMonitor` in `llm`, diagnostic `quiztonic.smoke`, PNG tools in `png`); the product CLI has only `hash-key`, and the measurement commands (`cli/measure/`) appear only in a checkout that contains `evals/`.
   - [§5.1](retrieval.md), [§11.1](models-and-costs.md), [§12.3](api.md), [§12.4](api.md): a call cut off by a timeout counts in the cost report, marked incomplete with the warning `cost_incomplete`, and a task with an estimated cost is flagged; the OpenAPI contract describes errors as `application/problem+json`.
   - [§15](quality-bench.md): each run keeps the reading of each document (text fingerprint, OCR transcripts), and replays reread the same text or refuse; the metrics and the judge of `quality run` apply to the document as read by the service.
@@ -129,7 +129,7 @@ From the end of the migration on, changes are recorded by pull requests and the 
   - Pages built by JavaScript are not read in v1, with a message saying what to do.
   - HTML pasted into the text field is converted (`html_converted`).
   - N-14 and Phase 4: egress firewall required before the public opening.
-  - *Why:* the maintainer's decisions of 2026-12-04 on the proposal [research/url-proposal.md](research/url-proposal.md); implementation of F-6 (DESIGN 0.35, C-42).
+  - *Why:* the maintainer's decisions of 2026-12-04 on the web-page proposal (its study note, removed once implemented, is in Git: `git show 6cb72d3:docs/research/url-proposal.md`); implementation of F-6 (DESIGN 0.35, C-42).
 - **PRD 0.25** — F-36 delivered: images of text in PNG, JPEG and WebP accepted on upload and read by the OCR of F-35, one image counting as one page. Caps set: 20 MB and 50 million pixels. Image with no readable text: 422 `no_text_detected`; damaged image: 422 `document_unreadable`; GIF, TIFF and BMP refused with a 415 advising to send a PNG or a JPEG. *Why:* implementation of F-36 (DESIGN 0.34, C-41).
 - **PRD 0.24** — F-39 delivered: Word documents and PowerPoint presentations accepted on upload.
   - A slide without text that shows images is read by OCR (Pillow image library, the maintainer's approval of 2026-12-04); a slide with nothing readable is skipped and reported.
@@ -269,3 +269,39 @@ Models: generation `anthropic/claude-haiku-5.5`, verification `openai/gpt-6-luna
 - The log of this benchmark is [`evals/results/BENCHMARK.md`](../evals/results/BENCHMARK.md). It was done with the command `quiztonic benchmark`, retired on 2026-12-04 along with the suites: models are now compared by running the quality bench once per configuration, then `quiztonic quality compare`. `quiztonic replay-verifier` still replays recorded questions through another verifier (OpenRouter credits, reports in `evals/benchmark/`).
 - Result of 2026-12-02: the default verifier becomes `openai/gpt-oss-120b`, with `anthropic/claude-haiku-5.5` for generation. The cost goes from about $0.0029 to $0.0019 per delivered question, with no drop in quality as measured by the judge. This verifier is, however, more permissive on replay; the reservations are detailed in the log.
 - The coverage of the versioned results is a lower bound: the initial computation looked only at the first citation of each question, whereas the PRD counts all citations. It is fixed in the code, without a paid re-run of the measurements.
+
+### Build order
+
+Each step ended with green tests and a commit.
+
+1. **Skeleton:** pyproject (uv), `src/` structure, configuration, CI, pre-commit, Dockerfile, `/v1/health`.
+2. **Domain:** Pydantic models, errors, Problem Details, authentication.
+3. **Ingestion:** text, Markdown, PDF, normalization, segmentation, language, caps.
+4. **Index:** embeddings adapter, `PassageIndex`, `CostTracker`.
+5. **Planner** and prechecks (purely deterministic, tested thoroughly).
+6. **Model access:** port, ChatOpenRouter implementation, catalog and validation, prompts.
+7. **Graph:** slot subgraph, parent graph, budget, deadline, collector, report assembly; scripted tests.
+8. **Service and API:** `QuizService`, endpoints, traces and logs, OpenAPI snapshot.
+9. **Minimal evaluation:** `mini` set, judge, reports; first reference measurement.
+10. **Getting-started README** and check of the MVP exit criteria ([product §10.2](product.md#102-mvp-exit-criteria)).
+
+### Early risks and what was found
+
+| Risk | Impact | Planned check |
+|---|---|---|
+| Strict structured output uneven across OpenRouter models | lost attempts, skewed benchmark | manual integration test per candidate model from step 6; fallback to `function_calling` if needed, flagged in the catalog. **Finding (task 9): strict `json_schema` accepted by the three MVP models, no fallback needed** |
+| No `usage.cost` in embeddings responses | incomplete cost | checked at step 4; fallback to the flagged estimate ([retrieval.md](retrieval.md#embeddings)). **Finding: embeddings cost negligible ($0.0005 for the 4 quizzes of the `mini` suite)** |
+| Quoted extracts slightly reworded by the generator | `citation_not_found` rejections in series | measured from the first trials; stronger instruction, if needed a controlled tolerance (minimal edit distance) recorded in the product requirements. **Finding: `citation_not_found` rare (1 rejection out of 72 attempts in the reference, 0 in the final measurement), no tolerance needed** |
+| Latency of replacement waves | p95 above 90 s | measured by the minimal evaluation; lever C-8. **Finding: p95 from 84 to 114 s depending on the configuration (114 s for the reference, 109 s then 84 s in tuning); about 15 s per attempt, and a document goes over 90 s as soon as a slot fails several times and then its replacement too. The target is not met reliably; lever C-8 to consider in iteration 1** |
+| Badly ordered PDF text (columns, headers) | incoherent passages | multi-column fixtures; normalization improvement in iteration 1 |
+| Misleading PDF text layer | pages lost or wrong text without a signal | **Finding (formats study, 2026-12-02): a Markdown course printed to PDF from macOS has its text drawn as outlines (193 characters over 9 pages); a `/Rotate` page outputs its lines upside down; a font without ToUnicode silently loses its accents.** The last two cases and the explanation of the first were delivered; vector text waits for OCR (F-35) |
+| Difficulty and distractor rejections dominant | low delivery, cost and latency up | **Finding (task 12b): first-pass rejection of 47.5 % (tuning target 35 %, missed). Main reasons: `difficulty_matches` (14) then `distractors_plausible` (11). Main cause: the product's "easy" and "medium" definitions overlap (Q-13); the verifier that sees the whole rubric classifies instead of verifying (C-12). Judge not calibrated, unexplained gap on distractors (80.6 %). Finding of 2026-12-01 (3 runs, [`evals/results/COST.md`](../evals/results/COST.md)): first-pass rejection of 33.5 % (22.5 to 42.5 % depending on the run). Hard questions have the highest first-pass rejection rate (13 out of 27, against 16 out of 54 for medium ones) and concentrate 25 of the 37 difficulty rejections, because the answer fits in a single passage despite two citations. The model-independent levers tested gained nothing beyond noise (C-20); the remaining lever is the choice of models (F-38)** |
+| `langchain-openrouter` package in 0.x | breaking changes | minor version pinned, integration tests at update time |
+
+## Project reviews
+
+Whole-project reviews, each made without a paid model call. Their findings were fixed in their own pull requests, their lasting rules live in `AGENTS.md` ("Recurring mistakes") and their decisions in [decisions.md](decisions.md); the review records themselves were removed from `docs/` on 2026-12-09 and stay in Git.
+
+- **2026-12-04** (`git show 6cb72d3:docs/archive/2026-12-review.md`): PDF reading serialised (PDFium is not thread-safe), console logs without local variables, replays that read each document as its run did, a cost report without silent zeros, the layering test, `docs/status.md` and the CI hardening (DESIGN 0.30).
+- **2026-12-08** (`git show 6cb72d3:docs/archive/2026-12-08-review.md`): documentation checked against the code with the link and settings-page tests, error messages masked in traces, typed test fakes, the deprecated command aliases removed; its two open questions became C-62.
+- **2026-12-09**: before and after the repository went public; documentation cleaned of finished reviews, plans and stale pages, the code and tooling brought in line with current practice (pull requests titled `review`).

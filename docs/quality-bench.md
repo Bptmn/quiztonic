@@ -23,7 +23,6 @@ Related pages:
 - Since 2026-12-04 (C-37) the benchmark is called the **quality bench**: it generates quizzes and measures their quality. Its neighbour, the **reading bench**, only checks how files are read ([Reading bench](#reading-bench)).
 - The folder and its runs keep the name `bench-v1`, which the pins, the history and the fingerprints reference.
 - The former eval suites `mini`, `fiction` and `long`, `quiztonic eval` and `quiztonic benchmark` are retired (C-37): their documents are, byte for byte, in the quality bench's `dev` split, and every measurement goes through it ([History of the retired tools](#history-of-the-retired-tools)).
-- Former command names (`quiztonic bench …`, `make bench-…`, `make corpus`, `make corpus-check`, `make bench-check`, `make eval`) were removed on 2026-12-08.
 
 ## Why a frozen bench
 
@@ -413,8 +412,7 @@ The **reading bench** (C-37) measures how files are read, with no model, network
   -, an accepted document with a ground truth (`*.truth.txt` or source text: the whole text; `*.truth.json`: page by page) also gets the character error rate (CER) of the text read, layout and case aside (the OCR bench's function), checked against `expected.today.max_cer` when set;
   - the scripts run under `python -I`, and the files are treated as data;
   - files generated from the texts of the former `mini` suite read their copies in bench-v1.
-- **Text of the quality bench's files:** `quiztonic reading check` (`make reading-bench-check`) compares the fingerprint of the text extracted from each readable bench-v1 file with `evals/results/bench-v1/ingestion.json`; a difference flags an ingestion change. Since 0.27, a PDF's fingerprint also lists the pages the product would send to OCR (`ocr_pages`), computed without a call. `--update` records the new fingerprints after an intended ingestion change.
-- **Names:** until 0.27, `make corpus`, `make corpus-check` and `make bench-check` (deprecated aliases, removed on 2026-12-08); `check [--update]` moved from `quiztonic bench` to `quiztonic reading check` in 0.28.
+- **Text of the quality bench's files:** `quiztonic reading check` (`make reading-bench-check`) compares the fingerprint of the text extracted from each readable bench-v1 file with `evals/results/bench-v1/ingestion.json`; a difference flags an ingestion change. A PDF's fingerprint also lists the pages the product would send to OCR (`ocr_pages`), computed without a call. `--update` records the new fingerprints after an intended ingestion change.
 
 ## Commands
 
