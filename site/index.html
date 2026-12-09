@@ -62,9 +62,9 @@ code { font-family: var(--mono); }
 
 /* 1. Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); align-items: center; padding-block: 48px clamp(48px, 7vw, 80px); }
-.hero-text { display: flex; flex-direction: column; gap: 26px; }
+.hero-text { display: flex; flex-direction: column; gap: 22px; }
 .pill { align-self: flex-start; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); font-weight: 600; font-size: 14px; }
-.hero h1 { font-size: clamp(44px, 6.2vw, 70px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.hero h1 { font-size: clamp(40px, 5vw, 58px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
 .hl { background: linear-gradient(transparent 58%, var(--marker) 58%); }
 .hero-lede { font-family: var(--serif); font-size: clamp(18px, 1.9vw, 20px); line-height: 1.6; color: var(--muted); }
 .actions { display: flex; gap: 16px 22px; flex-wrap: wrap; align-items: center; }
@@ -126,6 +126,8 @@ code { font-family: var(--mono); }
 .duo h3 { font-size: 26px; font-weight: 800; }
 .duo ul { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; color: var(--soft); }
 .duo .ai { background: var(--marker-soft); }
+.duo .feat-head { margin-bottom: 0; }
+.duo .ai .feat-icon { background: var(--paper); }
 
 /* 5. Cost */
 .cost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 56px); align-items: center; }
@@ -223,7 +225,7 @@ thead .qt { background: var(--marker); }
     <div class="hero-text">
       <span class="pill">Open source · runs on your machine</span>
       <h1>Your documents, turned into <span class="hl">quizzes you can trust</span></h1>
-      <p class="hero-lede">Give QuizTonic a course, a book or a web page. It writes a multiple-choice quiz over the whole document, quotes the passage behind every answer, and has a second AI check each question. About two cents for ten questions.</p>
+      <p class="hero-lede">Give QuizTonic a course, a book or a web page. It writes a multiple-choice quiz over the whole document and quotes the passage behind every answer.</p>
       <div class="actions">
         <a class="btn" href="https://github.com/Bptmn/quiztonic">See the project on GitHub</a>
         <a class="text-link" href="#how">How a quiz is made</a>
@@ -304,8 +306,8 @@ thead .qt { background: var(--marker); }
   <section class="wrap section">
     <h2 class="h2">Each does what it is good at</h2>
     <div class="duo">
-      <div class="card"><h3>The code decides</h3><ul><li>Splits the document so every part is asked about</li><li>Checks that every quote is really in the text</li><li>Refuses duplicates and badly formed options</li><li>Adds up the cost of every call</li></ul></div>
-      <div class="card ai"><h3>The AI reads</h3><ul><li>Writes the question, its options and its explanation</li><li>Judges each option against the document</li><li>Settles doubts without seeing the expected answer</li><li>Reads scanned pages</li></ul></div>
+      <div class="card"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span><h3>The code decides</h3></div><ul><li>Splits the document so every part is asked about</li><li>Checks that every quote is really in the text</li><li>Refuses duplicates and badly formed options</li><li>Adds up the cost of every call</li></ul></div>
+      <div class="card ai"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg></span><h3>The AI reads</h3></div><ul><li>Writes the question, its options and its explanation</li><li>Judges each option against the document</li><li>Settles doubts without seeing the expected answer</li><li>Reads scanned pages</li></ul></div>
     </div>
   </section>
 
