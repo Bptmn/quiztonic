@@ -1,13 +1,19 @@
-"""Application settings, read from ``QUIZTONIC_*`` environment variables (docs/configuration.md).
+"""Application settings (docs/configuration.md).
 
-Every setting has a working default except the OpenRouter key and the client key hashes. Model
-families are checked at startup: a generator and verifier of the same family would share blind
-spots, which defeats the second check (D7).
+Sources, first one wins: arguments given in code, ``QUIZTONIC_*`` environment variables, ``.env``,
+the optional ``quiztonic.toml``, then the defaults written here (C-68). Every setting has a
+working default except the two credentials, the OpenRouter key and the client key hashes, which
+the TOML file refuses: it holds settings people copy and share, never secrets. Model families are
+checked at startup: a generator and verifier of the same family would share blind spots, which
+defeats the second check (D7).
 """
 
+import os
 import re
+from collections.abc import Iterator
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import (
     AliasChoices,
@@ -18,7 +24,14 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic.fields import FieldInfo
+from pydantic_settings import (
+    BaseSettings,
+    NoDecode,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+    TomlConfigSettingsSource,
+)
 
 from quiztonic.observability.logging import LogFormat
 
@@ -327,3 +340,139 @@ class Settings(BaseSettings):
                 + "; use different families or set QUIZTONIC_ALLOW_SAME_FAMILY=true"
             )
         return self
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        """Code arguments, then the environment, then ``.env``, then ``quiztonic.toml`` (C-68)."""
+        toml = ConfigFileSource(settings_cls, config_file_path())
+        return init_settings, env_settings, dotenv_settings, toml, file_secret_settings
+
+
+# ── The optional settings file (C-68, docs/configuration.md#settings-file) ───────────────────
+
+CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
+DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
+# The credentials: in the environment or `.env` only, never in the settings file.
+SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes"})
+
+
+class ConfigFileError(ValueError):
+    """The settings file is missing where named, holds an unknown name or a credential.
+
+    Messages name the file and the keys, never a value.
+    """
+
+
+def config_file_path(environ: dict[str, str] | None = None) -> Path | None:
+    """The settings file to read: ``QUIZTONIC_CONFIG_FILE``, else ``quiztonic.toml`` in the
+    working directory; ``None`` when the variable is set empty (no file at all).
+
+    A file named by the variable must exist: a typo in its path must not leave every default in
+    place without a word. The default file is optional.
+    """
+    raw = (os.environ if environ is None else environ).get(CONFIG_FILE_VARIABLE)
+    if raw is None:
+        return DEFAULT_CONFIG_FILE
+    if not raw.strip():
+        return None
+    path = Path(raw.strip()).expanduser()
+    if not path.is_file():
+        raise ConfigFileError(f"{CONFIG_FILE_VARIABLE} names {path}, which is not a file")
+    return path
+
+
+class ConfigFileSource(TomlConfigSettingsSource):
+    """``quiztonic.toml``: top-level settings, and one table per group (``[models]``, …).
+
+    Stricter than the environment: an unknown top-level name stops startup (a misspelled table
+    such as ``[modles]`` would otherwise be ignored), and so does a credential. Unknown names
+    inside a table are refused by the group itself (``extra="forbid"``).
+    """
+
+    def __init__(self, settings_cls: type[BaseSettings], toml_file: Path | None) -> None:
+        super().__init__(settings_cls, toml_file=toml_file)
+        known = set(settings_cls.model_fields)
+        keys = {str(key) for key in self.toml_data}
+        if unknown := sorted(keys - known):
+            raise ConfigFileError(
+                f"{toml_file}: unknown setting(s) {', '.join(unknown)}; "
+                "the names are listed in docs/configuration.md"
+            )
+        if secrets := sorted(keys & SECRET_FIELDS):
+            raise ConfigFileError(
+                f"{toml_file}: {', '.join(secrets)} is a credential; put it in .env or the "
+                "environment, never in the settings file"
+            )
+
+
+# ── Every setting by name, for the docs test and `quiztonic config` ───────────────────────────
+
+
+@dataclass(frozen=True)
+class SettingSpec:
+    """One setting: its environment name, its place in ``Settings`` and its default."""
+
+    env_name: str
+    path: tuple[str, ...]
+    field: FieldInfo
+
+    @property
+    def secret(self) -> bool:
+        return self.path[0] in SECRET_FIELDS
+
+    @property
+    def required(self) -> bool:
+        return self.field.is_required()
+
+    @property
+    def default(self) -> Any:
+        return self.field.get_default(call_default_factory=True)
+
+    @property
+    def dotted(self) -> str:
+        return ".".join(self.path)
+
+
+def _specs(model: type[BaseModel], prefix: str, path: tuple[str, ...]) -> Iterator[SettingSpec]:
+    for name, field in model.model_fields.items():
+        annotation = field.annotation
+        if isinstance(annotation, type) and issubclass(annotation, BaseModel):
+            yield from _specs(annotation, f"{prefix}{name.upper()}__", (*path, name))
+            continue
+        aliases = getattr(field.validation_alias, "choices", None)
+        if aliases:  # a third-party standard name such as OPENROUTER_API_KEY
+            env_name = next(str(a) for a in aliases if str(a).isupper())
+        else:
+            env_name = f"{prefix}{name.upper()}"
+        yield SettingSpec(env_name, (*path, name), field)
+
+
+def setting_specs() -> list[SettingSpec]:
+    """Every setting of ``Settings``, nested groups flattened, in declaration order."""
+    return list(_specs(Settings, "QUIZTONIC_", ()))
+
+
+def parse_setting(spec: SettingSpec, raw: object) -> Any:
+    """Read ``raw`` (an environment string or a TOML value) as the setting ``spec`` would be.
+
+    Runs the field's own validators, with every other setting at its default; raises a
+    ``ValidationError`` for a value the setting refuses.
+    """
+    data: dict[str, Any] = {"openrouter_api_key": "-", "api_key_hashes": []}
+    target = data
+    for part in spec.path[:-1]:
+        target = target.setdefault(part, {})
+    target[spec.path[-1]] = raw
+    value: Any = Settings.model_validate(data)
+    for part in spec.path:
+        value = getattr(value, part)
+    if isinstance(value, SecretStr):
+        return value.get_secret_value()
+    return value

@@ -146,9 +146,10 @@ flowchart LR
 
 ## Configuration
 
-- **Environment variables** prefixed `QUIZTONIC_`, nested with `__` (for example `QUIZTONIC_MODELS__GENERATION`).
+- **Secrets in `.env`, nothing else:** the OpenRouter key (`./start.sh` asks for it and writes it), and for a server of your own the client key hashes and the LangSmith key. `.env.example` lists them.
+- **Every other setting has a default** in the code. To change one, write it in an optional `quiztonic.toml` (`[models]`, `[generation]`, …); environment variables prefixed `QUIZTONIC_` still win over it.
 - **A typo stops the startup** instead of being ignored.
-- **`.env.example`** lists what a user sets, one comment each.
+- **An older `.env`** that copied every default: `./start.sh` offers to tidy it (`quiztonic config migrate`).
 
 → Reference: [configuration](configuration.md)
 
