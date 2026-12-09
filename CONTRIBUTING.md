@@ -36,7 +36,7 @@ The tests never call the network: models are scripted (`tests/support/fakes.py`)
 ## Commits and pull requests
 
 - Commit messages and pull request titles follow `type(scope): summary` (`feat`, `fix`, `docs`, `test`, `build`, `ci`, `perf`, `refactor`), as in `git log`.
-- Keep pull requests small and focused; fill in the template.
+- Open pull requests against `development`; `main` is updated from it. Keep them small and focused; fill in the template.
 - The project is developed with coding agents: [AGENTS.md](AGENTS.md) holds the working rules every agent follows (imported by `CLAUDE.md` for Claude Code), and they apply to human contributors too.
 
 ## Reporting

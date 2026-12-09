@@ -197,7 +197,7 @@ Each lasting choice with its reason and the alternatives set aside: product deci
 ## Development
 
 - `make install`, then `make lint typecheck test` before any push: about 2,000 tests, all offline (scripted models, fake embeddings, mocked HTTP).
-- CI adds gitleaks and a Docker build; it runs on pull requests and on the default branch.
+- CI adds gitleaks and a Docker build; it runs on pull requests and on the `development` and `main` branches.
 - Dependencies: permissive licences only.
 
 → [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)

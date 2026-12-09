@@ -111,10 +111,9 @@ Runs are listed in [`evals/results/bench-v1/HISTORY.md`](../evals/results/bench-
 
 - **Decided on 2026-12-07 by the maintainer** (publication, [decisions.md](decisions.md)): publish this repository as is, history kept; `main` becomes the default branch; GitHub protections on right after; no hosted instance, testers use their own OpenRouter key; LangSmith in the EU region; all documentation in English.
 - **Left to the maintainer on GitHub since the repository went public** (read with `gh` on 2026-12-09):
-  - turn on *Private vulnerability reporting* (*Settings → Advanced Security*), which [SECURITY.md](../SECURITY.md) tells reporters to use; it is off, so a public repository has no private channel for a flaw. In the same page: *Dependabot alerts* and *security updates*, *Secret Protection* with *Push protection*, *CodeQL* in default setup;
-  - the default branch: `feat/mvp` is still the default and the pull requests' base. Either switch to `main` as decided (merge `feat/mvp` into `main` with a merge commit, *Settings → General → Default branch*, then the agents' rules and CI triggers follow), or record that `feat/mvp` stays;
-  - a branch ruleset on the default branch (*Settings → Rules*): no deletion, no force push, a pull request with the `check`, `secrets` and `docker` checks green;
-  - *Settings → General*: *Automatically delete head branches*; *About*: a description, topics and the site's address (`https://quiztonic.bvelabs.dev`); *Settings → Pages*: *Enforce HTTPS*;
+  - in *Settings → Advanced Security* (private vulnerability reporting is on): *Dependabot alerts* and *security updates*, *Secret Protection* with *Push protection*, *CodeQL* in default setup;
+  - a branch ruleset on `main` and `development` (*Settings → Rules*): no deletion, no force push, a pull request with the `check`, `secrets` and `docker` checks green;
+  - *Settings → General*: *Automatically delete head branches*; *About*: a description, topics and the site's address (`https://quiztonic.bvelabs.dev`);
   - the `bench-v1` release text still says `make bench-fetch`: replace it with `make quality-fetch`;
   - *Settings → Actions → General*: require approval for workflows of outside contributors.
 - **Decided on 2026-12-07, delegated** (recorded in [difficulty-levels.md](research/difficulty-levels.md) §2): the definition of "easy" and its thresholds; the verifier threshold read on the correct answer alone; questions on the important content of the document, with no guessability test during generation (D15); the default settings of the F-41 formats confirmed; the three difficulty levels (Q-13 settled).
