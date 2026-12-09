@@ -161,22 +161,22 @@ legend { font-weight: 600; padding: 0 0 10px; }
 .phases li.now::before { content: "→"; color: var(--cta); }
 
 /* 3 · Quiz */
-.quiz { max-width: 800px; margin: 0 auto; display: grid; gap: 20px; }
+.quiz { max-width: 720px; margin: 0 auto; display: grid; gap: 16px; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 600; }
 .dots { display: flex; gap: 5px; flex-wrap: wrap; }
 .dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); }
 .dots span.right { background: var(--ok); border-color: var(--ink); }
 .dots span.wrong { background: var(--cta); border-color: var(--ink); }
 .dots span.now { background: var(--marker); border-color: var(--ink); }
-.card { padding: 32px; display: grid; gap: 22px; }
+.card { padding: 24px 26px; display: grid; gap: 16px; }
 .card-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.stem { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: pretty; overflow-wrap: anywhere; }
-.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.stem { font-size: clamp(21px, 2.6vw, 26px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: pretty; overflow-wrap: anywhere; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .opts li { display: grid; gap: 8px; }
-.opt { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; }
+.opt { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; }
 .opt input { position: absolute; opacity: 0; pointer-events: none; }
-.letter { flex: none; width: 32px; height: 32px; border-radius: 10px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
-.opt-text { flex: 1; min-width: 0; font-weight: 600; font-size: 18px; overflow-wrap: anywhere; }
+.letter { flex: none; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
+.opt-text { flex: 1; min-width: 0; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; }
 .opt-mark { font-size: 13px; font-weight: 600; white-space: nowrap; }
 .opt:hover:not(.locked) { border-color: var(--ink); }
 .opt:has(input:checked) { border-color: var(--ink); background: var(--marker-soft); }
@@ -192,17 +192,30 @@ legend { font-weight: 600; padding: 0 0 10px; }
 .opt.locked.missed .letter { background: var(--paper); border-color: var(--ok); color: var(--ok-ink); }
 .opt.locked.idle { border-color: var(--line-soft); color: var(--muted); background: var(--paper); }
 .opt.locked.idle .letter { background: var(--paper); border-color: var(--line-soft); color: var(--muted); }
-.answer { display: grid; gap: 14px; }
-.cite { display: grid; gap: 12px; padding: 20px; border-radius: 16px; background: var(--marker-soft); border: 2px solid var(--ink); }
+.answer, .proof-body { display: grid; gap: 12px; }
+/* The quotes and the explanation stay folded until asked for. */
+.proof summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: 15px; }
+.proof summary::-webkit-details-marker { display: none; }
+.proof summary::before { content: "▸"; transition: transform .12s; }
+.proof[open] summary::before { transform: rotate(90deg); }
+.proof[open] .when-closed, .proof:not([open]) .when-open { display: none; }
+.proof[open] .proof-body { margin-top: 12px; }
+.cite { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; background: var(--marker-soft); border: 2px solid var(--ink); }
 .cite-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .cite-head h3 { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
 .cite-proves { font-size: 13px; font-weight: 600; color: var(--muted); }
-.cite blockquote { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.7; overflow-wrap: anywhere; }
+.cite blockquote { margin: 0; font-family: var(--serif); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
 .cite blockquote mark { background: var(--marker); color: inherit; padding: 1px 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.explanation { font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
+.explanation { font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
 .explanation strong { color: var(--ink); }
 .card-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .card-nav .right-side { display: flex; gap: 12px; margin-left: auto; }
+/* Narrow screens: the verdict goes under the option instead of squeezing its text. */
+@media (max-width: 560px) {
+  .card { padding: 18px; }
+  .opt { flex-wrap: wrap; row-gap: 4px; }
+  .opt-mark:not(:empty) { flex-basis: 100%; padding-left: 40px; }
+}
 
 /* Review mode controls (C-49) */
 .verdicts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; font-size: 14px; padding-right: 4px; }
@@ -823,9 +836,15 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
     const level = el("span", { class: "pill pill-level" }, LEVEL[question.difficulty] || question.difficulty);
     level.hidden = REVIEW;
     const verdict = el("span", { class: "pill", hidden: "" });
-    const answer = el("div", { class: "answer", hidden: "" },
-      ...(question.citations || []).map(citationBox),
-      el("p", { class: "explanation", lang }, el("strong", {}, "Why? "), question.explanation));
+    // The proof (quotes and explanation) is folded behind a button; review mode opens it,
+    // since judging a question means reading its quotes.
+    const proof = el("details", { class: "proof" },
+      el("summary", { class: "btn" }, el("span", { class: "when-closed" }, "See the quotes"), el("span", { class: "when-open" }, "Hide the quotes")),
+      el("div", { class: "proof-body" },
+        ...(question.citations || []).map(citationBox),
+        el("p", { class: "explanation", lang }, el("strong", {}, "Why? "), question.explanation)));
+    proof.open = REVIEW;
+    const answer = el("div", { class: "answer", hidden: "" }, proof);
     const prev = el("button", { type: "button", class: "btn" }, "Previous");
     const check = el("button", { type: "button", class: "btn btn-primary" }, "Check");
     const next = el("button", { type: "button", class: "btn btn-primary", hidden: "" }, "Next card");

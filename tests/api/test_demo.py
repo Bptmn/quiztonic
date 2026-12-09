@@ -31,6 +31,13 @@ async def test_demo_file_field_accepts_every_upload_format(api_client: httpx.Asy
     assert "textFileType" not in page
 
 
+async def test_demo_card_folds_the_quotes_until_asked(api_client: httpx.AsyncClient) -> None:
+    page = (await api_client.get("/demo")).text
+    # The proof stays folded behind a button, open by default only in review mode.
+    assert '"See the quotes"' in page
+    assert "proof.open = REVIEW;" in page
+
+
 async def test_demo_page_is_self_contained(api_client: httpx.AsyncClient) -> None:
     page = (await api_client.get("/demo")).text
     # No third-party script or stylesheet: the page must work offline next to the API.
