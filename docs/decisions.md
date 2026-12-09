@@ -1688,6 +1688,26 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 - Rewriting an existing `quiztonic.toml` when migrating: the standard library cannot write TOML and a rewrite would drop the user's comments; `migrate` lists what to copy instead.
 - The defaults repeated in `start.sh` to detect redundant lines: a second copy that drifts; Python reads them from `config.py`.
 
+#### C-69 — A password and a signed cookie for the web app on a server
+
+*Decided 2026-12-09 by the maintainer.*
+
+A server of one's own opens the web app with a password, not a client key to paste in each browser ([api.md](api.md#browser-sessions)):
+
+- **One instance password**, `QUIZTONIC_APP_PASSWORD`, at least 15 characters, a secret like the others (refused by `quiztonic.toml`). Unset, nothing changes: the web app asks for a key, and `./start.sh` hands it one.
+- **A stateless session:** the cookie holds its end date and an HMAC of it. The HMAC key comes from the password through scrypt, once at startup, so a stolen cookie gives no fast way to guess the password; a new password ends every session. No session table, nothing to migrate or purge.
+- **Thirty days, never extended.** `HttpOnly`, `SameSite=Strict`, `Secure` over HTTPS (behind a proxy too). The memory owner of a session is `session`.
+- **Same origin for changes:** `SameSite` stops other sites but not a sibling subdomain, so any change made with the cookie must carry this server's own `Origin`, else 403 `cross_origin`.
+- **Sign-in limited** to 5 attempts a minute per address and 20 in all, in memory.
+- **Keys stay** for integrators: both are accepted on every protected route.
+
+**Alternatives set aside:**
+
+- A key remembered in the browser (`localStorage`): the page's script can read it, so any flaw in the page leaks a key that never expires; and it has to be generated with a command and pasted into each browser.
+- A session table: revoking one session alone is not worth a table for a single user; changing the password revokes them all.
+- A CSRF token: the strict origin check covers the same requests for a same-origin app, with nothing to thread through the page.
+- User accounts: QuizTonic serves one person or one integrator per instance; accounts would bring sign-up, password reset and e-mail for no user who needs them.
+
 **Why:**
 
 - Baptiste found the `.env` too long and complex for users (2026-12-09), and a user should need one line, the key.

@@ -14,7 +14,7 @@ Amounts are in US dollars, as OpenRouter bills them and the repository records t
 
 ## 1. Starting
 
-First: copy `.env.example` to `.env`, then set `OPENROUTER_API_KEY` and `QUIZTONIC_API_KEY_HASHES` (section 2); `make demo` needs the OpenRouter key only, and asks for it. Every other setting has a default in the code; to change one, write it in an optional `quiztonic.toml` ([configuration.md](configuration.md#settings-file)). A `.env` copied from an older `.env.example` repeats every default and hides their later changes: `uv run quiztonic config migrate` tidies it, after a backup ([configuration.md](configuration.md#tidying-an-older-env)).
+First: copy `.env.example` to `.env`, then set `OPENROUTER_API_KEY`, and `QUIZTONIC_APP_PASSWORD` for the web app on a server ([section 2](#a-password-for-the-web-app)) or `QUIZTONIC_API_KEY_HASHES` for integrators (section 2); `make demo` needs the OpenRouter key only, and asks for it. Every other setting has a default in the code; to change one, write it in an optional `quiztonic.toml` ([configuration.md](configuration.md#settings-file)). A `.env` copied from an older `.env.example` repeats every default and hides their later changes: `uv run quiztonic config migrate` tidies it, after a backup ([configuration.md](configuration.md#tidying-an-older-env)).
 
 ### Locally
 
@@ -72,7 +72,7 @@ Good to know:
 - **`/v1/ready` does not block quizzes:** the generation routes stay open even when it fails.
 - **`/v1/ready` does not test the OpenRouter key**, since the catalog is public. A wrong key only shows at the first quiz, which fails. To test it right away: `uv run --env-file .env python -m quiztonic.smoke`, which makes one small real call per model, for a few thousandths of a dollar.
 
-Some errors prevent the server from starting: `OPENROUTER_API_KEY` or `QUIZTONIC_API_KEY_HASHES` missing, a hash that is not 64 hexadecimal characters, a broken family rule (section 4), a setting out of its bounds. The error message never repeats the faulty value.
+Some errors prevent the server from starting: `OPENROUTER_API_KEY` missing, a hash that is not 64 hexadecimal characters, an instance password under 15 characters, a broken family rule (section 4), a setting out of its bounds. The error message never repeats the faulty value.
 
 ## 2. Client keys
 
@@ -104,9 +104,17 @@ The repository describes no rotation procedure. This one follows from how it wor
 
 A lost key cannot be recovered: only the hash is kept. For a compromised key, remove its hash and restart.
 
-### If the list is empty
+### A password for the web app
 
-With `QUIZTONIC_API_KEY_HASHES=` (empty), the server starts but writes the `no_client_keys` warning at startup, and **every quiz request is refused** (401 `unauthorized`). `/v1/health`, `/v1/ready`, `/docs` and the `/demo` page stay reachable. If the variable is missing, the server does not start.
+On a server of your own (Dokploy, a VPS), the web app is easier with a password than with a key to paste: set `QUIZTONIC_APP_PASSWORD` (at least 15 characters) in `.env` or in the platform's environment variables, and restart. The web app then opens on a sign-in screen; once signed in, the browser keeps a session for 30 days, in a cookie the page's scripts cannot read ([api.md](api.md#browser-sessions), C-69). Nothing to run on the server: no command, no hash.
+
+- **Ending every session** (a lost laptop, a password seen): change the password and restart.
+- **Behind a TLS proxy** (Traefik in Dokploy), the cookie is marked `Secure` when the proxy sends `X-Forwarded-Proto: https`, as Traefik does. The sign-in limit then counts every attempt from the proxy's address: 5 a minute for everyone, which suits a server with one user.
+- **Keys still work** beside the password, for integrators and scripts.
+
+### If there are neither keys nor a password
+
+With no hash in `QUIZTONIC_API_KEY_HASHES` and no `QUIZTONIC_APP_PASSWORD`, the server starts but writes the `no_client_keys` warning at startup, and **every quiz request is refused** (401 `unauthorized`). `/v1/health`, `/v1/ready`, `/docs` and the web app's pages stay reachable.
 
 `make demo` replaces, for its own server only, the hashes from `.env` with the hash of its throwaway key: a variable already in the environment wins over `.env`.
 

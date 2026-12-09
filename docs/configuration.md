@@ -8,7 +8,7 @@ Every setting QuizTonic reads, its default and its effect, and where settings co
 
 Two kinds of values, kept in two places (C-68):
 
-- **Secrets** go in `.env` (or the environment): `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES` and the `LANGSMITH_*` variables. `.env.example` lists them and nothing else. `./start.sh` writes a `.env` holding only the OpenRouter key, readable by its owner only.
+- **Secrets** go in `.env` (or the environment): `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES`, `QUIZTONIC_APP_PASSWORD` and the `LANGSMITH_*` variables. `.env.example` lists them and nothing else. `./start.sh` writes a `.env` holding only the OpenRouter key, readable by its owner only.
 - **Settings** all have a working default in `config.py`. Leave them alone, or change the few you need in an optional `quiztonic.toml` ([settings file](#settings-file)).
 
 A setting written in `.env` still works (any `QUIZTONIC_*` variable does), but it hides every later change of that default: a value in `.env` beats the code. `quiztonic config migrate` tidies such a `.env` ([tidying an older .env](#tidying-an-older-env)).
@@ -38,7 +38,7 @@ deadline_s = 90
 ```
 
 - **Stricter than the environment:** an unknown name stops startup, a misspelled table (`[modles]`) included.
-- **No secrets:** `openrouter_api_key` or `api_key_hashes` in the file stops startup, with a message that names the key and never its value. The file is the one people copy, share and paste into an issue, while `.env` stays private (readable by its owner only); a warning would scroll by in the logs while the key sat in a file meant to be shared.
+- **No secrets:** `openrouter_api_key`, `api_key_hashes` or `app_password` in the file stops startup, with a message that names the key and never its value. The file is the one people copy, share and paste into an issue, while `.env` stays private (readable by its owner only); a warning would scroll by in the logs while the key sat in a file meant to be shared.
 - **Docker:** mount it read-only at `/app/quiztonic.toml`; the lines are in `compose.yaml`, commented ([operations.md](operations.md#in-a-container)).
 
 ## Tidying an older .env
@@ -59,14 +59,15 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 - `pydantic-settings`, prefix `QUIZTONIC_`, nesting by `__`. The standard names of third-party tools are kept.
 - **Unknown names under a known group stop startup**: `QUIZTONIC_MODELS__GENERATON` stops it instead of leaving the default in place. Each settings group refuses unknown keys (`extra="forbid"`, the pydantic-settings mechanism for nested models), in the environment, `.env` and the settings file.
 - **A misspelled group name** in the environment or `.env` (`QUIZTONIC_MODLES__GENERATION`), like any unknown top-level name, matches no field and stays ignored, as pydantic-settings documents; the settings file refuses it.
-- Tests check that the table below lists every setting of `config.py`, and only those, with the code's defaults (`tests/unit/test_configuration_doc.py`), that every setting but the two credentials has a default and that `.env.example` holds only secrets (`tests/unit/test_config_file.py`).
+- Tests check that the table below lists every setting of `config.py`, and only those, with the code's defaults (`tests/unit/test_configuration_doc.py`), that every setting but the OpenRouter key has a default and that `.env.example` holds only secrets (`tests/unit/test_config_file.py`).
 
 ## Variables
 
 | Variable (in `quiztonic.toml`: lower case, in the group's table) | Default | Role |
 |---|---|---|
 | `OPENROUTER_API_KEY` | — (required) | OpenRouter key |
-| `QUIZTONIC_API_KEY_HASHES` | — (required) | Hashes of the client keys ([api.md](api.md#authentication)) |
+| `QUIZTONIC_API_KEY_HASHES` | empty | Hashes of the client keys, comma-separated ([api.md](api.md#authentication)); empty, no key works |
+| `QUIZTONIC_APP_PASSWORD` | empty | Instance password: the web app opens a sign-in screen and keeps a 30-day session in a cookie ([api.md](api.md#browser-sessions), C-69); at least 15 characters, else startup stops. Empty, the web app asks for a client key |
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE`, `__BLIND`, `__OCR` | see [models-and-costs.md](models-and-costs.md#routing-per-task) | Routing per task |
 | `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`, `__OCR` | empty | OpenRouter reasoning effort (`none` … `max`), validated against the catalog; empty, the model's own default applies. `low` clearly lowers question acceptance with the current models ([`evals/results/COST.md`](../evals/results/COST.md)): change it only after a measurement |
 | `QUIZTONIC_REASONING__BLIND` | `low` | Reasoning effort of the blind check, the one measured in [`evals/results/UNDETERMINED.md`](../evals/results/UNDETERMINED.md); empty, the model's own default |

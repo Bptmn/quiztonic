@@ -125,6 +125,8 @@ Options: `--review` to judge each question (reviews stay on your machine), `--de
 
 **With Docker or the API**: create a client key, start the container, then call `/v1/quizzes/…`. Step-by-step guide: [docs/operations.md](docs/operations.md#1-starting). The interactive API contract is served at `/docs`.
 
+**On a server of your own**: set `QUIZTONIC_APP_PASSWORD` (15 characters or more) and the web app opens with a sign-in screen, then keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
+
 ## 🔒 Security
 
 - **No document stored**: the quiz memory keeps each delivered quiz (with its quotes) and your scores in a local file, per client key, for 90 days by default; never the document, never a client key in clear (only SHA-256 hashes, in the environment).

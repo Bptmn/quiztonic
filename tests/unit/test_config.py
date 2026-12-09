@@ -92,8 +92,8 @@ def test_blind_model_of_the_generator_or_verifier_family_is_rejected(
 
 def test_validation_errors_do_not_echo_secret_input(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test-SECRETMARKER")
-    monkeypatch.delenv("QUIZTONIC_API_KEY_HASHES", raising=False)
-    with pytest.raises(ValidationError) as info:
+    monkeypatch.setenv("QUIZTONIC_APP_PASSWORD", "SECRETMARKER2")  # too short
+    with pytest.raises(ValidationError, match="15 characters") as info:
         Settings(_env_file=None)
     assert "SECRETMARKER" not in str(info.value)
 

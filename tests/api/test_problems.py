@@ -133,6 +133,8 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
 # Every domain error of docs/api.md#errors, with its stable code and HTTP status.
 DOMAIN_ERRORS = [
     ("InvalidRequest", "invalid_request", 400),
+    ("CrossOrigin", "cross_origin", 403),
+    ("TooManyAttempts", "too_many_attempts", 429),
     ("PayloadTooLarge", "payload_too_large", 413),
     ("TooManyPages", "too_many_pages", 413),
     ("DocumentTooLong", "document_too_long", 413),

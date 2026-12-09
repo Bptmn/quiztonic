@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { ApiError, createQuiz, getQuiz, saveReview, sendAttempt } from "./api/client";
+import { ApiError, createQuiz, getQuiz, saveReview, sendAttempt, sessionState, signIn, signOut } from "./api/client";
 import type { StoredQuiz } from "./api/types";
 import type { ProblemInfo } from "./components/ProblemBox";
 import { ProblemBox } from "./components/ProblemBox";
@@ -10,10 +10,18 @@ import { href, navigate, useRoute, type Route } from "./lib/router";
 import { attemptAnswers, newSession, restart, sourceName, type Session } from "./lib/session";
 import { INITIAL_SETUP, MissingInput, buildOptions, captureSource, type SetupState } from "./lib/setup";
 import { Library } from "./views/Library";
+import { Login } from "./views/Login";
 import { Quiz } from "./views/Quiz";
 import { Results, type ReviewPanelProps } from "./views/Results";
 import { Setup, type KeyState } from "./views/Setup";
 import { Waiting } from "./views/Waiting";
+
+/** The browser session of a server with an instance password (docs/api.md#browser-sessions). */
+interface Auth {
+  checked: boolean;
+  passwordLogin: boolean;
+  signedIn: boolean;
+}
 
 interface Pending {
   controller: AbortController;
@@ -54,6 +62,8 @@ export function App() {
     return { key: initial.key, remember: initial.remembered, fromSession: initial.fromSession };
   });
   const [keyOpen, setKeyOpen] = useState(() => !keyState.key);
+  // With a key (start.sh's, or one remembered) there is nothing to ask the server.
+  const [auth, setAuth] = useState<Auth>(() => ({ checked: Boolean(keyState.key), passwordLogin: false, signedIn: false }));
   const [setup, setSetup] = useState<SetupState>(INITIAL_SETUP);
   const [problem, setProblem] = useState<ProblemInfo | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -72,6 +82,36 @@ export function App() {
   const [libraryProblem, setLibraryProblem] = useState<ProblemInfo | null>(null);
   const route = useRoute();
   const apiKey = keyState.key.trim();
+  const authed = Boolean(apiKey) || auth.signedIn;
+
+  // Does this server sign browsers in with a password, and is this one signed in?
+  useEffect(() => {
+    if (auth.checked) return;
+    let cancelled = false;
+    sessionState().then(
+      (state) => {
+        if (!cancelled) setAuth({ checked: true, passwordLogin: Boolean(state.password_login), signedIn: Boolean(state.signed_in) });
+      },
+      () => {
+        if (!cancelled) setAuth({ checked: true, passwordLogin: false, signedIn: false });
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [auth.checked]);
+
+  /** A 401 while signed in with the session: it ended (30 days, or a new password); sign in again. */
+  const sessionEnded = useCallback(
+    (error: unknown) => {
+      if (error instanceof ApiError && error.status === 401 && auth.signedIn && !apiKey) {
+        setAuth((a) => ({ ...a, signedIn: false }));
+        return true;
+      }
+      return false;
+    },
+    [auth.signedIn, apiKey],
+  );
 
   // A restored review opens on its results.
   const restored = useRef(session?.restored ?? false);
@@ -101,7 +141,7 @@ export function App() {
   // /demo/quizzes/<id>: a quiz of the memory, opened for review (once per visit of that address).
   const storedId = route.name === "stored" ? route.id : null;
   useEffect(() => {
-    if (!storedId || !apiKey) return;
+    if (!storedId || !authed) return;
     let cancelled = false;
     getQuiz(apiKey, storedId).then(
       (quiz) => {
@@ -111,13 +151,13 @@ export function App() {
         setStored({ id: storedId, problem: null });
       },
       (error: unknown) => {
-        if (!cancelled) setStored({ id: storedId, problem: problemOf(error) });
+        if (!cancelled && !sessionEnded(error)) setStored({ id: storedId, problem: problemOf(error) });
       },
     );
     return () => {
       cancelled = true;
     };
-  }, [storedId, apiKey]);
+  }, [storedId, apiKey, authed, sessionEnded]);
 
   const unsavedReview = Boolean(reviewMode && session?.review && !session.saved);
 
@@ -133,7 +173,7 @@ export function App() {
 
   async function generate() {
     setProblem(null);
-    if (!apiKey) {
+    if (!authed) {
       setKeyOpen(true);
       setProblem({ title: "The client key is missing", detail: "Paste the client key this server's owner gave you." });
       requestAnimationFrame(() => document.getElementById("api-key")?.focus());
@@ -150,7 +190,7 @@ export function App() {
       return;
     }
     if (unsavedReview && !window.confirm("The review in progress is not saved: a new quiz will replace it. Continue?")) return;
-    if (!keyState.fromSession) rememberKey(apiKey, keyState.remember);
+    if (!keyState.fromSession && apiKey) rememberKey(apiKey, keyState.remember);
 
     const controller = new AbortController();
     setPending({ controller, startedAt: Date.now(), count: options.count ?? 10, from: sourceName(captured.source) });
@@ -176,6 +216,8 @@ export function App() {
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") {
         setProblem({ title: "Cancelled", detail: "The generation was stopped; nothing more is spent." });
+      } else if (sessionEnded(error)) {
+        setProblem(null);
       } else if (error instanceof ApiError && error.status === 401 && keyState.fromSession) {
         // The key start.sh gave this tab died with its server: the page belongs to a stopped session.
         setProblem({ title: "This session has ended", detail: "QuizTonic was stopped or restarted since this page opened. Run ./start.sh again: it opens a new page." });
@@ -209,7 +251,7 @@ export function App() {
       setStored(null);
       navigate({ name: "play" });
     } catch (error) {
-      setLibraryProblem(problemOf(error));
+      if (!sessionEnded(error)) setLibraryProblem(problemOf(error));
     }
   }
 
@@ -231,7 +273,7 @@ export function App() {
 
   async function save() {
     if (!session?.review) return;
-    if (!apiKey) {
+    if (!authed) {
       setReviewStatus({ text: "Enter the client key to save.", ok: false });
       return;
     }
@@ -258,7 +300,7 @@ export function App() {
     reviewMode && session?.review
       ? {
           session,
-          needsKey: !apiKey,
+          needsKey: !authed,
           onKey: (key) => setKeyState((k) => ({ ...k, key })),
           onTags: (tags) => setSession((s) => (s?.review ? { ...s, review: { ...s.review, tags } } : s)),
           onComment: (comment) => setSession((s) => (s?.review ? { ...s, review: { ...s.review, comment } } : s)),
@@ -309,6 +351,7 @@ export function App() {
           state={setup}
           onChange={(patch) => setSetup((s) => ({ ...s, ...patch }))}
           keyState={keyState}
+          signedIn={auth.signedIn}
           onKeyChange={(patch) => setKeyState((k) => ({ ...k, ...patch }))}
           keyOpen={keyOpen}
           onKeyOpen={setKeyOpen}
@@ -339,6 +382,7 @@ export function App() {
       view = (
         <Library
           apiKey={apiKey}
+          signedIn={auth.signedIn}
           problem={libraryProblem}
           onNew={() => go({ name: "setup" })}
           onReview={(id) => {
@@ -352,7 +396,7 @@ export function App() {
       );
       break;
     case "stored":
-      if (!apiKey || (stored?.id === route.id && stored.problem)) {
+      if (!authed || (stored?.id === route.id && stored.problem)) {
         const shown = stored?.id === route.id && stored.problem ? stored.problem : { title: "The client key is missing", detail: "Enter it on the New quiz page, under the options, then come back." };
         view = (
           <div className="stored-problem">
@@ -380,6 +424,36 @@ export function App() {
     go(target);
   }
 
+  async function login(password: string): Promise<ProblemInfo | null> {
+    try {
+      await signIn(password);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) return { title: "Wrong password", detail: "Check it and try again." };
+      return problemOf(error);
+    }
+    setAuth({ checked: true, passwordLogin: true, signedIn: true });
+    return null;
+  }
+
+  async function logout() {
+    if (unsavedReview && !window.confirm(UNSAVED)) return;
+    await signOut().catch(() => undefined);
+    setSession(null);
+    setAuth((a) => ({ ...a, signedIn: false }));
+    navigate({ name: "setup" }, { replace: true });
+  }
+
+  if (!auth.checked) {
+    view = (
+      <p className="loading" role="status">
+        Opening QuizTonic…
+      </p>
+    );
+  } else if (auth.passwordLogin && !authed) {
+    view = <Login onSignIn={login} />;
+  }
+  const signedOut = !auth.checked || (auth.passwordLogin && !authed);
+
   const inQuiz = route.name === "play" || route.name === "results" || route.name === "stored";
   const section = route.name === "library" || route.name === "stored" ? "library" : "setup";
 
@@ -396,26 +470,33 @@ export function App() {
           quiztonic
         </a>
         {inQuiz && session ? <span className="top-note">{sourceName(session.source)}</span> : null}
-        <nav className="top-nav" aria-label="Main">
-          <a
-            href={href({ name: "setup" })}
-            aria-current={section === "setup" && !inQuiz ? "page" : undefined}
-            aria-disabled={pending ? true : undefined}
-            onClick={(event) => follow(event, { name: "setup" })}
-          >
-            New quiz
-          </a>
-          {memory ? (
+        {signedOut ? null : (
+          <nav className="top-nav" aria-label="Main">
             <a
-              href={href({ name: "library" })}
-              aria-current={section === "library" ? "page" : undefined}
+              href={href({ name: "setup" })}
+              aria-current={section === "setup" && !inQuiz ? "page" : undefined}
               aria-disabled={pending ? true : undefined}
-              onClick={(event) => follow(event, { name: "library" })}
+              onClick={(event) => follow(event, { name: "setup" })}
             >
-              My quizzes
+              New quiz
             </a>
-          ) : null}
-        </nav>
+            {memory ? (
+              <a
+                href={href({ name: "library" })}
+                aria-current={section === "library" ? "page" : undefined}
+                aria-disabled={pending ? true : undefined}
+                onClick={(event) => follow(event, { name: "library" })}
+              >
+                My quizzes
+              </a>
+            ) : null}
+            {auth.signedIn ? (
+              <button type="button" className="top-signout" disabled={pending !== null} onClick={() => void logout()}>
+                Sign out
+              </button>
+            ) : null}
+          </nav>
+        )}
       </header>
       <main id="main" className="view" tabIndex={-1}>
         {view}

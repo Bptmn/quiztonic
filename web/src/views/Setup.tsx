@@ -14,6 +14,8 @@ interface Props {
   state: SetupState;
   onChange: (patch: Partial<SetupState>) => void;
   keyState: KeyState;
+  /** Signed in with the instance password: no key to ask for. */
+  signedIn: boolean;
   onKeyChange: (patch: Partial<KeyState>) => void;
   keyOpen: boolean;
   onKeyOpen: (open: boolean) => void;
@@ -57,7 +59,7 @@ function Chips<T extends string>({
   );
 }
 
-export function Setup({ state, onChange, keyState, onKeyChange, keyOpen, onKeyOpen, problem, reviewMode, busy, onSubmit }: Props) {
+export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpen, onKeyOpen, problem, reviewMode, busy, onSubmit }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const countOther = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -274,7 +276,7 @@ export function Setup({ state, onChange, keyState, onKeyChange, keyOpen, onKeyOp
         </div>
       </section>
 
-      {keyState.fromSession ? null : (
+      {keyState.fromSession || signedIn ? null : (
         <details className="key" open={keyOpen} onToggle={(event) => onKeyOpen(event.currentTarget.open)}>
           <summary>Client key</summary>
           <div className="key-body">

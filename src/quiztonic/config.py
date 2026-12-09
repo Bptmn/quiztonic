@@ -2,8 +2,9 @@
 
 Sources, first one wins: arguments given in code, ``QUIZTONIC_*`` environment variables, ``.env``,
 the optional ``quiztonic.toml``, then the defaults written here (C-68). Every setting has a
-working default except the two credentials, the OpenRouter key and the client key hashes, which
-the TOML file refuses: it holds settings people copy and share, never secrets. Model families are
+working default except the OpenRouter key. The credentials (the OpenRouter key, the client key
+hashes, the instance password) are refused by the TOML file: it holds settings people copy and
+share, never secrets. Model families are
 checked at startup: a generator and verifier of the same family would share blind spots, which
 defeats the second check (D7).
 """
@@ -33,6 +34,7 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
+from quiztonic.domain.sessions import MIN_PASSWORD_CHARS
 from quiztonic.observability.logging import LogFormat
 
 
@@ -296,7 +298,9 @@ class Settings(BaseSettings):
     openrouter_api_key: SecretStr = Field(
         validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
     )
-    api_key_hashes: Annotated[list[str], NoDecode]
+    api_key_hashes: Annotated[list[str], NoDecode] = Field(default_factory=list)
+    # Browser sessions (C-69, docs/api.md#browser-sessions): unset, the web app asks for a key.
+    app_password: SecretStr | None = None
     models: ModelSettings = Field(default_factory=ModelSettings)
     reasoning: ReasoningSettings = Field(default_factory=ReasoningSettings)
     allow_same_family: bool = False
@@ -319,6 +323,23 @@ class Settings(BaseSettings):
     @classmethod
     def _parse_comma_separated(cls, value: object) -> object:
         return _split_commas(value)
+
+    @field_validator("app_password", mode="before")
+    @classmethod
+    def _blank_password_means_unset(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @field_validator("app_password")
+    @classmethod
+    def _check_password_length(cls, password: SecretStr | None) -> SecretStr | None:
+        # Never quote the value: the message names the rule only.
+        if password is not None and len(password.get_secret_value()) < MIN_PASSWORD_CHARS:
+            raise ValueError(
+                f"the instance password needs at least {MIN_PASSWORD_CHARS} characters"
+            )
+        return password
 
     @field_validator("api_key_hashes")
     @classmethod
@@ -360,7 +381,7 @@ class Settings(BaseSettings):
 CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
 DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
 # The credentials: in the environment or `.env` only, never in the settings file.
-SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes"})
+SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes", "app_password"})
 
 
 class ConfigFileError(ValueError):
