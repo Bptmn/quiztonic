@@ -138,12 +138,14 @@ F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quizton
 | HTTP | `code` |
 |---|---|
 | 400 | `invalid_request` (JSON body, or the upload's `options` field, that is not parsable JSON, or a malformed multipart form; parsable but non-conforming JSON stays a 422 `validation_error`) |
-| 401 | `unauthorized` |
+| 401 | `unauthorized` (no valid key or session; also a wrong password at sign-in) |
+| 403 | `cross_origin` (a change made with the browser session from a page that is not this server's own, [Browser sessions](#browser-sessions)) |
 | 404 | `not_found` (no endpoint at this path); `quiz_not_found` (no stored quiz with this id for this key: deleted, expired, never kept or another key's); `memory_disabled` (the server keeps no quizzes) |
 | 405 | `method_not_allowed` (with the `Allow` header) |
 | 413 | `payload_too_large` (file, ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB), image or slide images beyond their caps, [ingestion.md](ingestion.md#caps), or web page beyond its size cap, [ingestion.md](ingestion.md#web-pages)), `too_many_pages` (PDF pages, slides, or pages to read by OCR beyond their cap), `document_too_long` |
 | 415 | `unsupported_media_type` (format not accepted: the message names the recognized format, or says why the text is refused, then lists the accepted formats and also points text and Markdown to `POST /v1/quizzes`, [ingestion.md](ingestion.md#upload-formats); an address that leads to a PDF, with the invitation to send it as an upload, or to a file other than HTML, [ingestion.md](ingestion.md#web-pages)) |
 | 422 | `validation_error`; `document_too_short` (for a web page, the message adds that a page built by JavaScript is not read and says what to send, [ingestion.md](ingestion.md#web-pages)); `url_not_allowed` (address refused by the SSRF guard, unknown name included, without saying why, or reading of web pages turned off, [ingestion.md](ingestion.md#ssrf-guard)); `pdf_no_text_layer` (no readable page, or too little text because pages have their content outside the text layer and OCR is off, read nothing or failed, or more than half of the text-bearing pages lost by OCR; the message names the pages and their cause, [ingestion.md](ingestion.md#pdf)); `pdf_unreadable`; `document_unreadable` (ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB) or image damaged or truncated, DRM-protected EPUB, or package built in a way refused for security: nested archive, absolute or `..` path, DTD or entity, [ingestion.md](ingestion.md#security-of-archives-and-markup); HTML of a web page or pasted that decoding or the extractor cannot read, [ingestion.md](ingestion.md#web-pages)); `no_text_detected` (no slide of a PPTX has readable text, or an image without readable text because OCR is off, read nothing or failed, [ingestion.md](ingestion.md#upload-formats)); `focus_empty`; `no_valid_question` |
+| 429 | `too_many_attempts` (sign-in: more than 5 attempts a minute from one address, or 20 in all; with `Retry-After`) |
 | 502 | `url_fetch_failed` (web page: server unreachable, response other than 2xx, redirect without target or one too many, unknown compression) |
 | 503 | `upstream_unavailable` (OpenRouter unreachable, or no validated question because of provider errors), `credit_limit_reached` (HTTP 402, or a 403 whose message names a key or credit limit, [models-and-costs.md](models-and-costs.md#model-port-and-implementation)) |
 | 504 | `url_timeout` (web page not arrived within its total time limit, [ingestion.md](ingestion.md#web-pages)) |
@@ -158,11 +160,23 @@ F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quizton
 F-22.
 
 - Header `Authorization: Bearer <key>` (`HTTPBearer` scheme, visible in OpenAPI).
-- **Every route needs the key except a public list** that neither spends credit nor reads a quiz: `/v1/health`, `/v1/ready`, the contract (`/openapi.json`, `/docs`, `/redoc`) and the web app's shell, scripts and fonts (`/`, the `/demo` screens, `/demo/assets/…`, `/demo/fonts/…`). Without a valid key, every other route answers the same 401 `unauthorized`, before it tells anything else (that the memory is off, that a quiz does not exist). `tests/api/test_route_access.py` reads the route table, so a route added later is covered at once.
+- **Every route needs the key (or a [browser session](#browser-sessions)) except a public list** that neither spends credit nor reads a quiz: `/v1/health`, `/v1/ready`, `/v1/session` (signing in and out), the contract (`/openapi.json`, `/docs`, `/redoc`) and the web app's shell, scripts and fonts (`/`, the `/demo` screens, `/demo/assets/…`, `/demo/fonts/…`). Without a valid key, every other route answers the same 401 `unauthorized`, before it tells anything else (that the memory is off, that a quiz does not exist). `tests/api/test_route_access.py` reads the route table, so a route added later is covered at once.
 - `QUIZTONIC_API_KEY_HASHES` holds the **SHA-256 hashes** of the keys, separated by commas: no key in clear in the configuration. `quiztonic hash-key` generates a random key and its hash.
 - At startup, each hash must be a hexadecimal SHA-256 (64 characters, brought to lowercase), otherwise the configuration is refused without quoting the faulty value.
 - **Checked before the body:** for the quiz routes (the attempt route included), a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
 - Verification: SHA-256 of the presented key, compared with each hash with `hmac.compare_digest`. Key identifier for logs and traces: the first 8 characters of the hash.
+
+## Browser sessions
+
+C-new. For a server of your own, so the web app opens with a password instead of a client key.
+
+- **On:** set `QUIZTONIC_APP_PASSWORD` (at least 15 characters, else startup stops; [configuration.md](configuration.md#variables)). Off by default: the web app then asks for a client key, and `./start.sh` hands it one.
+- **The password is never kept.** At startup the server derives its SHA-256, compared in constant time at sign-in, and a signing key by scrypt (about 128 MiB and a few tenths of a second, once): a stolen cookie gives no fast way to try passwords against its signature (`domain/sessions.py`).
+- **Routes:** `GET /v1/session` tells whether the server has a password and whether this browser is signed in (public: it reveals nothing else); `POST /v1/session` with `{"password": "…"}` answers 204 and sets the cookie, 401 `unauthorized` for a wrong password, 429 `too_many_attempts` beyond 5 attempts a minute from one address or 20 in all; `DELETE /v1/session` removes the cookie from this browser.
+- **The cookie** `quiztonic_session` holds `<end>.<signature>`: the end of the session, 30 days after sign-in and never extended, and an HMAC of it with the signing key. No session is stored: each request checks the signature and the end. It is `HttpOnly` (the page's script cannot read it, so a flaw in the page cannot steal it), `SameSite=Strict` (never sent with a request started by another site) and `Secure` over HTTPS, behind a TLS proxy too when it sends `X-Forwarded-Proto: https`.
+- **Every protected route accepts it** in place of a key ([Authentication](#authentication)); its quizzes belong to the owner `session` in the [quiz memory](#quiz-memory), apart from those of each key unless the scope is `instance`.
+- **Same origin for changes:** the browser sends the cookie by itself, and `SameSite` looks only at the site, so a page on `demo.example.dev` could send it to `app.example.dev`. Every change made with the cookie (any method but GET, HEAD and OPTIONS) must therefore carry an `Origin` that names the host it was sent to, else 403 `cross_origin`. A bearer key needs no such check: the browser never adds it by itself.
+- **Signing out** removes the cookie from this browser only. To end every session everywhere, change the password: the signing key changes, and every signature fails at the next request.
 
 ## Demo page
 

@@ -24,6 +24,10 @@ PUBLIC = {
     # Liveness and readiness probes: no model call, no data (F-20).
     ("GET", "/v1/health"),
     ("GET", "/v1/ready"),
+    # Signing in and out of a browser session, and asking whether one is open (C-new).
+    ("GET", "/v1/session"),
+    ("POST", "/v1/session"),
+    ("DELETE", "/v1/session"),
     # The API contract and its viewers.
     ("GET", "/openapi.json"),
     ("GET", "/docs"),

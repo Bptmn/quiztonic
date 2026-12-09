@@ -942,6 +942,43 @@
         "title": "ScoredAnswer",
         "type": "object"
       },
+      "SessionState": {
+        "description": "What the web app needs to choose between the sign-in screen and the key box.",
+        "properties": {
+          "password_login": {
+            "description": "The server has an instance password.",
+            "title": "Password Login",
+            "type": "boolean"
+          },
+          "signed_in": {
+            "description": "This browser holds a valid session.",
+            "title": "Signed In",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "password_login",
+          "signed_in"
+        ],
+        "title": "SessionState",
+        "type": "object"
+      },
+      "SignIn": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "title": "Password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "title": "SignIn",
+        "type": "object"
+      },
       "StoredQuiz": {
         "properties": {
           "attempts": {
@@ -1721,6 +1758,94 @@
           }
         },
         "summary": "Ready"
+      }
+    },
+    "/v1/session": {
+      "delete": {
+        "description": "Remove the session from this browser (other browsers keep theirs until it ends).",
+        "operationId": "sign_out_v1_session_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Sign Out",
+        "tags": [
+          "browser session"
+        ]
+      },
+      "get": {
+        "description": "Whether this server signs browsers in with a password, and whether this one is.",
+        "operationId": "session_state_v1_session_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionState"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Session State",
+        "tags": [
+          "browser session"
+        ]
+      },
+      "post": {
+        "description": "Check the instance password and open a session of 30 days in this browser.",
+        "operationId": "sign_in_v1_session_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Wrong password, or no password on this server."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too many attempts in the last minute."
+          }
+        },
+        "summary": "Sign In",
+        "tags": [
+          "browser session"
+        ]
       }
     }
   }

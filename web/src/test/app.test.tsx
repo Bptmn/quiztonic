@@ -37,6 +37,64 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("the instance password", () => {
+  function passwordServer(signedIn = false) {
+    let open = signedIn;
+    const calls = mockFetch(async (call) => {
+      if (call.url === "/v1/session" && call.method === "GET") return { body: { password_login: true, signed_in: open } };
+      if (call.url === "/v1/session" && call.method === "POST") {
+        const { password } = JSON.parse(String(call.body)) as { password: string };
+        if (password !== "the right password") return { status: 401, body: { title: "Unauthorized", status: 401, code: "unauthorized" } };
+        open = true;
+        return { status: 204 };
+      }
+      if (call.url === "/v1/session" && call.method === "DELETE") {
+        open = false;
+        return { status: 204 };
+      }
+      if (!open) return { status: 401, body: { title: "Unauthorized", status: 401, code: "unauthorized" } };
+      return { body: quizResponse() };
+    });
+    return { calls, end: () => (open = false) };
+  }
+
+  it("opens a sign-in screen, then the app without any key", async () => {
+    const user = userEvent.setup();
+    const { calls } = passwordServer();
+    openAt("/demo");
+    const field = await screen.findByLabelText("Password");
+    expect(screen.queryByRole("navigation", { name: "Main" })).toBeNull();
+    await user.type(field, "a wrong password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Wrong password");
+    await user.clear(field);
+    await user.type(field, "the right password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("button", { name: "Make my quiz" });
+    expect(screen.queryByLabelText("Client API key")).toBeNull();
+    await makeQuizFromText(user);
+    const [generated] = generateAndPlay(calls);
+    expect(generated!.headers).not.toHaveProperty("Authorization");
+  });
+
+  it("signs out, and returns to the sign-in screen when the session ends", async () => {
+    const user = userEvent.setup();
+    const server = passwordServer(true);
+    openAt("/demo");
+    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    expect(server.calls.some((c) => c.url === "/v1/session" && c.method === "DELETE")).toBe(true);
+    const field = await screen.findByLabelText("Password");
+    await user.type(field, "the right password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("button", { name: "Make my quiz" });
+    server.end();
+    await user.click(screen.getByRole("radio", { name: /Some text/ }));
+    await user.type(screen.getByLabelText(/Paste your notes/), "Some text.");
+    await user.click(screen.getByRole("button", { name: "Make my quiz" }));
+    expect(await screen.findByLabelText("Password")).toBeTruthy();
+  });
+});
+
 describe("the key", () => {
   it("comes from start.sh's fragment, leaves the address and hides the key box", () => {
     openWithKey();
@@ -48,7 +106,7 @@ describe("the key", () => {
   it("is asked for when there is none", async () => {
     const user = userEvent.setup();
     openAt("/demo");
-    expect(screen.getByLabelText("Client API key")).toBeTruthy();
+    expect(await screen.findByLabelText("Client API key")).toBeTruthy();
     await user.click(screen.getByRole("radio", { name: /Some text/ }));
     await user.type(screen.getByLabelText(/Paste your notes/), "Some text.");
     await user.click(screen.getByRole("button", { name: "Make my quiz" }));

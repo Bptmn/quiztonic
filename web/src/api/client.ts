@@ -1,5 +1,6 @@
-// The calls the page makes, with the client key, exactly like an integrator would.
-import type { AnswerIn, Attempt, QuizOptionsIn, QuizPage, QuizResponse, StoredQuiz } from "./types";
+// The calls the page makes, with the client key exactly like an integrator would, or with the
+// browser session (an empty key: the cookie goes along by itself, docs/api.md#browser-sessions).
+import type { AnswerIn, Attempt, QuizOptionsIn, QuizPage, QuizResponse, SessionState, StoredQuiz } from "./types";
 
 /** A failed call, in the words of the server's problem (RFC 9457) when it sent one. */
 export class ApiError extends Error {
@@ -30,7 +31,7 @@ async function call<T>(key: string, path: string, init: RequestInit = {}): Promi
   try {
     response = await fetch(path, {
       ...init,
-      headers: { Authorization: `Bearer ${key}`, ...init.headers },
+      headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), ...init.headers },
     });
   } catch (error) {
     if (isAbort(error)) throw error;
@@ -102,4 +103,21 @@ export function sendAttempt(key: string, id: string, answers: AnswerIn[]): Promi
 /** Review mode (C-49): the review record and the source, outside the OpenAPI contract. */
 export function saveReview(key: string, form: FormData): Promise<{ review_id: string }> {
   return call(key, "/demo/reviews", { method: "POST", body: form });
+}
+
+/** Whether this server signs browsers in with a password, and whether this one is. */
+export function sessionState(): Promise<SessionState> {
+  return call("", "/v1/session");
+}
+
+export async function signIn(password: string): Promise<void> {
+  await call("", "/v1/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+}
+
+export async function signOut(): Promise<void> {
+  await call("", "/v1/session", { method: "DELETE" });
 }

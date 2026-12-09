@@ -30,7 +30,9 @@ from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.review import router as review_router
 from quiztonic.api.routes import router
+from quiztonic.api.session import router as session_router
 from quiztonic.config import Settings
+from quiztonic.domain.sessions import derive_session_keys
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
 from quiztonic.storage.quizzes import QuizStore
@@ -68,10 +70,12 @@ def create_app(
     """
     settings = settings or Settings()
     configure_logging(log_format=settings.log_format)
-    if not settings.api_key_hashes:
+    if not settings.api_key_hashes and settings.app_password is None:
         # Fail-closed but silent otherwise: every quiz request would get a 401.
         structlog.get_logger("quiztonic.api").warning(
-            "no_client_keys", hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key)"
+            "no_client_keys",
+            hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key) "
+            "or QUIZTONIC_APP_PASSWORD",
         )
 
     @asynccontextmanager
@@ -91,6 +95,9 @@ def create_app(
     app.state.service = service
     app.state.catalog = catalog
     app.state.store = store
+    # Browser sessions (C-new): derived once, a few tenths of a second; the password is not kept.
+    password = settings.app_password
+    app.state.session_keys = derive_session_keys(password.get_secret_value()) if password else None
     app.add_middleware(
         BodyLimitMiddleware,
         max_file_mb=settings.limits.max_file_mb,
@@ -114,6 +121,7 @@ def create_app(
     install_problem_handlers(app)
     app.include_router(router, prefix="/v1")
     app.include_router(memory_router, prefix="/v1")
+    app.include_router(session_router, prefix="/v1")
     if settings.demo_enabled:
         app.include_router(demo_router)
     if review_mode:  # C-49

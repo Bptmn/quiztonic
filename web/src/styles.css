@@ -371,3 +371,9 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
   .library-actions .btn { flex: 1 1 auto; }
   .library-actions .link-btn { margin-left: 0; }
 }
+
+/* Sign-in screen (instance password) */
+.login { display: grid; gap: 14px; max-width: 460px; padding-top: 24px; justify-items: start; }
+.login .input { width: 100%; }
+.top-signout { font: inherit; font-weight: 600; background: none; border: 0; padding: 8px 14px; border-radius: 11px; min-height: 40px; cursor: pointer; color: inherit; }
+.top-signout:hover { background: var(--marker-soft); }

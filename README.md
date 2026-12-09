@@ -146,6 +146,8 @@ curl -X POST http://localhost:8000/v1/quizzes/from-file \
   -F 'options={"count": 5}'
 ```
 
+On a server of your own, set `QUIZTONIC_APP_PASSWORD` instead (15 characters or more): the web app then opens with a sign-in screen and keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
+
 The interactive API contract is served at `/docs`. A quiz takes tens of seconds and costs about $0.02 for 10 questions, plus about $0.0015 per page read by OCR.
 
 ## 🔒 Security
