@@ -1549,7 +1549,7 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 
 The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much as a test bench:
 
-- Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time with the cited passage under the answers once checked, then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
+- Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time (once checked, a **See the quotes** button unfolds the cited passage and the explanation; review mode shows them open), then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
 - The look ("Carnet": light, flash cards, hard shadows) uses two typefaces under the SIL Open Font License, Bricolage Grotesque and Literata, kept in `api/static/fonts/` (latin subset, about 140 KB) and served by `GET /demo/fonts/{name}` from an allow-list, cached a week.
 - Review mode (C-49) keeps its data, draft and route; its controls appear on each card once checked, and the save button sits on the results page.
 
