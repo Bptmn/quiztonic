@@ -52,7 +52,7 @@ The coverage plan being deterministic (C-5), it has no model.
 - the generator and the verifier have different provider prefixes, and the blind solver (`blind`) a prefix different from both, unless `QUIZTONIC_ALLOW_SAME_FAMILY=true`;
 - the requested reasoning effort (`QUIZTONIC_REASONING__<TASK>`) is among those the model announces.
 
-If OpenRouter is unreachable at startup, the application starts but `/v1/ready` returns 503 until validation succeeds. This route is public: its answer only says that the check fails, and the reasons (model ids, provider error) go to the server log (`catalog_check_failed`), which `make demo` shows on failure.
+If OpenRouter is unreachable at startup, the application starts but `/v1/ready` returns 503 until validation succeeds. This route is public: its answer only says that the check fails, and the reasons (model ids, provider error) go to the server log (`catalog_check_failed`), which `make start` shows on failure.
 
 ## Data policy
 

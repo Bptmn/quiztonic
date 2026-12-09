@@ -20,8 +20,8 @@ STORED_QUIZ_PREFIX = f"{QUIZ_PATH_PREFIX}/"
 # a few KB, so 64 KiB leaves room without buffering a quiz-sized body.
 ATTEMPT_SUFFIX = "/attempts"
 ATTEMPT_LIMIT_BYTES = 64 * 1024
-# The demo's review mode re-sends the source with the review (api/review.py).
-REVIEW_PATH = "/demo/reviews"
+# The web app's review mode re-sends the source with the review (api/review.py).
+REVIEW_PATH = "/app/reviews"
 REVIEW_RECORD_ALLOWANCE_BYTES = 8 * 1024 * 1024
 
 
@@ -48,7 +48,7 @@ class BodyLimitMiddleware:
     body as it is received, so chunked bodies are cut off too, before the multipart parser or
     ``request.json()`` has buffered them. Limits: upload route, ``max_file_mb`` plus 1 MiB of
     multipart envelope; JSON route, ``max_chars`` x 6 bytes plus 64 KiB; an attempt at a stored
-    quiz, 64 KiB; the demo's review route, the upload limit plus 8 MiB for the review itself.
+    quiz, 64 KiB; the web app's review route, the upload limit plus 8 MiB for the review itself.
     """
 
     def __init__(

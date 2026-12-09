@@ -1,4 +1,4 @@
-"""The demo's review mode: ``POST /demo/reviews`` and the page flag (C-49)."""
+"""The web app's review mode: ``POST /app/reviews`` and the page flag (C-49)."""
 
 import hashlib
 import json
@@ -12,7 +12,7 @@ import httpx
 import pytest
 
 import quiztonic.api.review as review_module
-from quiztonic.config import DemoSettings, Settings
+from quiztonic.config import AppSettings, Settings
 from quiztonic.domain.review import ReviewRecord
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
@@ -30,7 +30,7 @@ def review_dir(tmp_path: Path) -> Path:
 
 @pytest.fixture
 def review_settings(api_settings: Settings, review_dir: Path) -> Settings:
-    return api_settings.model_copy(update={"demo": DemoSettings(review_dir=review_dir)})
+    return api_settings.model_copy(update={"app": AppSettings(review_dir=review_dir)})
 
 
 @pytest.fixture
@@ -107,26 +107,28 @@ def _hidden_entries(folder: Path) -> list[Path]:
 async def test_review_mode_is_off_by_default(api_client: httpx.AsyncClient) -> None:
     result = await _quiz(api_client)
     files = _files(_submission(result), ("text.md", MD.encode(), "text/markdown"))
-    r = await api_client.post("/demo/reviews", files=files, headers=AUTH)
+    r = await api_client.post("/app/reviews", files=files, headers=AUTH)
     assert r.status_code == 404
-    assert "data-review-mode" not in (await api_client.get("/demo")).text
+    assert "data-review-mode" not in (await api_client.get("/app")).text
 
 
 async def test_page_opens_in_review_mode_with_a_review_dir(
     review_client: httpx.AsyncClient,
 ) -> None:
     # Every screen, the results included, where the review is saved (web/src/test/).
-    for path in ("/demo", "/demo/results", "/demo/quizzes/q_0123456789abcdef"):
+    for path in ("/app", "/app/results", "/app/quizzes/q_0123456789abcdef"):
         page = (await review_client.get(path)).text
         assert '<body data-review-mode="on">' in page
 
 
-async def test_review_route_needs_the_demo(
+async def test_review_route_needs_the_web_app(
     review_settings: Settings, service: QuizService, make_client: Callable[..., Any]
 ) -> None:
-    settings = review_settings.model_copy(update={"demo_enabled": False})
+    settings = review_settings.model_copy(
+        update={"app": review_settings.app.model_copy(update={"enabled": False})}
+    )
     async with make_client(settings, service) as client:
-        r = await client.post("/demo/reviews", files=_files({}), headers=AUTH)
+        r = await client.post("/app/reviews", files=_files({}), headers=AUTH)
     assert r.status_code == 404
 
 
@@ -136,7 +138,7 @@ async def test_saves_a_text_review_with_its_source(
     result = await _quiz(review_client)
     submission = _submission(result, comment="trop facile")
     r = await review_client.post(
-        "/demo/reviews",
+        "/app/reviews",
         files=_files(submission, ("text.md", MD.encode(), "text/markdown")),
         headers=AUTH,
     )
@@ -164,7 +166,7 @@ async def test_saves_an_uploaded_file_under_a_safe_name(
     result = await _quiz(review_client)
     name = "../../Cours de géo: chapitre 1.md"
     r = await review_client.post(
-        "/demo/reviews",
+        "/app/reviews",
         files=_files(_submission(result, kind="file"), (name, MD.encode(), "text/markdown")),
         headers=AUTH,
     )
@@ -180,7 +182,7 @@ async def test_a_web_page_review_keeps_its_address_only(
 ) -> None:
     result = await _quiz(review_client)
     r = await review_client.post(
-        "/demo/reviews", files=_files(_submission(result, kind="url")), headers=AUTH
+        "/app/reviews", files=_files(_submission(result, kind="url")), headers=AUTH
     )
     assert r.status_code == 201
     folder, record = _only_record(review_dir)
@@ -193,7 +195,7 @@ async def test_saving_requires_the_client_key(
 ) -> None:
     result = await _quiz(review_client)
     files = _files(_submission(result), ("text.md", MD.encode(), "text/markdown"))
-    r = await review_client.post("/demo/reviews", files=files)
+    r = await review_client.post("/app/reviews", files=files)
     assert r.status_code == 401
     assert not _exists(review_dir)
 
@@ -203,7 +205,7 @@ async def test_a_file_review_needs_its_source(
 ) -> None:
     result = await _quiz(review_client)
     r = await review_client.post(
-        "/demo/reviews", files=_files(_submission(result, kind="file")), headers=AUTH
+        "/app/reviews", files=_files(_submission(result, kind="file")), headers=AUTH
     )
     assert r.status_code == 400 and r.json()["code"] == "invalid_request"
     assert not _exists(review_dir)
@@ -216,14 +218,14 @@ async def test_an_incomplete_review_is_422_without_echoing_it(
     submission = _submission(result, comment=MARKER)
     submission["review"]["questions"].pop()
     r = await review_client.post(
-        "/demo/reviews",
+        "/app/reviews",
         files=_files(submission, ("text.md", MD.encode(), "text/markdown")),
         headers=AUTH,
     )
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
     assert MARKER not in r.text and "every question" in r.json()["detail"]
     bad_json = await review_client.post(
-        "/demo/reviews", files={"record": ("review.json", b"{", "application/json")}, headers=AUTH
+        "/app/reviews", files={"record": ("review.json", b"{", "application/json")}, headers=AUTH
     )
     assert bad_json.status_code == 400
     assert not _exists(review_dir)
@@ -231,7 +233,7 @@ async def test_an_incomplete_review_is_422_without_echoing_it(
 
 async def test_review_body_over_the_limit_is_413(review_client: httpx.AsyncClient) -> None:
     headers = {**AUTH, "Content-Length": str(64 * 1024 * 1024), "Content-Type": "text/plain"}
-    r = await review_client.post("/demo/reviews", content=b"x", headers=headers)
+    r = await review_client.post("/app/reviews", content=b"x", headers=headers)
     assert r.status_code == 413 and r.json()["code"] == "payload_too_large"
 
 
@@ -239,7 +241,7 @@ async def test_review_route_stays_out_of_the_openapi_contract(
     review_client: httpx.AsyncClient,
 ) -> None:
     paths = (await review_client.get("/openapi.json")).json()["paths"]
-    assert not [path for path in paths if path.startswith("/demo")]
+    assert not [path for path in paths if path.startswith("/app")]
 
 
 async def test_logs_never_contain_the_document_the_file_name_or_the_review(
@@ -249,7 +251,7 @@ async def test_logs_never_contain_the_document_the_file_name_or_the_review(
     text = MD + f"\n\n## Marqueur\n\n{MARKER} est une phrase que les logs ne doivent pas contenir."
     result = await _quiz(review_client, text=text)
     r = await review_client.post(
-        "/demo/reviews",
+        "/app/reviews",
         files=_files(
             _submission(result, kind="file", comment=f"commentaire {MARKER}"),
             (f"{MARKER}.md", text.encode(), "text/markdown"),
@@ -294,7 +296,7 @@ def feedback(monkeypatch: pytest.MonkeyPatch) -> _FeedbackRecorder:
 
 async def _save(client: httpx.AsyncClient, submission: dict[str, Any]) -> httpx.Response:
     return await client.post(
-        "/demo/reviews",
+        "/app/reviews",
         files=_files(submission, ("text.md", MD.encode(), "text/markdown")),
         headers=AUTH,
     )

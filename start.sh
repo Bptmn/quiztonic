@@ -20,10 +20,10 @@
 # started here, through the environment, so the key dies with the server. Variables already in the
 # environment win over `.env`, both in uv and in pydantic-settings, so the ephemeral hash replaces
 # the hashes of `.env` for this server only. The page receives the key in the address fragment
-# (`/demo#key=…`), which the browser never sends to the server; the page removes it at once.
+# (`/app#key=…`), which the browser never sends to the server; the page removes it at once.
 #
 # --review turns on the review mode (C-49): the owner's reviews go to .reviews/ in the main
-# checkout, which git and Docker ignore; QUIZTONIC_DEMO__REVIEW_DIR moves it. Without --review the
+# checkout, which git and Docker ignore; QUIZTONIC_APP__REVIEW_DIR moves it. Without --review the
 # script clears that setting for its server, so a value in .env does not turn the mode on.
 # --dev reloads the server on every change to src/.
 #
@@ -32,9 +32,9 @@
 # quiztonic.toml, read by `quiztonic config get`) puts it elsewhere. Its scope is the whole instance (QUIZTONIC_MEMORY__SCOPE=instance,
 # unless set): the client key changes at every run, and the quizzes must outlive it.
 #
-# Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make demo)
+# Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make start)
 # Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
-# QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews, with --review).
+# QUIZTONIC_APP__REVIEW_DIR (folder of the reviews, with --review).
 
 set -euo pipefail
 
@@ -68,7 +68,7 @@ the dependencies, starts the server and opens QuizTonic in the browser, ready to
 Ctrl+C stops everything.
 
 Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev]
-       make demo [PORT=N] [ARGS="--review --dev"]
+       make start [PORT=N] [ARGS="--review --dev"]
 
 Options:
   -p, --port N   Port to listen on at 127.0.0.1 (default: $PORT, else 8000)
@@ -78,7 +78,7 @@ Options:
   -h, --help     Show this help
 
 Variables: PORT, READY_TIMEOUT (seconds to wait for the server, default 60), NO_COLOR,
-QUIZTONIC_DEMO__REVIEW_DIR (review folder with --review, default: .reviews/ in the main
+QUIZTONIC_APP__REVIEW_DIR (review folder with --review, default: .reviews/ in the main
 checkout).
 EOF
 }
@@ -142,7 +142,7 @@ fi
 # Review mode: .reviews/ in the main checkout, unless told otherwise.
 review_dir=''
 if ((review)); then
-  review_dir=${QUIZTONIC_DEMO__REVIEW_DIR:-"$main_checkout/.reviews"}
+  review_dir=${QUIZTONIC_APP__REVIEW_DIR:-"$main_checkout/.reviews"}
 fi
 
 # ── .env: one value read, one value written, nothing printed ───────────────────────────────────
@@ -414,7 +414,7 @@ if port_in_use; then
       --format '{{.Names}}|{{.Label "com.docker.compose.project.working_dir"}}' 2>/dev/null ||
       true)
   fi
-  other_port="./start.sh --port $((port + 1))  (or make demo PORT=$((port + 1)))"
+  other_port="./start.sh --port $((port + 1))  (or make start PORT=$((port + 1)))"
   {
     if [[ -n $containers ]]; then
       names=$(cut -d '|' -f 1 <<<"$containers" | paste -sd ' ' -)
@@ -424,13 +424,13 @@ if port_in_use; then
       else
         hint "Stop it: docker stop $names"
       fi
-      hint "Or start the demo on another port: $other_port"
+      hint "Or start QuizTonic on another port: $other_port"
     elif [[ -n $owners ]]; then
       info "Used by: $(paste -sd ' ' - <<<"$owners")"
       hint "Stop it: kill $(lsof -t -iTCP:"$port" -sTCP:LISTEN 2>/dev/null | sort -u | paste -sd ' ' -)"
-      hint "Or start the demo on another port: $other_port"
+      hint "Or start QuizTonic on another port: $other_port"
     else
-      hint "Start the demo on another port: $other_port"
+      hint "Start QuizTonic on another port: $other_port"
     fi
   } >&2
   exit 1
@@ -441,7 +441,7 @@ ok "Port $port free"
 
 section "📦 Installing QuizTonic (a minute the first time, then instant)"
 tmp_root=${TMPDIR:-/tmp}
-log_dir=$(mktemp -d "${tmp_root%/}/quiztonic-demo.XXXXXX")
+log_dir=$(mktemp -d "${tmp_root%/}/quiztonic-start.XXXXXX")
 began=$SECONDS
 uv sync --locked >"$log_dir/install.log" 2>&1 &
 install_pid=$!
@@ -534,8 +534,8 @@ memory_scope=${memory_scope:-instance}
 # frees the port.
 set -m
 QUIZTONIC_API_KEY_HASHES="$key_hash" \
-  QUIZTONIC_DEMO_ENABLED=true \
-  QUIZTONIC_DEMO__REVIEW_DIR="$review_dir" \
+  QUIZTONIC_APP__ENABLED=true \
+  QUIZTONIC_APP__REVIEW_DIR="$review_dir" \
   QUIZTONIC_MEMORY__PATH="$memory_path" \
   QUIZTONIC_MEMORY__SCOPE="$memory_scope" \
   QUIZTONIC_LOG_FORMAT="${QUIZTONIC_LOG_FORMAT:-console}" \
@@ -611,7 +611,7 @@ logs_from=$(($(wc -l <"$log_file") + 1))
 # ── 5. Banner ───────────────────────────────────────────────────────────────────────────────────
 
 # The page reads the key from the fragment, which the browser keeps to itself, and removes it.
-page_url="$base_url/demo#key=$api_key"
+page_url="$base_url/app#key=$api_key"
 opened=0
 if ((open_browser)) && [[ -z ${SSH_CONNECTION:-}${SSH_TTY:-} ]]; then
   if [[ $(uname -s) == Darwin ]] && command -v open >/dev/null 2>&1; then
@@ -625,7 +625,7 @@ rule='════════════════════════�
 printf '\n%s%s%s\n\n' "$green" "$rule" "$reset"
 printf '   %s🎉 QuizTonic is ready!%s\n\n' "$bold" "$reset"
 if ((opened)); then
-  printf '   🌐 Opened in your browser: %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
+  printf '   🌐 Opened in your browser: %s%s/app%s\n' "$cyan" "$base_url" "$reset"
 else
   printf '   🌐 Open this address in your browser:\n      %s%s%s\n' "$cyan" "$page_url" "$reset"
 fi

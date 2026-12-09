@@ -1577,7 +1577,7 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 
 *Decided 2026-12-09.*
 
-The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much as a test bench:
+The `/demo` page ([api.md](api.md#web-app)) is the project's showcase as much as a test bench:
 
 - Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time (once checked, a **See the quotes** button unfolds the cited passage and the explanation; review mode shows them open), then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
 - The look ("Carnet": light, flash cards, hard shadows) uses two typefaces under the SIL Open Font License, Bricolage Grotesque and Literata, kept in `api/static/fonts/` (latin subset, about 140 KB) and served by `GET /demo/fonts/{name}` from an allow-list, cached a week.
@@ -1638,11 +1638,11 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 - One file is enough to edit by hand.
 
 
-#### C-67 — The `/demo` app in React, built once and shipped prebuilt
+#### C-67 — The web app in React, built once and shipped prebuilt
 
 *Decided 2026-12-09 by the maintainer, revisiting D8 and C-63's "no front-end framework".*
 
-The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#demo-page), [development.md](development.md#web-app)):
+The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#web-app), [development.md](development.md#web-app)):
 
 - **Stack:** React and TypeScript, built by Vite, in `web/`. Runtime dependencies: `react` and `react-dom` only; no UI kit and no router library (five addresses, a few lines in `web/src/lib/router.ts`). The API types are generated from the OpenAPI snapshot (openapi-typescript), the calls use the browser's `fetch`.
 - **Shipped prebuilt:** the build goes into `src/quiztonic/api/static/app/` and is committed. Users still run `./start.sh` with uv only, and the Docker image has no Node; Node is needed only to change the app. CI rebuilds it and fails if the committed build, or the generated client, differs from the source.
@@ -1731,3 +1731,24 @@ Pull requests target `development`, the integration branch. `main` is the defaul
 - Squash or rebase merges from `development` to `main`: they rewrite the commits, so the two branches drift apart and the next merge conflicts.
 
 **Trade-off accepted:** one more merge step before a change is public.
+
+#### C-71 — The web app is "the app", at `/app`; "demo" is kept for the public instance
+
+*Decided 2026-12-09 by the maintainer.*
+
+The interface served next to the API is the product's app, not a demo ([api.md](api.md#web-app)). "Demo" will mean a separate public instance built from `main`, read-only, whose visitors retake quizzes already in its memory without generating any.
+
+- **Address:** `/app`, its screens at `/app/play`, `/app/results`, `/app/quizzes` and `/app/quizzes/{id}`, its files at `/app/assets/` and `/app/fonts/`, the review route at `POST /app/reviews`. `GET /` still redirects to `/app`.
+- **The former `/demo` addresses answer 404,** with no redirect: the app had no users outside the maintainer's circle, `./start.sh` opens the new address, and a redirect would keep the old word alive in the route table.
+- **Settings:** the group `QUIZTONIC_APP__*` holds `ENABLED` and `REVIEW_DIR` (`[app]` in `quiztonic.toml`); `QUIZTONIC_APP_PASSWORD` stays top-level, as a secret. The former names (`QUIZTONIC_DEMO_ENABLED`, `QUIZTONIC_DEMO__REVIEW_DIR`, and `demo_enabled` or `[demo]` in the settings file) stop startup with their new name, never their value; `quiztonic config migrate` renames them in `.env`.
+- **Commands:** `make start` runs `./start.sh` (it was `make demo`). The quality bench and `quiztonic reviews` keep their names.
+
+**Alternatives set aside:**
+
+- The app at `/` itself: its screens (`/play`, `/quizzes`) would share the root with the API's own pages (`/docs`, `/redoc`, `/openapi.json`) and sit next to `/v1/quizzes` with another meaning; a prefix keeps the app's addresses apart, lets a proxy route it on its own, and leaves `/` free for a landing page later.
+- Accepting the old setting names with a warning: an environment variable the code no longer reads would be ignored without a word (pydantic-settings drops unknown top-level names), and a warning scrolls by in the logs; a clear refusal, plus `migrate` to fix `.env`, costs one command once.
+- Redirecting `/demo` to `/app`: see above; bookmarks are few and the start command opens the right address.
+
+**Why:** the maintainer wants the interface to be presented as the product (2026-12-09), and the word "demo" kept for the public, read-only instance, so the two are never confused.
+
+**Trade-off accepted:** an old bookmark to `/demo` breaks, and an older `.env` that set a demo setting must be migrated before the server starts.

@@ -1,5 +1,5 @@
 // The few screens that have an address, so the browser's Back button and links work. The server
-// serves the page on each of these paths (api/demo.py, PAGE_PATHS).
+// serves the page on each of these paths (api/webapp.py, PAGE_PATHS).
 import { useMemo, useSyncExternalStore } from "react";
 
 export type Route =
@@ -9,14 +9,14 @@ export type Route =
   | { name: "library" }
   | { name: "stored"; id: string };
 
-const BASE = "/demo";
+const BASE = "/app";
 
 export function parse(pathname: string): Route {
   const path = pathname.replace(/\/+$/, "");
   if (path === `${BASE}/play`) return { name: "play" };
   if (path === `${BASE}/results`) return { name: "results" };
   if (path === `${BASE}/quizzes`) return { name: "library" };
-  const stored = path.match(/^\/demo\/quizzes\/([^/]+)$/);
+  const stored = path.match(/^\/app\/quizzes\/([^/]+)$/);
   if (stored?.[1]) return { name: "stored", id: decodeURIComponent(stored[1]) };
   return { name: "setup" };
 }

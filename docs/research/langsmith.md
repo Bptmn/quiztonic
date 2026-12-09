@@ -212,7 +212,7 @@ See the decisions in §8. Claude can apply them through the LangSmith MCP server
   - `src/quiztonic/api/review.py`: copies a review's figures;
   - `src/quiztonic/observability/feedback.py`: a single place that calls `create_feedback` with `extend_trace_retention=False`, and does nothing when tracing is off;
   - `src/quiztonic/api/static/demo.html`: thumbs, labels, consent text;
-  - [api.md](../api.md#demo-page-review-mode) and [operations.md](../operations.md).
+  - [api.md](../api.md#web-app-review-mode) and [operations.md](../operations.md).
 - **Tests**:
   - route: validation, size limit, key required, 404 outside the demo;
   - the feedback goes to the right `trace_id` (in-memory client);

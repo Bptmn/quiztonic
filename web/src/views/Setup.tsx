@@ -73,7 +73,7 @@ export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpe
   }
 
   return (
-    <form id="demo-form" className="setup" noValidate onSubmit={submit}>
+    <form id="setup-form" className="setup" noValidate onSubmit={submit}>
       <h1 className="headline">
         What are we revising <mark>today?</mark>
       </h1>

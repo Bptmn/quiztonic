@@ -1,4 +1,4 @@
-.PHONY: install lint format typecheck test run demo web-install web-dev web-check web-build \
+.PHONY: install lint format typecheck test run start web-install web-dev web-check web-build \
 	reading-fetch reading-check reading-bench-check \
 	quality-fetch quality-verify quality-estimate quality-smoke quality-screen quality-dev quality-test \
 	quality-compare quality-publish
@@ -37,9 +37,9 @@ test:
 run:
 	uv run $(ENV_FILE) uvicorn quiztonic.api.app:create_app --factory --reload --no-access-log
 
-# One-command local start (start.sh), the app as a user gets it: OpenRouter key asked once, /demo opened ready.
-# Options: make demo PORT=8001 ARGS="--review --dev --no-open"
-demo:
+# One-command local start (start.sh), the app as a user gets it: OpenRouter key asked once, /app opened ready.
+# Options: make start PORT=8001 ARGS="--review --dev --no-open"
+start:
 	@./start.sh $(ARGS)
 
 # The web app (web/, C-67): React + TypeScript built by Vite into src/quiztonic/api/static/app/,
@@ -47,7 +47,7 @@ demo:
 web-install:
 	cd web && npm ci
 
-# Vite serves the app with live reload at http://localhost:5173/demo; run `make run` beside it
+# Vite serves the app with live reload at http://localhost:5173/app; run `make run` beside it
 # for the API (calls to /v1 go to port 8000).
 web-dev:
 	cd web && npm run dev

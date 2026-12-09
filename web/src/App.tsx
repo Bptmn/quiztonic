@@ -138,7 +138,7 @@ export function App() {
     window.scrollTo(0, 0);
   }, [route]);
 
-  // /demo/quizzes/<id>: a quiz of the memory, opened for review (once per visit of that address).
+  // /app/quizzes/<id>: a quiz of the memory, opened for review (once per visit of that address).
   const storedId = route.name === "stored" ? route.id : null;
   useEffect(() => {
     if (!storedId || !authed) return;

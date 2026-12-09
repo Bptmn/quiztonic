@@ -14,7 +14,7 @@ body:
     attributes:
       label: How did you run it?
       options:
-        - make demo
+        - make start
         - Docker (docker compose)
         - Other
     validations:

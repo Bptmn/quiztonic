@@ -48,12 +48,12 @@ quiztonic/
 ├── README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md, SECURITY.md, LICENSE (MIT)
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
-├── Makefile                      # install, lint, typecheck, test, run, demo, web-*, quality-*, reading-*
-├── start.sh                      # ./start.sh or make demo: asks the OpenRouter key once, opens /demo ready to use
+├── Makefile                      # install, lint, typecheck, test, run, start, web-*, quality-*, reading-*
+├── start.sh                      # ./start.sh or make start: asks the OpenRouter key once, opens /app ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
 ├── site/                         # landing page: index.html and its fonts (C-65)
-├── web/                          # the /demo web app's source: React, TypeScript, Vite (C-67)
+├── web/                          # the /app web app's source: React, TypeScript, Vite (C-67)
 ├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
@@ -70,7 +70,7 @@ quiztonic/
 │   │   ├── options.py            # QuizOptions, distributions, focus
 │   │   ├── quiz.py               # Question, Citation, Quiz
 │   │   ├── report.py             # GenerationReport, CostBreakdown
-│   │   ├── review.py             # demo review records: ReviewSubmission, ReviewRecord (C-49)
+│   │   ├── review.py             # web-app review records: ReviewSubmission, ReviewRecord (C-49)
 │   │   ├── memory.py             # quiz memory: stored quiz, summary, attempt, scoring (F-42)
 │   │   └── errors.py             # domain exceptions with a stable machine code
 │   ├── ingestion/
@@ -124,11 +124,11 @@ quiztonic/
 │   ├── api/
 │   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
 │   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
-│   │   ├── demo.py               # web app: GET /demo and its screens, assets, fonts
+│   │   ├── webapp.py             # web app: GET /app and its screens, assets, fonts
 │   │   ├── docs.py               # /docs and /redoc with their scripts at exact versions
 │   │   ├── static/app/           # its committed build (from web/, C-67)
-│   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
-│   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
+│   │   ├── static/fonts/         # its typefaces (OFL), served at /app/fonts/ (C-63)
+│   │   ├── review.py             # web app review mode: POST /app/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready; stores each quiz
 │   │   ├── memory.py             # quiz memory routes: list, read, delete, attempts (F-42)

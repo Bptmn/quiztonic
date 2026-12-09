@@ -6,5 +6,5 @@ afterEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   document.body.removeAttribute("data-review-mode");
-  window.history.replaceState(null, "", "/demo");
+  window.history.replaceState(null, "", "/app");
 });

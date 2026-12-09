@@ -1,4 +1,4 @@
-// The client key. start.sh opens /demo#key=…: the fragment never reaches the server. That key is
+// The client key. start.sh opens /app#key=…: the fragment never reaches the server. That key is
 // kept for this tab only (a reload keeps it, closing the tab forgets it) and leaves the address
 // bar at once; with it the page is the app as a user sees it, with no key box at all. Otherwise
 // the key is typed once and may be remembered in this browser.

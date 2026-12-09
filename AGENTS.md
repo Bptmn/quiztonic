@@ -25,7 +25,7 @@ make format      # ruff fix and format
 make typecheck   # mypy --strict on src, evals and tests/support
 make test        # pytest, offline (scripted models, fake embeddings, respx)
 make run         # uvicorn with reload; loads .env when present
-make demo        # ./start.sh, the app as a user gets it: OpenRouter key asked once (.env), /demo opened ready (PORT=, ARGS="--review --dev --no-open")
+make start       # ./start.sh, the app as a user gets it: OpenRouter key asked once (.env), /app opened ready (PORT=, ARGS="--review --dev --no-open")
 make web-check   # the web app (web/, Node): typed client from the OpenAPI snapshot, tsc, eslint, vitest
 make web-build   # rebuild the committed web app into src/quiztonic/api/static/app/ (make web-install first)
 ```
@@ -123,7 +123,7 @@ make web-build   # rebuild the committed web app into src/quiztonic/api/static/a
 - `CostTracker` is a LangChain callback, one per request, that adds up the cost per `task:*` tag. A cost is never a silent zero: when the provider omits it, it is estimated and flagged as estimated.
 - Prompts are versioned Markdown files in `llm/prompts/`.
 
-**Web app:** `/demo` is a plain client of the public endpoints, outside the OpenAPI contract; `api/demo.py` serves its committed build on each screen address (`PAGE_PATHS`) with a strict CSP, and marks review mode on `<body>`. Its types come from the OpenAPI snapshot (`npm run gen:api`), never written by hand.
+**Web app:** `/app` is a plain client of the public endpoints, outside the OpenAPI contract; `api/webapp.py` serves its committed build on each screen address (`PAGE_PATHS`) with a strict CSP, and marks review mode on `<body>`. Its types come from the OpenAPI snapshot (`npm run gen:api`), never written by hand.
 
 **Errors:** domain exceptions carry a stable machine code (`domain/errors.py`) and become RFC 9457 problems (`api/problems.py`). Any exception from a model call is turned into a domain error.
 

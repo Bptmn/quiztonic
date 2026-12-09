@@ -29,7 +29,7 @@ body:
     attributes:
       label: Setup / Lancement
       options:
-        - make demo
+        - make start
         - make run
         - Docker (docker compose)
         - Other / Autre

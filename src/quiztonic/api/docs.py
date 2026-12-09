@@ -1,7 +1,7 @@
 """The interactive API documentation, ``/docs`` (Swagger UI) and ``/redoc``.
 
 FastAPI's own pages load their scripts from a CDN at a floating major version
-(``swagger-ui-dist@5``), so a new upstream release would run on this origin, next to the demo's
+(``swagger-ui-dist@5``), so a new upstream release would run on this origin, next to the web app's
 client key, without any change here. These routes serve the same pages with exact versions:
 Dependabot does not see them, so bump them by hand with FastAPI.
 """

@@ -102,7 +102,7 @@ export function sendAttempt(key: string, id: string, answers: AnswerIn[]): Promi
 
 /** Review mode (C-49): the review record and the source, outside the OpenAPI contract. */
 export function saveReview(key: string, form: FormData): Promise<{ review_id: string }> {
-  return call(key, "/demo/reviews", { method: "POST", body: form });
+  return call(key, "/app/reviews", { method: "POST", body: form });
 }
 
 /** Whether this server signs browsers in with a password, and whether this one is. */

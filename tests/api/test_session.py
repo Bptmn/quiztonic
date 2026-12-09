@@ -123,7 +123,7 @@ async def test_the_session_opens_the_protected_routes(client: httpx.AsyncClient)
 
 
 @pytest.mark.parametrize(
-    "headers", [{}, {"Origin": "https://demo.example.dev"}, {"Origin": "null"}]
+    "headers", [{}, {"Origin": "https://blog.example.dev"}, {"Origin": "null"}]
 )
 @pytest.mark.parametrize(
     ("method", "path"),

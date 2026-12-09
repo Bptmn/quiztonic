@@ -47,7 +47,7 @@ A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The
 
 One API in one container, whose only state is the quiz memory, a SQLite file:
 
-- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and the `/demo` web app (React, shipped prebuilt) with a review mode that keeps reviews on your machine.
+- **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and the `/app` web app (React, shipped prebuilt) with a review mode that keeps reviews on your machine.
 - **`service`**: `QuizService` chains ingestion, index and graph for one request.
 - **`storage`**: the quiz memory, delivered quizzes and attempts in one SQLite file (Python's own `sqlite3`), per client key.
 - **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
@@ -119,7 +119,7 @@ git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
 
 1. installs [uv](https://docs.astral.sh/uv/) if needed (uv installs Python 3.14 itself);
 2. asks for your OpenRouter key once and saves it in `.env`, the only thing it holds (other settings have defaults; change them in an optional `quiztonic.toml`, see [configuration](docs/configuration.md#settings-file));
-3. starts the server and opens the web app at `http://127.0.0.1:8000/demo`, ready to use.
+3. starts the server and opens the web app at `http://127.0.0.1:8000/app`, ready to use.
 
 Options: `--review` to judge each question (reviews stay on your machine), `--dev` to reload on code changes.
 
