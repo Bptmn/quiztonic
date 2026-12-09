@@ -272,15 +272,16 @@ class MemorySettings(_NestedSettings):
 
     ``path`` is relative to the working directory unless absolute; ``start.sh`` points it at
     ``data/`` of the main checkout and the Docker image at its ``/app/data`` volume.
-    ``scope`` ``key``: each client key sees only its own quizzes; ``instance``: every key of the
-    server sees them all, for a server with one user whose key changes at every start, as
-    ``start.sh`` runs it. ``retention_days`` 0 keeps quizzes until deleted; ``max_quizzes``
-    bounds one scope (one key, or the whole server), the oldest going first.
+    ``scope`` ``instance`` (default): one memory for the whole server, whatever key or browser
+    session made the quiz, since QuizTonic has one user per instance; ``key``: each client key
+    sees only its own quizzes, for a server shared by several integrators. ``retention_days`` 0
+    keeps quizzes until deleted; ``max_quizzes`` bounds one scope (one key, or the whole server),
+    the oldest going first.
     """
 
     enabled: bool = True
     path: Path = Path("data/quiztonic.sqlite")
-    scope: Literal["key", "instance"] = "key"
+    scope: Literal["key", "instance"] = "instance"
     retention_days: int = Field(default=90, ge=0)
     max_quizzes: int = Field(default=500, ge=1)
 

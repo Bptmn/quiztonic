@@ -156,11 +156,12 @@ flowchart LR
 ## Running it
 
 - **Locally:** `./start.sh` (or `make start`) or `make run`; **in a container:** `docker compose up -d --build`.
+- **On a server:** Docker Compose behind an HTTPS proxy, signed in with a password; step by step in [deployment.md](deployment.md#on-a-server).
 - **Spend:** capped by your OpenRouter key's credit limit.
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).
 
-→ Reference: [operations](operations.md)
+→ Reference: [operations](operations.md); install guide: [deployment](deployment.md)
 
 ---
 

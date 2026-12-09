@@ -346,6 +346,8 @@ The repository describes no procedure to update an instance. With its commands: 
 
 ### Deploying a shared instance: not decided yet
 
+Installing a personal instance, for one user behind a password, is a step-by-step procedure in [deployment.md](deployment.md#on-a-server). This section is about opening one instance to several testers.
+
 No production target is chosen, and none is needed while testers run QuizTonic on their own machine with their own key (decided on 2026-12-07, [decisions.md](decisions.md)). The hosting platform is an open question (Q-1): it must let a request last longer than the deadline, cost $20 a month at most, and preferably be in the EU.
 
 If a shared instance opens one day (N-25), this is what it needs first. Two of these are code not written yet: the rate limit per key (F-23) and reading files in an isolated process with bounded resources and no network (N-14); the future rate-limit counters will be in memory, hence a single instance.
