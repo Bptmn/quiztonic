@@ -18,7 +18,7 @@ Each `Dn` and `C-n` entry gives the date it was decided and, when it changed lat
 
 *2026-12-07.*
 
-The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` becomes the default branch and changes only through a pull request with green CI. There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. Audit and settings: [OPEN_SOURCE.md](OPEN_SOURCE.md).
+The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` becomes the default branch and changes only through a pull request with green CI. There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. The publication audit is in Git (`git show 6cb72d3:docs/OPEN_SOURCE.md`); what a shared instance would need is in [operations.md](operations.md#deploying-a-shared-instance-not-decided-yet).
 
 ### Everything in English
 
@@ -132,7 +132,7 @@ LangSmith is used for observability and evaluation.
 
 *Decided 2026-10-21; limits deferred 2026-12-07.*
 
-Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([OPEN_SOURCE.md](OPEN_SOURCE.md) §5, [status.md](status.md)).
+Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet), [status.md](status.md)).
 
 **Alternatives set aside:** keys issued by an admin with a dollar budget per key; open sign-up.
 
@@ -1279,7 +1279,7 @@ Review mode on the test page ([api.md](api.md)):
 
 #### C-62 — The client key is checked before the body; a quiz stops when its client leaves
 
-*Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
+*Decided 2026-12-08 by the maintainer, after the 2026-12-08 project review ([history](history.md#project-reviews)).*
 
 - A pure ASGI middleware (`ApiKeyGateMiddleware`) answers the 401 problem to a `POST` on a protected route without a valid key, before the body is read. The `require_api_key` dependency stays: it gives the route the key identifier and declares the scheme in OpenAPI.
 - The quiz routes run the generation beside a watcher of `receive`. When the server reports `http.disconnect` before the answer, the generation is cancelled and the access log records 499.

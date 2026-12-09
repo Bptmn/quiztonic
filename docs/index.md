@@ -27,14 +27,12 @@ Each fact lives on one page; other pages link to it rather than repeat it.
 | [api.md](api.md) | Endpoints, request and response, the quiz memory, RFC 9457 errors, client keys, the `/demo` web app and its review mode | Add or change a route, an error code, what is stored, what the web app calls |
 | [configuration.md](configuration.md) | Every `QUIZTONIC_*` variable, its default and its effect | Add or change a setting |
 | [operations.md](operations.md) | Running the service: start, client keys and rotation, OpenRouter spend cap, LangSmith traces, logs, limits, response cache, updates | Run, deploy or observe the service |
-| [development.md](development.md) | Tests and their doubles, CI, tooling, working on the web app, dependencies, P1 anchor points, build order, early risks | Run the checks, change the web app, add a dependency, write a test |
+| [development.md](development.md) | Tests and their doubles, CI, tooling, working on the web app, dependencies, anchor points for features not built yet | Run the checks, change the web app, add a dependency, write a test |
 | [quality-bench.md](quality-bench.md) | The quality bench and the reading bench: why frozen, splits, tiers, metrics, how to read and compare a run, commands, reference results, limits | Measure a change, compare runs, read a report |
 | [glossary.md](glossary.md) | The project's terms (passage, zone, slot, verifier, bench…) | Name a concept the way the code does |
-| [history.md](history.md) | The changelog: version history of the former PRD and DESIGN, the MVP review | Know when and why a behaviour changed |
-| [OPEN_SOURCE.md](OPEN_SOURCE.md) | Making the repository public and getting it tried: the publication decisions, blockers, security checks before opening, the GitHub settings left to the maintainer | Prepare or check the publication, or anything a public repository changes |
+| [history.md](history.md) | The changelog: version history of the former PRD and DESIGN, the MVP review, the project reviews | Know when and why a behaviour changed |
 | [tester-guide.md](tester-guide.md) | Step-by-step guide for a non-developer: OpenRouter key, run the demo, review mode, send feedback without sharing documents | Try QuizTonic, or send someone the link |
 | [research/*.md](research/) | Studies, each opening with a status line: formats, OCR, benchmark strategy, guessability, cost levers, quality phase, difficulty levels, citations, latency, LangSmith… | Know what was tried, measured and concluded on a topic |
-| [archive/](archive/) | The project reviews of 2026-12-04 and 2026-12-08, and the publication audit once the repository is public (until then [OPEN_SOURCE.md](OPEN_SOURCE.md), still in use): history only, never re-executed | Trace an old decision back to its work |
 
 Outside `docs/`:
 
@@ -56,55 +54,19 @@ Outside `docs/`:
 
 ## Layout
 
-```
-src/quiztonic/
-  domain/        models and errors shared by every layer: sources, Document, passages, options,
-                 Quiz, GenerationReport, review records, stored quizzes and attempts (memory.py),
-                 client keys (api_keys.py), stable error
-                 codes (errors.py)
-  ingestion/     sources.py (entry), detect.py (format by content), ooxml.py (ZIP-based files:
-                 checks before any parser), one reader per format (pdf, word, powerpoint,
-                 opendocument, epub, subtitles, image, html, web), normalize.py (NFKC), layout.py and lines.py (line structure), segment.py
-                 (sections and passages), language.py (FR/EN), render.py (pages to images for OCR)
-  retrieval/     embeddings.py (OpenRouter embeddings adapter), index.py (PassageIndex)
-  llm/           port.py (StructuredModel), openrouter.py, upstream.py (OpenRouter statuses,
-                 credit limit), catalog.py (startup validation), costs.py (CostTracker), hedge.py
-                 (hedged verification calls), ocr.py, cache.py (response cache for measurements),
-                 prompts.py and prompts/ (versioned Markdown prompts; rules/ and verify/ fragments)
-  generation/    graph.py (parent graph and solve_slot), nodes.py, planner.py, generator.py,
-                 checks.py (deterministic prechecks), verifier.py, blind.py, quotes.py, grid.py,
-                 assemble.py, runtime.py (budget, deadline, collector), schemas.py
-  observability/ logging.py (structlog, request and trace ids), tracing.py (LangSmith)
-  storage/       quizzes.py (QuizStore: the quiz memory in one SQLite file)
-  api/           app.py (create_app), deps.py, routes.py, memory.py (quiz memory routes),
-                 schemas.py (request DTOs), auth.py (client keys), limits.py, middleware.py,
-                 problems.py (RFC 9457), demo.py and static/ (/demo: the web app's build, fonts),
-                 review.py (review mode)
-  cli/           product CLI (hash-key); tracing.py (--langsmith); measure/ the measurement
-                 commands, added only when the checkout holds evals/
-  service.py     QuizService: ingestion → index → graph → quiz
-  wiring.py      builds the real dependencies once (httpx clients, catalog, models, embeddings)
-  config.py      every QUIZTONIC_* setting (pydantic-settings)
-  smoke.py       live check of the configured models (paid, a few cents)
-  png.py         grayscale PNG encoder for OCR (usable by every layer)
-evals/           measurement code: bench/ (quality bench: run, compare, stats, manifest,
-                 annotation, judge calibration, baselines), corpus/ (reading bench), runner.py
-                 (per-document evaluator), report.py, metrics.py, replay.py, answer.py, blind.py,
-                 key_rules.py, judge.py, ocr.py, retrieval.py, anchoring.py, candidates.py;
-                 benchmark/ (reports of the retired eval suites)
-  datasets/      bench-v1/ (frozen quality bench), corpus/ (reading bench files)
-  results/       reports and conclusion documents (versioned)
-tests/           unit/, graph/ (scripted graph runs), api/ (httpx.ASGITransport, OpenAPI snapshot),
-                 support/ (fakes.py, service.py, cli.py, tracing.py, office.py, open_formats.py,
-                 timing.py), fixtures/ (make_pdfs.py)
-web/             the /demo web app: src/ (App.tsx, views/, lib/, api/ with the generated schema.ts,
-                 test/), package.json and package-lock.json, vite.config.ts; built into api/static/app/
-docs/            this documentation; research/ (studies, with their scripts/, prompts/,
-                 fixtures/ and results/), archive/ (history)
-.github/         workflows/ci.yml (lint, types, tests, web app, gitleaks, docker build), issue and PR
-                 templates, dependabot.yml
-.claude/         settings.json (denies the agent's file tools on .env), skills/benchmark/
-```
+The full tree, file by file, is in [architecture.md](architecture.md#repository-tree); one line per folder here:
+
+| Folder | What it holds |
+|---|---|
+| `src/quiztonic/` | The product, one package per layer: `domain`, `ingestion`, `retrieval`, `llm`, `generation`, `storage`, `observability`, `api`, `cli` (with `cli/measure/`, the measurement commands), plus `service.py`, `wiring.py`, `config.py` |
+| `src/quiztonic/api/static/app/` | The committed build of the web app |
+| `evals/` | Measurement code (`bench/` the quality bench, `corpus/` the reading bench), `datasets/` (frozen `bench-v1/`, `corpus/`) and `results/` (versioned reports) |
+| `tests/` | `unit/`, `graph/` (scripted graph runs), `api/` (ASGI transport, OpenAPI snapshot), `support/` (shared fakes and helpers), `fixtures/` |
+| `web/` | The source of the web app (React, TypeScript, Vite) |
+| `site/` | The landing page, published on GitHub Pages |
+| `docs/` | This documentation; `research/` holds the studies with their scripts, prompts, fixtures and raw results |
+| `.github/` | `workflows/` (`ci.yml`, `pages.yml`), issue and pull request templates, `dependabot.yml` |
+| `.claude/` | `settings.json` (denies the agents' file tools on `.env`), `skills/benchmark/` |
 
 ## Where to look, by task
 

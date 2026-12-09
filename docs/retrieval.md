@@ -35,7 +35,7 @@ D3.
 | Evidence for the verification of each option | stem + option | whole document | 3 per option, deduplicated |
 | Duplicate detection | stem + correct answers | questions already accepted | 1 |
 
-Dense search only in the MVP. If evaluation shows missed evidence on proper names, dates or numbers, a hybrid search (BM25 + dense, RRF fusion) will be added in iteration 1.
+Dense search only. If measurements show missed evidence on proper names, dates or numbers, a hybrid search (BM25 + dense, RRF fusion) is the lead (Q-11).
 
 ## Coverage plan
 
@@ -44,7 +44,7 @@ F-8, F-10, F-11, F-37. The plan is **deterministic**, with no model call *(C-5)*
 1. **Targeted zone:** the passages in the `focus` (page range, or section titles for Markdown), otherwise the whole document.
 2. **Zones:** the targeted zone is split into N contiguous zones of equal weight in characters, N being the number of questions asked. A zone holds at least one passage. If there are fewer passages than questions, several slots share a zone, and deduplication avoids redundant questions.
 3. **Slots:** a slot = `(slot_id, zone_id, difficulty, type)`. The requested difficulties and types are spread over the zones by a pseudo-random shuffle initialized by a seed (`seed`), returned in the report to replay exactly the same plan.
-4. **Zone context:** the zone's passages, within 6,000 estimated tokens (4 characters per token) *(default choice)*. If the zone is larger, a contiguous window is chosen in the zone (position set by the seed). A selection by "salience" is a lead for iteration 1 (Q-11).
+4. **Zone context:** the zone's passages, within 6,000 estimated tokens (4 characters per token) *(default choice)*. If the zone is larger, a contiguous window is chosen in the zone (position set by the seed). A selection by "salience" is a lead (Q-11).
 5. **Hard questions:** the zone context is completed by the related passages ([Three uses of search](#three-uses-of-search)), to allow a synthesis across several passages. Related passages also exclude (*C-48*) the neighbours that overlap the zone (150 characters of overlap, [ingestion.md](ingestion.md#sections-and-passages)): a neighbour repeats the zone's edge and does not provide a second, distinct fact. If the targeted zone is too small to find another one, the search runs again without this exclusion.
 6. **Zone without two distinct passages** (*C-48*): a hard question combines facts from two passages that do not overlap (F-10). When the targeted zone does not contain two (the largest set of pairwise disjoint passages, computed by `distinct_passage_count`, has fewer than two elements), the requested hard questions become medium (`plannable_difficulty_counts`, applied by `plan` and by the service) and the report carries the warning `hard_as_medium` ([api.md](api.md#response)). The delivered distribution then differs from the request, and the warning says so.
 

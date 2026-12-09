@@ -160,7 +160,8 @@ quiztonic/
 │   └── results/                  # versioned reports
 └── tests/
     ├── unit/, graph/, api/
-    ├── support/                  # fakes.py, service.py, cli.py, tracing.py, office.py, open_formats.py, timing.py
+    ├── support/                  # shared test doubles and helpers: fakes.py (scripted models,
+    │                             # embeddings), service.py (a QuizService from them), cli.py, and builders per area
     └── fixtures/                 # small royalty-free PDFs and texts
 ```
 
