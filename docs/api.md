@@ -165,7 +165,7 @@ F-22.
 
 ## Demo page
 
-`GET /demo` serves the web app: a React + TypeScript app built by Vite from `web/` into `api/static/app/`, which is committed, so running QuizTonic needs Python only (C-new, [decisions.md](decisions.md); working on it: [development.md](development.md#web-app)). It is a plain client of the public endpoints with the client key, outside the OpenAPI contract.
+`GET /demo` serves the web app: a React + TypeScript app built by Vite from `web/` into `api/static/app/`, which is committed, so running QuizTonic needs Python only (C-67, [decisions.md](decisions.md); working on it: [development.md](development.md#web-app)). It is a plain client of the public endpoints with the client key, outside the OpenAPI contract.
 
 - **Screens and addresses:** a new quiz (document and options, then the waiting screen) at `/demo`; the quiz, one card at a time, at `/demo/play`; its results at `/demo/results`; "My quizzes" at `/demo/quizzes`, and a kept quiz opened for review at `/demo/quizzes/{id}` (C-63 for the cards and the results). The server sends the same page on each of these addresses (`PAGE_PATHS` in `api/demo.py`), so Back, reload and links work; any other `/demo/...` address is a 404. A quiz screen without a quiz in the tab (after a reload) goes back to `/demo`, except a kept quiz, which reloads from the memory.
 - **Assets:** `GET /demo/assets/{name}` serves the build's script and stylesheet, whose names carry a content hash, cached a year (`immutable`); the page itself is revalidated (`no-cache`), so a new build reaches the browser at once. Only the files of the build are served (anything else is a 404 `not_found`).

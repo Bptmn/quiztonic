@@ -38,7 +38,7 @@ docker compose up
 
 ## Web app
 
-The `/demo` app ([api.md](api.md#demo-page)) lives in `web/`: React and TypeScript, built by Vite (C-new). Its build goes into `src/quiztonic/api/static/app/` and is **committed**, so a user runs QuizTonic with uv only, without Node, and the Docker image needs no Node either (`.dockerignore` leaves `web/` out). Node is needed only to change the app; its version is in `web/.node-version`.
+The `/demo` app ([api.md](api.md#demo-page)) lives in `web/`: React and TypeScript, built by Vite (C-67). Its build goes into `src/quiztonic/api/static/app/` and is **committed**, so a user runs QuizTonic with uv only, without Node, and the Docker image needs no Node either (`.dockerignore` leaves `web/` out). Node is needed only to change the app; its version is in `web/.node-version`.
 
 ```bash
 make web-install   # npm ci in web/

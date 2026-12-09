@@ -164,7 +164,7 @@ No UI in v1, but a core ready for a UI (F-12).
 
 **Why:** the target user is a developer; a UI will come later, on any technology.
 
-**Revisited by C-new (2026-12-09):** the `/demo` page is now the product's interface, a React app shipped prebuilt; the API stays the product's core and contract.
+**Revisited by C-67 (2026-12-09):** the `/demo` page is now the product's interface, a React app shipped prebuilt; the API stays the product's core and contract.
 
 **Trade-off accepted:** less telling for a non-technical audience, offset by the README and the traces.
 
@@ -1586,7 +1586,7 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 **Alternatives set aside:**
 
 - Google Fonts or another CDN: a third party sees each visit, the page stops working offline, and a strict CSP would have to allow that host.
-- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project (revisited by C-new: the page became a React app, built once and shipped prebuilt).
+- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project (revisited by C-67: the page became a React app, built once and shipped prebuilt).
 - System fonts only: works, but the page is the portfolio's first impression.
 - The whole quiz on one page: long multi-answer questions and their quotes made it a wall of text; one card keeps the focus and the quote next to its answer.
 
@@ -1638,7 +1638,7 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 - One file is enough to edit by hand.
 
 
-#### C-new — The `/demo` app in React, built once and shipped prebuilt
+#### C-67 — The `/demo` app in React, built once and shipped prebuilt
 
 *Decided 2026-12-09 by the maintainer, revisiting D8 and C-63's "no front-end framework".*
 

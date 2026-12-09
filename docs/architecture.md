@@ -53,7 +53,7 @@ quiztonic/
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
 ├── site/                         # landing page: index.html and its fonts (C-65)
-├── web/                          # the /demo web app's source: React, TypeScript, Vite (C-new)
+├── web/                          # the /demo web app's source: React, TypeScript, Vite (C-67)
 ├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
@@ -123,7 +123,7 @@ quiztonic/
 │   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
 │   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
 │   │   ├── demo.py               # web app: GET /demo and its screens, assets, fonts
-│   │   ├── static/app/           # its committed build (from web/, C-new)
+│   │   ├── static/app/           # its committed build (from web/, C-67)
 │   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
 │   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)

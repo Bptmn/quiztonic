@@ -42,7 +42,7 @@ run:
 demo:
 	@./start.sh $(ARGS)
 
-# The web app (web/, C-new): React + TypeScript built by Vite into src/quiztonic/api/static/app/,
+# The web app (web/, C-67): React + TypeScript built by Vite into src/quiztonic/api/static/app/,
 # which is committed, so running QuizTonic needs uv only. Node is needed to change the app.
 web-install:
 	cd web && npm ci

@@ -1,6 +1,6 @@
 """The web app served next to the API: ``GET /demo``, its screens, assets and fonts.
 
-The app is a React build (``web/``, compiled into ``api/static/app/`` and committed, C-new), so
+The app is a React build (``web/``, compiled into ``api/static/app/`` and committed, C-67), so
 running QuizTonic needs Python only. It calls the public quiz endpoints with the client key,
 exactly like an integrator would, and stays out of the OpenAPI contract. Its typefaces are served
 from the package, never from a third-party host (C-63), so the page works offline and its

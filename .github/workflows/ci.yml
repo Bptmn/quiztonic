@@ -41,7 +41,7 @@ jobs:
       - run: make typecheck
       - run: make test
 
-  # The web app (web/, C-new). Users run its committed build with uv only: this job checks the
+  # The web app (web/, C-67). Users run its committed build with uv only: this job checks the
   # source and that the committed build is exactly the build of this source.
   web:
     runs-on: ubuntu-latest
