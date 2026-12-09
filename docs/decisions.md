@@ -1732,6 +1732,8 @@ Pull requests target `development`, the integration branch. `main` is the defaul
 
 **Trade-off accepted:** one more merge step before a change is public.
 
+**Until the public launch** (the maintainer's call, 2026-12-09): the repository is public but not yet announced, so pull requests target `main` directly and `development` is not kept. At the launch, `development` is created again from `main`, and Dependabot and the rules above apply.
+
 #### C-71 — The web app is "the app", at `/app`; "demo" is kept for the public instance
 
 *Decided 2026-12-09 by the maintainer.*

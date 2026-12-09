@@ -1,8 +1,7 @@
 name: CI
 
-# Pull requests, plus the two long-lived branches (C-70): development, where pull requests land,
-# and main, the default and release branch, which changes only by merging development. Pushes to
-# feature branches are covered by their pull request; pull requests from forks run without
+# Pull requests, plus main, where pull requests land until the public launch, and development, the
+# integration branch from the launch on (C-70). Pushes to feature branches are covered by their pull request; pull requests from forks run without
 # secrets (none is used).
 # workflow_dispatch: run it by hand from the Actions tab.
 on:
