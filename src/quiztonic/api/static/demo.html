@@ -372,7 +372,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
         <label for="api-key" class="field-label">Client API key</label>
         <input id="api-key" class="input" type="password" autocomplete="off" placeholder="qt_…" style="max-width:420px">
         <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
-        <p class="field-hint">The server configuration must hold the hash of this key (<code>uv run quiztonic hash-key</code>). <code>make demo</code> prints one.</p>
+        <p class="field-hint">The server configuration must hold the hash of this key (<code>uv run quiztonic hash-key</code>). With <code>./start.sh</code> there is nothing to paste: the page opens with its key.</p>
       </div>
     </details>
 
@@ -573,14 +573,17 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
   } catch (_) { /* storage unavailable: nothing to restore */ }
   // start.sh opens /demo#key=…: the fragment never reaches the server. The key is kept for this
   // tab only (a reload keeps it, closing the tab forgets it) and leaves the address bar at once.
+  // With it the page is the app as a user sees it: no key box at all.
   const SESSION_KEY_STORE = "quiztonic.sessionKey";
   const linked = new URLSearchParams(location.hash.slice(1)).get("key");
   if (linked) history.replaceState(null, "", location.pathname + location.search);
+  let sessionKey = linked;
   try {
     if (linked) sessionStorage.setItem(SESSION_KEY_STORE, linked);
-    const sessionKey = linked || sessionStorage.getItem(SESSION_KEY_STORE);
-    if (sessionKey) $("api-key").value = sessionKey;
-  } catch (_) { if (linked) $("api-key").value = linked; }
+    sessionKey = linked || sessionStorage.getItem(SESSION_KEY_STORE);
+  } catch (_) { /* storage unavailable: the linked key still serves this page */ }
+  if (sessionKey) $("api-key").value = sessionKey;
+  $("key-box").hidden = Boolean(sessionKey);
   $("key-box").open = !$("api-key").value;
 
   function rememberKey(key) {
@@ -728,7 +731,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
     const key = $("api-key").value.trim();
     if (!key) {
       $("key-box").open = true;
-      showError("The client key is missing", "Paste the key printed by make demo or by uv run quiztonic hash-key.");
+      showError("The client key is missing", "Paste the client key this server's owner gave you.");
       $("api-key").focus();
       return;
     }
@@ -746,6 +749,11 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
         show("view-setup");
+        if (response.status === 401 && sessionKey) {
+          // The key start.sh gave this tab died with its server: the page belongs to a stopped session.
+          showError("This session has ended", "QuizTonic was stopped or restarted since this page opened. Run ./start.sh again: it opens a new page.");
+          return;
+        }
         if (response.status === 401) $("key-box").open = true;
         const title = payload && payload.title ? payload.title : `The server answered ${response.status}`;
         showError(title, payload && payload.detail, payload && payload.code);

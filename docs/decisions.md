@@ -1564,3 +1564,25 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 
 - The API answers once, at the end, so the waiting screen shows time, not invented progress; its steps describe the work.
 - Same-origin fonts keep the page self-contained (`tests/api/test_demo.py`) and compatible with a `'self'`-only CSP.
+
+#### C-new — `start.sh` runs the app as a user gets it; review and reload are options
+
+*Decided 2026-12-09.*
+
+`./start.sh` (and `make demo`) starts QuizTonic the way a user meets it:
+
+- no review mode: the script clears `QUIZTONIC_DEMO__REVIEW_DIR` for its server unless `--review` is given;
+- no reload on code changes, unless `--dev`;
+- the page opens with its session key and shows no key box; a refused key there means the session stopped, and the page says to run `./start.sh` again;
+- the terminal speaks of the app and its activity, not of keys or uvicorn.
+
+**Alternatives set aside:**
+
+- Review mode on by default, `--no-review` to turn it off: every visitor met a tool for the maintainer's judgements.
+- A separate script for the maintainer: two scripts to keep in step for one flag.
+
+**Why:**
+
+- The page is the portfolio demo: a first visit should look like a finished product.
+- Review mode copies each document to disk (C-49): an explicit choice, not a default.
+- Reload restarts the server, and so revokes its key, on every edit of `src/`: useful for development only.

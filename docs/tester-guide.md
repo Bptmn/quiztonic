@@ -31,9 +31,11 @@ This guide is for you if someone asked you to try QuizTonic and you are not nece
    The script explains each step as it goes:
    - if **uv** (the tool that installs Python and the dependencies) is missing, it offers to install it: press Enter;
    - it asks for your **OpenRouter key** the first time: paste it and press Enter (it stays hidden, and is saved in the `.env` file, on your computer only). It then checks with OpenRouter that the key works, for free;
-   - it installs QuizTonic (a minute or two the first time), starts it and **opens the test page in your browser, ready to use**: there is nothing to copy or paste.
+   - it installs QuizTonic (a minute or two the first time), starts it and **opens QuizTonic in your browser, ready to use**: there is nothing to copy or paste.
 
 3. **To stop**: `Ctrl+C` in the terminal. Next time, `./start.sh` again: it no longer asks anything.
+
+To give feedback on the questions, start with `./start.sh --review` instead ([Give your feedback](#give-your-feedback)).
 
 ### Other path: Docker
 
@@ -55,7 +57,7 @@ If you already have [Docker Desktop](https://www.docker.com/products/docker-desk
 
 4. To stop: `docker compose down`.
 
-The review mode (below) only exists on the `./start.sh` path. With Docker, give your opinion directly in the feedback form.
+The review mode (below) only exists on the `./start.sh --review` path. With Docker, give your opinion directly in the feedback form.
 
 ## Make a quiz
 
@@ -63,14 +65,14 @@ The quiz follows the language of your document (French or English).
 
 1. Pick a document under **A file**: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. The **Some text** tab takes a pasted text (500 characters at least), **A web page** an address.
 2. Choose the number of questions, the level (**A mix**, **Warm-up**, **Solid** or **Tough**) and the language.
-3. Click **Make my quiz**. (With `./start.sh` the page already holds the client key; with Docker, paste yours under **Client key**, a box that opens by itself while it is empty.) It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
+3. Click **Make my quiz**. (With `./start.sh` there is no key to paste; with Docker, paste yours under **Client key**, a box that opens by itself while it is empty.) It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
 4. The quiz comes one card at a time. Answer, then click **Check**: the card shows the right answers, the passage of the document that proves them, and the explanation. At the end, the results page gives the score by level, your answers with their quotes, and what the quiz cost.
 
 **Use documents you know well** (a course, an article, a manual): that is how you will see whether the questions are right and worth asking. Avoid confidential documents or documents with other people's personal data: their text goes to OpenRouter and to the model providers (with no retention or reuse, by configuration).
 
 ## Give your feedback
 
-With `./start.sh`, the page is in **review mode**: once you have checked a card, you can say under each answer whether it is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the results page, click **Save review**.
+Start with `./start.sh --review` to put the page in **review mode**: once you have checked a card, you can say under each answer whether it is true, false or undeterminable, whether the question felt easy, medium or hard, and tick its defects (ambiguous, trivial detail, the quote does not prove the answer…). At the bottom of the results page, click **Save review**.
 
 Your reviews stay **on your computer**, in the project's `.reviews/` folder, with a copy of your documents. **Nothing is sent.**
 
@@ -99,6 +101,7 @@ The most useful questions: were the questions right? worth asking? does the quot
 | `Port 8000 is already in use.` | Run `./start.sh --port 8001`, or follow the suggestion shown. |
 | `… the OpenRouter catalog check fails …` | Check your connection. If it is fine, the terminal shows the reason. |
 | The quiz fails with `credit_limit_reached` | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
-| The quiz fails with a 401 error | The pasted client key is wrong: take the one the terminal shows (it changes at every `./start.sh`). |
+| "This session has ended" | QuizTonic was stopped or restarted since the page opened: run `./start.sh` again, it opens a new page. |
+| The quiz fails with a 401 error (Docker) | The pasted client key is wrong: take the one `uv run quiztonic hash-key` printed. |
 
 To report a bug, use the [bug report form](https://github.com/Bptmn/quiztonic/issues/new?template=bug_report.yml), without attaching any document. The `request_id` shown under an error helps a lot.

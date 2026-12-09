@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # QuizTonic on this machine in one command: checks uv (offers to install it), prepares .env and
 # asks for the OpenRouter key when it has none, installs the dependencies, starts the server and
-# opens the test page in the browser, ready to use.
+# opens QuizTonic in the browser, ready to use. It runs the app as a user gets it: no review
+# mode, no reload on code changes; --review and --dev add them for the maintainer.
 #
 # .env: created from .env.example (readable by its owner only) when missing. The script reads one
 # value from it, OPENROUTER_API_KEY, to know whether it is set and to check it with OpenRouter
@@ -14,12 +15,14 @@
 # the hashes of `.env` for this server only. The page receives the key in the address fragment
 # (`/demo#key=…`), which the browser never sends to the server; the page removes it at once.
 #
-# The review mode is on (C-49): the owner's reviews go to .reviews/ in the main checkout,
-# which git and Docker ignore; --no-review turns it off, QUIZTONIC_DEMO__REVIEW_DIR moves it.
+# --review turns on the review mode (C-49): the owner's reviews go to .reviews/ in the main
+# checkout, which git and Docker ignore; QUIZTONIC_DEMO__REVIEW_DIR moves it. Without --review the
+# script clears that setting for its server, so a value in .env does not turn the mode on.
+# --dev reloads the server on every change to src/.
 #
-# Usage: ./start.sh [--port N | N] [--no-open] [--no-review] [--help]   (or make demo)
+# Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make demo)
 # Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
-# QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews).
+# QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews, with --review).
 
 set -euo pipefail
 
@@ -49,20 +52,22 @@ clear_line() { if ((is_tty)); then printf '\r\033[K'; fi; }
 usage() {
   cat <<'EOF'
 Starts QuizTonic on this machine: asks for the OpenRouter key if .env has none, installs
-the dependencies, starts the server with a throwaway client key and opens the test page,
-ready to use. Ctrl+C stops everything.
+the dependencies, starts the server and opens QuizTonic in the browser, ready to use.
+Ctrl+C stops everything.
 
-Usage: ./start.sh [--port N | N] [--no-open] [--no-review]
-       make demo [PORT=N] [ARGS=--no-open]
+Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev]
+       make demo [PORT=N] [ARGS="--review --dev"]
 
 Options:
   -p, --port N   Port to listen on at 127.0.0.1 (default: $PORT, else 8000)
   --no-open      Do not open the browser
-  --no-review    Without review mode (quiz reviews saved on this machine)
+  --review       Review mode: judge each question, reviews saved on this machine only
+  --dev          Reload the server on every change to src/ (development)
   -h, --help     Show this help
 
 Variables: PORT, READY_TIMEOUT (seconds to wait for the server, default 60), NO_COLOR,
-QUIZTONIC_DEMO__REVIEW_DIR (review folder, default: .reviews/ in the main checkout).
+QUIZTONIC_DEMO__REVIEW_DIR (review folder with --review, default: .reviews/ in the main
+checkout).
 EOF
 }
 
@@ -70,11 +75,13 @@ EOF
 
 port=${PORT:-8000}
 open_browser=1
-review=1
+review=0
+dev=0
 while (($#)); do
   case $1 in
     --no-open) open_browser=0 ;;
-    --no-review) review=0 ;;
+    --review) review=1 ;;
+    --dev) dev=1 ;;
     -p | --port)
       if (($# < 2)); then
         fail "$1 expects a port number."
@@ -240,9 +247,9 @@ group_alive() { kill -0 -- "-$server_pid" 2>/dev/null; }
 
 # shellcheck disable=SC2329 # called from cleanup, which a trap runs
 stop_server() {
-  # uvicorn --reload runs a supervisor and a worker under `uv run`: all of them share the
+  # `uv run` starts uvicorn (with --dev, a reload supervisor and a worker): all of them share the
   # process group created for the server (set -m below), so one signal reaches them all.
-  info "Stopping uvicorn and its processes…"
+  info "Stopping QuizTonic…"
   kill -TERM -- "-$server_pid" 2>/dev/null || kill -TERM "$server_pid" 2>/dev/null
   local i
   for ((i = 0; i < 50; i++)); do
@@ -254,7 +261,7 @@ stop_server() {
     kill -KILL -- "-$server_pid" 2>/dev/null
   fi
   { wait "$server_pid"; } 2>/dev/null
-  ok "Server stopped, ephemeral key revoked."
+  ok "QuizTonic stopped."
   for ((i = 0; i < 25; i++)); do
     port_in_use || break
     sleep 0.2
@@ -447,7 +454,7 @@ ok "Installed ($((SECONDS - began)) s)"
 
 # ── 2. Ephemeral key ────────────────────────────────────────────────────────────────────────────
 
-section "🔑 Ephemeral client key"
+section "🔒 Securing this session"
 if ! key_lines=$(uv run --quiet quiztonic hash-key --plain); then
   fail "Key generation failed (uv run quiztonic hash-key --plain)."
   exit 1
@@ -459,7 +466,7 @@ if [[ $api_key != qt_* ]] || ! [[ $key_hash =~ $hash_re ]]; then
   fail "Unexpected output from quiztonic hash-key --plain."
   exit 1
 fi
-ok "Key generated; only its hash is passed to the server."
+ok "Private access key created for this session"
 
 # ── 3. Server ───────────────────────────────────────────────────────────────────────────────────
 
@@ -470,10 +477,18 @@ if ((use_color)); then
 else
   uvicorn_colors=--no-use-colors server_no_color=1
 fi
-info "uvicorn on $base_url, reloaded on every change to src/"
+reload_args=()
+if ((dev)); then
+  reload_args=(--reload --reload-dir src)
+  info "Development mode: reloaded on every change to src/"
+fi
+if [[ -n $review_dir ]]; then
+  info "Review mode: reviews saved in $review_dir"
+fi
 
 # Job control gives the server its own process group: Ctrl+C reaches only this script, whose
-# trap then stops the whole group (uv, the reload supervisor and the worker) and frees the port.
+# trap then stops the whole group (uv, the reload supervisor and the worker with --dev) and
+# frees the port.
 set -m
 QUIZTONIC_API_KEY_HASHES="$key_hash" \
   QUIZTONIC_DEMO_ENABLED=true \
@@ -482,7 +497,7 @@ QUIZTONIC_API_KEY_HASHES="$key_hash" \
   NO_COLOR="$server_no_color" \
   PYTHONUNBUFFERED=1 \
   uv run --env-file .env uvicorn quiztonic.api.app:create_app --factory \
-  --host 127.0.0.1 --port "$port" --reload --reload-dir src --no-access-log "$uvicorn_colors" \
+  --host 127.0.0.1 --port "$port" ${reload_args[@]+"${reload_args[@]}"} --no-access-log "$uvicorn_colors" \
   </dev/null >"$log_file" 2>&1 &
 server_pid=$!
 set +m
@@ -506,7 +521,7 @@ while :; do
   if ! kill -0 "$server_pid" 2>/dev/null; then
     startup_failed "The server stopped during startup."
   fi
-  # With --reload, the supervisor outlives a worker that crashed while loading the app (bad
+  # With --dev (reload), the supervisor outlives a worker that crashed while loading the app (bad
   # setting, broken import): a Python traceback before readiness fails fast instead of waiting
   # for the timeout.
   if grep -q '^Traceback (most recent call last):' "$log_file"; then
@@ -542,7 +557,7 @@ auth_status=$(printf 'Authorization: Bearer %s\n' "$api_key" |
 if [[ $auth_status != 422 ]]; then
   startup_failed "The server refuses the ephemeral key (HTTP $auth_status instead of 422)."
 fi
-ok "Key accepted by the server (free check, no model call)"
+ok "Access checked (free, no model call)"
 # The live logs start after the startup lines and the access line of this check; counting lines
 # (not following from the end) keeps every request made from here on.
 sleep 0.3
@@ -565,24 +580,24 @@ rule='════════════════════════�
 printf '\n%s%s%s\n\n' "$green" "$rule" "$reset"
 printf '   %s🎉 QuizTonic is ready!%s\n\n' "$bold" "$reset"
 if ((opened)); then
-  printf '   🌐 Opened in your browser, ready to use: %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
+  printf '   🌐 Opened in your browser: %s%s/demo%s\n' "$cyan" "$base_url" "$reset"
 else
   printf '   🌐 Open this address in your browser:\n      %s%s%s\n' "$cyan" "$page_url" "$reset"
 fi
-printf '   📖 API            %s/docs\n' "$base_url"
 if [[ -n $review_dir ]]; then
-  printf '   📝 Reviews        %s (on this machine only)\n' "$review_dir"
+  printf '   📝 Review mode    reviews saved in %s (on this machine only)\n' "$review_dir"
 fi
-printf '\n   🔑 The page already holds this session'"'"'s client key (%s…): nothing to paste.\n' "${api_key:0:7}"
-printf '      It works until you stop the server; for another browser: %s\n' "$api_key"
-printf '   💸 Each quiz uses a little OpenRouter credit (a few cents at most).\n'
+if ((dev)); then
+  printf '   🛠️  Development    reloaded on every change to src/; API reference at %s/docs\n' "$base_url"
+fi
+printf '\n   💸 Each quiz uses a little OpenRouter credit (a few cents at most).\n'
 printf '   🛑 To stop: %sCtrl+C%s in this terminal\n' "$bold" "$reset"
 printf '\n%s%s%s\n' "$green" "$rule" "$reset"
 
 # ── 7. Live logs until Ctrl+C ───────────────────────────────────────────────────────────────────
 
-section "📜 Server logs"
-printf '   %s(requests and reloads, live; Ctrl+C to stop)%s\n\n' "$dim" "$reset"
+section "📜 Activity"
+printf '   %s(live; Ctrl+C to stop)%s\n\n' "$dim" "$reset"
 tail -n "+$logs_from" -f "$log_file" &
 tail_pid=$!
 

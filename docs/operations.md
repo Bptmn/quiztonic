@@ -21,12 +21,13 @@ First: copy `.env.example` to `.env`, then set at least `OPENROUTER_API_KEY` and
 | Command | What it does |
 |---|---|
 | `make run` | Starts the server on <http://localhost:8000>, reloaded on every code change. Loads `.env` when present. |
-| `make demo` | Starts a test server with a **throwaway client key**, opens the `/demo` page and shows readable logs. `.env` is never modified. Ctrl+C stops everything, and the throwaway key then stops working. |
+| `make demo` | Runs `./start.sh`: the app as a user gets it (no review mode, no reload), with a **throwaway client key** the `/demo` page receives when it opens, and readable logs. Ctrl+C stops everything, and the throwaway key then stops working. |
 
 `make demo` options:
 
 - `make demo PORT=8001` for another port.
 - `ARGS=--no-open` to not open the browser.
+- `ARGS=--review` for the review mode ([C-49](decisions.md)), `ARGS=--dev` to reload on every change to `src/`; both together: `ARGS="--review --dev"`.
 - `READY_TIMEOUT` for the wait for the server (60 s by default).
 - `NO_COLOR=1` to remove colours.
 - If the port is already taken, for example by the container, the script says so and suggests `docker compose down`.
