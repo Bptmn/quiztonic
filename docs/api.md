@@ -136,16 +136,20 @@ F-22.
 - **Checked before the body:** for the quiz routes, a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
 - Verification: SHA-256 of the presented key, compared with each hash with `hmac.compare_digest`. Key identifier for logs and traces: the first 8 characters of the hash.
 
+## Demo page
+
+`GET /demo` serves the test page, a single self-contained HTML file (`api/static/demo.html`): document and options, waiting, the quiz one card at a time, then the results (C-63, [decisions.md](decisions.md)). Its two typefaces (SIL Open Font License, `api/static/fonts/`) come from `GET /demo/fonts/{name}`, limited to the three files the page uses (anything else is a 404 `not_found`) and cached a week, so the page needs no third-party host. `GET /` redirects to `/demo`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_DEMO_ENABLED` is off.
+
 ## Demo page review mode
 
 *C-49*. The owner judges quizzes made from their own documents, from the `/demo` page, and their judgements are kept for analysis. It complements the quality bench and does not replace it: a sample of real use that reveals defects absent from the bench, calibrates the automatic level and correctness labels set by Claude, and gives the overall feel of the difficulty. These documents are personal: they stay on the machine, outside git, the Docker image, the bench and the versioned reports.
 
 - **Activation:** `QUIZTONIC_DEMO__REVIEW_DIR` ([configuration.md](configuration.md)), set by `start_demo.sh` to `.reviews/` of the main checkout, shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_DEMO_ENABLED`, the route does not exist (404) and the page is the usual test page. With it, the page gets `<body data-review-mode="on">`.
 - **Page:**
-  - A difficulty choice (mixed, or all easy, medium or hard) joins the options, in review mode or not; it fills `options.difficulty`.
-  - In review mode, a question's level stays hidden until it is marked, so as not to colour the feeling.
-  - After marking: a verdict per option (true, false, undeterminable) pre-filled with the claimed answer, changed options marked; the felt difficulty, not pre-filled; eight defect tags and a comment; a "Do not count this question" box.
-  - One block per quiz: four overall tags and a comment.
+  - A level choice (A mix, or all Warm-up, Solid or Tough, that is easy, medium or hard) joins the options, in review mode or not; it fills `options.difficulty`.
+  - In review mode, a card's level stays hidden until it is checked, so as not to colour the feeling.
+  - On each card, once checked: a verdict per option (true, false, undeterminable) pre-filled with the claimed answer, changed options marked; the felt difficulty, not pre-filled; eight defect tags and a comment; a "Do not count this question" box.
+  - One block per quiz, on the results page: four overall tags, a comment and the save button.
   - Nothing is sent before "Save review"; until then, a draft (API response, options, source, review) stays in the browser's `localStorage`. After saving, the review is locked, so as not to create a duplicate.
 - **Route:** `POST /demo/reviews`, outside the OpenAPI contract, client key required. Multipart: the `record` part (`ReviewSubmission`, `domain/review.py`) and the `source` part (the uploaded file or the pasted text; nothing for a web page, whose address is in `record`). The submission must cover every question of the quiz, in order, with a verdict per option; a validation error returns only the location and the message, never the submitted text. The body is bounded by `BodyLimitMiddleware` (upload cap plus 8 MiB).
 - **Why the page sends the source back:** the alternative, keeping each upload in the server's memory for a few minutes under the request id, would touch the public route, would also keep the API clients' documents, and would lose everything on restart, which `--reload` causes at every change in `src/`. The page already holds the uploaded `File` or the pasted text. After a page reload, the browser has lost the `File`: the page asks to choose the file again and checks its name, its size and its SHA-256 hash, computed at generation.

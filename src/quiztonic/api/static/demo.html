@@ -3,334 +3,500 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuizTonic · test</title>
+<title>QuizTonic</title>
 <link rel="icon" href="data:,">
 <style>
+/* Typefaces served by the API itself (GET /demo/fonts/…), SIL Open Font License 1.1. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/demo/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/demo/fonts/literata.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/demo/fonts/literata-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
 :root {
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --ink: #17202b;
-  --muted: #5a6677;
-  --line: #d6dde6;
-  --accent: #1d58c8;
-  --accent-soft: #e2ebfa;
-  --mark: #fff0b3;
-  --ok: #1d7a4c;
-  --ok-soft: #e1f2e8;
-  --bad: #b3261e;
-  --bad-soft: #fbe4e2;
+  --ground: #edf4ee;
+  --paper: #ffffff;
+  --ink: #14213d;
+  --muted: #3d4a63;
+  --line: #8da394;
+  --line-soft: #c5d3c8;
+  --tab-off: #dce8df;
+  --field: #f8fbf8;
+  --marker: #ffe066;
+  --marker-soft: #fffbea;
+  --cta: #c2410c;
+  --ok: #1f7a4d;
+  --ok-ink: #155c39;
+  --ok-soft: #d7f0df;
+  --bad-ink: #9a3412;
+  --bad-soft: #fbddd3;
+  --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e131a;
-    --surface: #151c26;
-    --ink: #e5eaf1;
-    --muted: #9aa6b6;
-    --line: #2a3442;
-    --accent: #7ea6ff;
-    --accent-soft: #1a2944;
-    --mark: #4a3d10;
-    --ok: #5cc993;
-    --ok-soft: #14301f;
-    --bad: #ff8f86;
-    --bad-soft: #3a1a18;
-    color-scheme: dark;
-  }
-}
 * { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-main { max-width: 52rem; margin: 0 auto; padding: 2rem 16px 4rem; display: grid; gap: 1.5rem; }
-h1 { margin: 0; font-size: 1.6rem; }
-h2 { margin: 0; font-size: 1.15rem; }
-p { margin: 0; }
-.muted { color: var(--muted); }
-code, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.88em; }
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1.2rem;
-  display: grid;
-  gap: 1rem;
-}
-label { font-weight: 600; font-size: 0.92rem; }
-.field { display: grid; gap: 0.35rem; }
-.row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
-.row > .field { flex: 1 1 10rem; min-width: 0; }
-input[type="password"], input[type="number"], input[type="url"], select, textarea {
-  font: inherit;
-  color: inherit;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0.5rem 0.6rem;
-  width: 100%;
-}
-textarea { min-height: 10rem; resize: vertical; }
-input[type="file"] { font: inherit; max-width: 100%; }
-.tabs { display: flex; gap: 0.5rem; }
-.tabs label {
-  font-weight: 500;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.3rem 0.9rem;
-  cursor: pointer;
-}
-.tabs input { position: absolute; opacity: 0; pointer-events: none; }
-.tabs input:checked + span { color: var(--accent); }
-.tabs label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.check { display: flex; gap: 0.45rem; align-items: center; font-weight: 400; }
-button {
-  font: inherit;
-  font-weight: 600;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fff;
-  border-radius: 8px;
-  padding: 0.6rem 1.1rem;
-  cursor: pointer;
-}
-button.secondary { background: transparent; color: var(--accent); }
-button:disabled { opacity: 0.55; cursor: progress; }
-button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .tabs label:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.status { display: flex; gap: 0.6rem; align-items: center; }
-.spinner {
-  width: 1.1rem; height: 1.1rem; border-radius: 50%;
-  border: 2px solid var(--line); border-top-color: var(--accent);
-  animation: spin 0.9s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
-.error { border-color: var(--bad); background: var(--bad-soft); }
-.summary { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip {
-  font-size: 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  background: var(--bg);
-  font-variant-numeric: tabular-nums;
-}
-.chip.warn { border-color: var(--bad); color: var(--bad); }
-.question { display: grid; gap: 0.75rem; }
-.q-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.q-num { font-weight: 700; }
-.badge {
-  font-size: 0.75rem;
-  border-radius: 999px;
-  padding: 0.1rem 0.55rem;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.stem { font-size: 1.05rem; font-weight: 500; }
-.options { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-.option {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0.5rem 0.7rem;
-  font-weight: 400;
-  cursor: pointer;
-}
-.option input { margin-top: 0.3rem; }
-.option .letter { font-weight: 700; min-width: 1.2rem; }
-.option.correct { border-color: var(--ok); background: var(--ok-soft); }
-.option.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.verdict { font-weight: 600; }
-.verdict.ok { color: var(--ok); }
-.verdict.bad { color: var(--bad); }
-.answer { display: grid; gap: 0.6rem; border-top: 1px dashed var(--line); padding-top: 0.75rem; }
-blockquote {
-  margin: 0;
-  padding: 0.5rem 0.75rem;
-  border-left: 3px solid var(--accent);
-  background: var(--mark);
-  border-radius: 0 6px 6px 0;
-}
-.cite-meta { font-size: 0.8rem; color: var(--muted); }
-details pre {
-  overflow-x: auto;
-  font-size: 0.8rem;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 0.75rem;
-}
-.review-banner { border-color: var(--accent); background: var(--accent-soft); }
-.options.reviewing li { display: grid; gap: 0.3rem; }
-.verdicts { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: flex-end; font-size: 0.85rem; }
-.options li.changed .option { outline: 2px dashed var(--bad); outline-offset: 1px; }
-.changed-mark { color: var(--bad); font-weight: 600; font-size: 0.8rem; }
-.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.seg button, button.tag {
-  font-weight: 500;
-  font-size: 0.85rem;
-  background: transparent;
-  color: var(--ink);
-  border: 0;
-  border-radius: 0;
-  padding: 0.25rem 0.65rem;
-}
-.seg button + button { border-left: 1px solid var(--line); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-button.tag { border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.7rem; text-align: left; }
-button.tag[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
-.seg button:disabled, button.tag:disabled { cursor: default; }
-.review { display: grid; gap: 0.65rem; border-top: 1px dashed var(--line); padding-top: 0.75rem; }
-.review h3 { margin: 0; font-size: 0.92rem; }
-.review-line { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
-.question.skipped > :not(.q-head):not(.answer) { opacity: 0.5; }
-.saved { color: var(--ok); font-weight: 600; }
+html { background: var(--ground); }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 var(--sans); }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--ink); text-decoration-color: var(--cta); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--cta); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible, label:has(> input:focus-visible) { outline: 3px solid var(--cta); outline-offset: 2px; }
 [hidden] { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.muted { color: var(--muted); }
+.serif { font-family: var(--serif); }
+code { font-size: 0.9em; }
+
+/* Layout */
+.top { max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; background: none; border: 0; padding: 0; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--marker); border: 2px solid var(--ink); display: grid; place-items: center; font-size: 18px; transform: rotate(-6deg); }
+.top-note { font-family: var(--serif); color: var(--muted); overflow-wrap: anywhere; }
+.view { max-width: 1080px; margin: 0 auto; padding: 8px 24px 64px; }
+.view:focus { outline: none; }
+.headline { font-size: clamp(40px, 6vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -0.035em; max-width: 760px; text-wrap: balance; }
+.headline mark { background: var(--marker); color: inherit; padding: 0 8px; border-radius: 8px; }
+
+/* Shared pieces */
+.sheet { background: var(--paper); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--ink); }
+.btn { font-weight: 600; font-size: 17px; min-height: 50px; padding: 0 22px; border-radius: 16px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
+.btn-primary { font-weight: 800; background: var(--cta); color: #fff; box-shadow: 4px 4px 0 var(--ink); }
+.btn-primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.btn:disabled { opacity: 0.5; box-shadow: none; }
+.link-btn { border: 0; background: none; padding: 0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--cta); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.pill { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); }
+.pill-level { background: var(--marker); border-color: var(--ink); }
+.pill-ok { background: var(--ok-soft); border-color: var(--ink); color: var(--ok-ink); }
+.pill-bad { background: var(--bad-soft); border-color: var(--ink); color: var(--bad-ink); }
+.note { padding: 14px 18px; border-radius: 16px; border: 2px solid var(--ink); background: var(--marker-soft); display: grid; gap: 6px; }
+
+/* 1 · Setup */
+#view-setup form { display: grid; gap: 36px; padding-top: 16px; }
+.step { display: grid; gap: 14px; }
+.step > h2 { font-size: 20px; font-weight: 600; }
+.source { width: 100%; max-width: 720px; display: flex; flex-direction: column; }
+.tabs { display: flex; gap: 6px; padding-left: 14px; position: relative; z-index: 1; flex-wrap: wrap; align-items: flex-end; }
+.tab { display: flex; flex-direction: column; padding: 10px 20px; border: 2px solid var(--line); border-bottom: 0; border-radius: 14px 14px 0 0; background: var(--tab-off); cursor: pointer; }
+.tab input { position: absolute; opacity: 0; pointer-events: none; }
+.tab-name { font-weight: 600; font-size: 16px; }
+.tab-hint { font-size: 12px; color: var(--muted); }
+.tab:has(input:checked) { padding: 12px 22px 14px; margin-bottom: -2px; border-color: var(--ink); background: var(--paper); }
+.tab:has(input:checked) .tab-name { font-weight: 800; font-size: 17px; }
+.panel { padding: 22px; border-radius: 18px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); display: grid; gap: 14px; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px; border-radius: 14px; border: 2px dashed var(--line); background: var(--field); text-align: center; cursor: pointer; }
+.drop strong { font-weight: 800; font-size: 18px; }
+.drop u { text-decoration-color: var(--cta); text-decoration-thickness: 3px; }
+.drop.over { border-color: var(--ink); background: var(--marker-soft); }
+.drop:has(+ input:focus-visible) { outline: 3px solid var(--cta); outline-offset: 2px; }
+.file-chip { align-self: flex-start; justify-self: start; max-width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 12px; background: var(--marker-soft); border: 2px solid var(--ink); }
+.file-ext { font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 6px; background: var(--ink); color: #fff; text-transform: uppercase; }
+.file-name { min-width: 0; overflow-wrap: anywhere; font-family: var(--serif); }
+.file-chip button { width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: 18px; }
+.field-label { font-weight: 600; }
+.field-hint { font-size: 13px; color: var(--muted); }
+.input { width: 100%; padding: 0 14px; min-height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--field); }
+textarea.input { padding: 14px; min-height: 9rem; resize: vertical; font-family: var(--serif); font-size: 15px; }
+.options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px 40px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+legend { font-weight: 600; padding: 0 0 10px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.chip { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); font-weight: 600; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:has(input:checked) { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 800; }
+.chips.marker .chip:has(input:checked) { background: var(--marker); color: var(--ink); }
+.count-other { width: 88px; min-height: 48px; border-radius: 14px; border: 2px solid var(--ink); padding: 0 12px; background: var(--paper); font-weight: 600; }
+.check { display: flex; align-items: center; gap: 10px; }
+.check input { width: 22px; height: 22px; accent-color: var(--ink); }
+.key { max-width: 720px; border-top: 2px dashed var(--line-soft); padding-top: 16px; }
+.key summary { cursor: pointer; font-weight: 600; }
+.key-body { display: grid; gap: 10px; padding-top: 12px; }
+.go { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.btn-go { font-size: 20px; min-height: 64px; padding: 0 32px; border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
+.problem { max-width: 720px; padding: 16px 20px; border-radius: 16px; border: 2px solid var(--ink); background: var(--bad-soft); display: grid; gap: 4px; }
+.problem h2 { font-size: 18px; font-weight: 800; }
+.problem-code { font-size: 13px; color: var(--bad-ink); }
+
+/* 2 · Waiting */
+.wait { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 24px; }
+.deck { flex: 1 1 320px; height: 340px; position: relative; }
+.deck span { position: absolute; width: 220px; height: 280px; border-radius: 18px; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); background: var(--paper); animation: deal 2.4s ease-in-out infinite; }
+.deck span:nth-child(1) { --r: -10deg; left: 12%; top: 40px; }
+.deck span:nth-child(2) { --r: 4deg; left: 28%; top: 20px; background: var(--marker); animation-delay: 0.4s; }
+.deck span:nth-child(3) { --r: -2deg; left: 20%; top: 60px; animation-delay: 0.8s; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.deck i { display: block; height: 12px; border-radius: 6px; background: var(--ink); }
+.deck b { display: block; height: 30px; border-radius: 10px; border: 2px solid var(--line); }
+@keyframes deal { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-10px) rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .deck span { animation: none; transform: rotate(var(--r)); } }
+.wait-text { flex: 1 1 420px; min-width: 0; display: grid; gap: 22px; }
+.wait-text h1 { font-size: clamp(38px, 5vw, 52px); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; }
+.bar { height: 22px; border-radius: 12px; border: 2px solid var(--ink); background: var(--paper); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: repeating-linear-gradient(-45deg, var(--cta) 0 10px, #d9561f 10px 20px); border-right: 2px solid var(--ink); transition: width 1s linear; }
+.bar-legend { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; margin-top: 8px; }
+.phases { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.phases li { display: flex; gap: 12px; align-items: baseline; color: var(--muted); }
+.phases li::before { content: "○"; font-weight: 800; width: 1em; }
+.phases li.done { color: var(--ink); }
+.phases li.done::before { content: "✓"; color: var(--ok); }
+.phases li.now { color: var(--ink); font-weight: 600; }
+.phases li.now::before { content: "→"; color: var(--cta); }
+
+/* 3 · Quiz */
+.quiz { max-width: 800px; margin: 0 auto; display: grid; gap: 20px; }
+.quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 600; }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); }
+.dots span.right { background: var(--ok); border-color: var(--ink); }
+.dots span.wrong { background: var(--cta); border-color: var(--ink); }
+.dots span.now { background: var(--marker); border-color: var(--ink); }
+.card { padding: 32px; display: grid; gap: 22px; }
+.card-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stem { font-size: clamp(26px, 3.4vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; text-wrap: pretty; overflow-wrap: anywhere; }
+.opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.opts li { display: grid; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.letter { flex: none; width: 32px; height: 32px; border-radius: 10px; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 800; }
+.opt-text { flex: 1; min-width: 0; font-weight: 600; font-size: 18px; overflow-wrap: anywhere; }
+.opt-mark { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.opt:hover:not(.locked) { border-color: var(--ink); }
+.opt:has(input:checked) { border-color: var(--ink); background: var(--marker-soft); }
+.opt:has(input:checked) .letter { background: var(--ink); border-color: var(--ink); color: #fff; }
+.opt.locked { cursor: default; }
+.opt.locked.right { border-color: var(--ink); background: var(--ok-soft); }
+.opt.locked.right .letter { background: var(--ok); border-color: var(--ink); color: #fff; }
+.opt.locked.right .opt-mark, .opt.locked.missed .opt-mark { color: var(--ok-ink); }
+.opt.locked.wrong { border-color: var(--ink); background: var(--bad-soft); }
+.opt.locked.wrong .letter { background: var(--cta); border-color: var(--ink); color: #fff; }
+.opt.locked.wrong .opt-mark { color: var(--bad-ink); }
+.opt.locked.missed { border: 2px dashed var(--ok); background: var(--paper); }
+.opt.locked.missed .letter { background: var(--paper); border-color: var(--ok); color: var(--ok-ink); }
+.opt.locked.idle { border-color: var(--line-soft); color: var(--muted); background: var(--paper); }
+.opt.locked.idle .letter { background: var(--paper); border-color: var(--line-soft); color: var(--muted); }
+.answer { display: grid; gap: 14px; }
+.cite { display: grid; gap: 12px; padding: 20px; border-radius: 16px; background: var(--marker-soft); border: 2px solid var(--ink); }
+.cite-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cite-head h3 { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.cite-proves { font-size: 13px; font-weight: 600; color: var(--muted); }
+.cite blockquote { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.7; overflow-wrap: anywhere; }
+.cite blockquote mark { background: var(--marker); color: inherit; padding: 1px 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.explanation { font-size: 16px; color: var(--muted); overflow-wrap: anywhere; }
+.explanation strong { color: var(--ink); }
+.card-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.card-nav .right-side { display: flex; gap: 12px; margin-left: auto; }
+
+/* Review mode controls (C-49) */
+.verdicts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; font-size: 14px; padding-right: 4px; }
+.opts li.changed .opt { outline: 3px dashed var(--cta); outline-offset: 2px; }
+.changed-mark { color: var(--bad-ink); font-weight: 800; font-size: 13px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.seg button { font-size: 14px; font-weight: 600; border: 0; background: transparent; padding: 6px 12px; min-height: 36px; }
+.seg button + button { border-left: 2px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+button.tag { font-size: 14px; font-weight: 600; text-align: left; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); padding: 6px 14px; min-height: 36px; }
+button.tag[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--ink); color: var(--bad-ink); }
+.review { display: grid; gap: 14px; padding: 18px; border-radius: 16px; border: 2px dashed var(--ink); }
+.review h3 { font-size: 15px; font-weight: 800; }
+.review-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--field); resize: vertical; font-size: 15px; }
+.card.skipped .opts, .card.skipped .stem { opacity: 0.5; }
+.saved { color: var(--ok-ink); font-weight: 800; }
+
+/* 4 · Results */
+.results { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.results-main { flex: 999 1 560px; min-width: 0; display: grid; gap: 24px; }
+.score-card { padding: 28px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
+.sticker { flex: none; width: 150px; height: 150px; border-radius: 50%; background: var(--marker); border: 2px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-4deg); }
+.sticker b { font-size: 60px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.sticker span { font-weight: 600; font-size: 14px; }
+.score-text { flex: 1 1 280px; display: grid; gap: 14px; }
+.score-text h1 { font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.levels li { display: grid; grid-template-columns: 90px minmax(0, 1fr) 48px; align-items: center; gap: 12px; }
+.levels .lv { font-weight: 600; }
+.levels .track { height: 12px; border-radius: 6px; border: 2px solid var(--ink); background: var(--paper); overflow: hidden; }
+.levels .track span { display: block; height: 100%; background: var(--ok); }
+.levels .n { font-weight: 800; text-align: right; }
+.score-actions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+.answers { overflow: hidden; }
+.answers > h2 { padding: 18px 24px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; border-bottom: 2px solid var(--ink); }
+.answers ul { list-style: none; margin: 0; padding: 0; }
+.answers li { border-bottom: 1px solid var(--line-soft); }
+.answers li:last-child { border-bottom: 0; }
+.answers details[open] { background: var(--marker-soft); }
+.answers summary { display: flex; align-items: center; gap: 14px; padding: 14px 24px; cursor: pointer; list-style: none; }
+.answers summary::-webkit-details-marker { display: none; }
+.status { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; }
+.status.right { background: var(--ok-soft); color: var(--ok-ink); }
+.status.wrong { background: var(--bad-soft); color: var(--bad-ink); }
+.status.skip { background: var(--paper); color: var(--muted); }
+.answers .q { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.answers details[open] .q { font-weight: 800; }
+.answers .lvl { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.answer-body { margin: 0 24px 0 66px; padding-bottom: 20px; display: grid; gap: 10px; }
+.answer-body blockquote { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--paper); border: 2px solid var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.answer-body .where { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.about { flex: 1 1 300px; min-width: 0; padding: 24px; border-radius: 22px; background: var(--paper); border: 2px solid var(--ink); display: grid; gap: 18px; }
+.about h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stats div { padding: 12px; border-radius: 14px; background: var(--ground); }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { margin: 0; font-size: 22px; font-weight: 800; }
+.stats small { display: block; font-size: 12px; font-weight: 600; color: var(--bad-ink); }
+.warnings { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.warnings li { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--marker-soft); border: 2px solid var(--ink); font-size: 14px; }
+.warnings li::before { content: "!"; flex: none; font-weight: 800; color: var(--cta); }
+.models { display: grid; gap: 4px; font-size: 14px; color: var(--muted); padding-top: 14px; border-top: 2px dashed var(--line-soft); overflow-wrap: anywhere; }
+.models strong { color: var(--ink); }
+.trace { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+#review-panel { padding: 24px; display: grid; gap: 16px; }
+#review-panel h2 { font-size: 22px; font-weight: 800; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>QuizTonic · test page</h1>
-    <p class="muted">Sends a PDF, a Word, PowerPoint or OpenDocument file, an EPUB book, subtitles, an image of text, a Markdown file, plain text or the address of a web page to the API and shows the generated quiz. Generation usually takes 30 to 90 seconds.</p>
-  </header>
+<header class="top">
+  <button id="home" class="brand" type="button" aria-label="QuizTonic, back to the start"><span class="brand-mark" aria-hidden="true">Q</span>quiztonic</button>
+  <span id="top-note" class="top-note"></span>
+</header>
 
-  <section id="review-banner" class="card review-banner" hidden>
-    <h2>Review mode</h2>
-    <p>Under each checked question, give your verdict on each option (the stated answer is pre-filled: click only where you disagree), the difficulty you felt and the flaws. Nothing is saved until you press "Save review". Until then the draft stays in this browser.</p>
-    <p class="muted">The review, the quiz and a copy of the document stay on this machine, in the server's review folder; they are never committed.</p>
-  </section>
+<!-- 1 · Document and options -->
+<main id="view-setup" class="view" tabindex="-1">
+  <form id="demo-form" novalidate>
+    <h1 class="headline">What are we revising <mark>today?</mark></h1>
 
-  <form id="demo-form" class="card" novalidate>
-    <div class="field">
-      <label for="api-key">Client API key</label>
-      <input id="api-key" type="password" autocomplete="off" placeholder="qt_…">
-      <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
-      <p class="muted">The server configuration must hold the hash of this key (<code>uv run quiztonic hash-key</code>).</p>
-    </div>
+    <section id="review-banner" class="note" hidden>
+      <h2 style="font-size:18px;font-weight:800">Review mode</h2>
+      <p>After checking each card, give your verdict on each option (the stated answer is pre-filled: click only where you disagree), the difficulty you felt and the flaws. Nothing is saved until you press "Save review" on the results page; until then the draft stays in this browser.</p>
+      <p class="muted">The review, the quiz and a copy of the document stay on this machine, in the server's review folder; they are never committed.</p>
+    </section>
 
-    <div class="field">
-      <span id="mode-label" style="font-weight:600;font-size:0.92rem">Source</span>
-      <div class="tabs" role="radiogroup" aria-labelledby="mode-label">
-        <label><input type="radio" name="mode" value="file" checked><span>File</span></label>
-        <label><input type="radio" name="mode" value="text"><span>Text</span></label>
-        <label><input type="radio" name="mode" value="url"><span>Web page</span></label>
-      </div>
-    </div>
-
-    <div class="field" id="file-field">
-      <label for="file">PDF file (scanned pages go through OCR), Word (.docx), PowerPoint (.pptx), OpenDocument (.odt, .odp), EPUB book, subtitles (.srt, .vtt), image (PNG, JPEG, WebP, read by OCR), Markdown or text</label>
-      <input id="file" name="file" type="file" accept="application/pdf,.pdf,.docx,.pptx,.odt,.odp,.epub,application/epub+zip,.srt,.vtt,text/vtt,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt">
-      <p class="muted">The file is sent as it is to <code>/v1/quizzes/from-file</code>, which recognizes its format from its content. Text in UTF-8, or in UTF-16 with a byte order mark.</p>
-    </div>
-
-    <div class="field" id="text-field" hidden>
-      <label for="text">Text or Markdown</label>
-      <textarea id="text" placeholder="Paste at least a few paragraphs here (500 characters minimum)."></textarea>
-    </div>
-
-    <div class="field" id="url-field" hidden>
-      <label for="url">Address of a public web page</label>
-      <input id="url" type="url" inputmode="url" placeholder="https://en.wikipedia.org/wiki/Water_cycle">
-      <p class="muted">The server reads the page itself and keeps only its main text, without menus or footer. Pages built by JavaScript in the browser are not read: copy their text instead.</p>
-    </div>
-
-    <div class="row">
-      <div class="field">
-        <label for="count">Number of questions</label>
-        <input id="count" type="number" min="1" max="20" value="5">
-      </div>
-      <div class="field">
-        <label for="multiple">Of which multiple-answer</label>
-        <input id="multiple" type="number" min="0" max="20" value="1">
-      </div>
-      <div class="field">
-        <label for="difficulty">Difficulty</label>
-        <select id="difficulty">
-          <option value="mixed">Mixed (default)</option>
-          <option value="easy">All easy</option>
-          <option value="medium">All medium</option>
-          <option value="hard">All hard</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="language">Quiz language</label>
-        <select id="language">
-          <option value="auto">Same as the document</option>
-          <option value="fr">French</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="row">
-      <button id="submit" type="submit">Generate the quiz</button>
-      <div id="status" class="status muted" aria-live="polite" hidden>
-        <span class="spinner" aria-hidden="true"></span><span id="status-text"></span>
-      </div>
-    </div>
-  </form>
-
-  <section id="error" class="card error" role="alert" hidden></section>
-
-  <section id="result" hidden>
-    <div class="card">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2>Result</h2>
-        <button id="reveal-all" class="secondary" type="button">Show all answers</button>
-      </div>
-      <div id="summary" class="summary"></div>
-    </div>
-    <div id="questions" style="display:grid;gap:1rem;margin-top:1rem"></div>
-    <section id="review-panel" class="card" style="margin-top:1rem" hidden>
-      <h2>Review of this quiz</h2>
-      <p id="review-restored" class="muted" hidden>Review in progress restored from this browser.</p>
-      <div class="field">
-        <span style="font-weight:600;font-size:0.92rem">Flaws of the quiz as a whole</span>
-        <div id="quiz-tags" class="tags"></div>
-      </div>
-      <div class="field">
-        <label for="quiz-comment">Comment on the quiz (optional)</label>
-        <textarea id="quiz-comment" class="comment review-control" placeholder="Overall impression, what is missing, what gets in the way…"></textarea>
-      </div>
-      <div id="repick-field" class="field" hidden>
-        <label for="repick">Choose the file again to save</label>
-        <input id="repick" type="file" class="review-control">
-        <p id="repick-help" class="muted"></p>
-      </div>
-      <p id="review-progress" class="muted"></p>
-      <div class="row" style="align-items:center">
-        <button id="review-save" type="button" class="review-control">Save review</button>
-        <button id="review-discard" type="button" class="secondary review-control">Discard review</button>
-        <span id="review-status" aria-live="polite"></span>
+    <section class="step">
+      <h2>1 · Bring your material</h2>
+      <div class="source">
+        <div class="tabs" role="radiogroup" aria-label="Source">
+          <label class="tab"><input type="radio" name="mode" value="file" checked><span class="tab-name">A file</span><span class="tab-hint">PDF, Word, EPUB, photos…</span></label>
+          <label class="tab"><input type="radio" name="mode" value="text"><span class="tab-name">Some text</span><span class="tab-hint">Notes or Markdown</span></label>
+          <label class="tab"><input type="radio" name="mode" value="url"><span class="tab-name">A web page</span><span class="tab-hint">Article, Wikipedia…</span></label>
+        </div>
+        <div class="panel">
+          <div id="file-field" style="display:grid;gap:14px">
+            <label id="drop" class="drop" for="file">
+              <strong>Drop a file here, or <u>browse</u></strong>
+              <span class="field-hint">PDF (scanned pages are read by OCR), Word, PowerPoint, OpenDocument, EPUB, subtitles (SRT, VTT), images of text, Markdown or text</span>
+            </label>
+            <input id="file" name="file" type="file" class="sr-only" accept="application/pdf,.pdf,.docx,.pptx,.odt,.odp,.epub,application/epub+zip,.srt,.vtt,text/vtt,image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt">
+            <div id="file-chip" class="file-chip" hidden>
+              <span id="file-ext" class="file-ext"></span>
+              <span id="file-name" class="file-name"></span>
+              <span id="file-size" class="field-hint"></span>
+              <button id="file-clear" type="button" aria-label="Remove the file">✕</button>
+            </div>
+          </div>
+          <div id="text-field" style="display:grid;gap:8px" hidden>
+            <label for="text" class="field-label">Paste your notes, a chapter or Markdown</label>
+            <textarea id="text" class="input" placeholder="At least a few paragraphs (500 characters minimum)."></textarea>
+            <span class="field-hint">Pasted HTML is converted to text.</span>
+          </div>
+          <div id="url-field" style="display:grid;gap:8px" hidden>
+            <label for="url" class="field-label">Address of a public web page</label>
+            <input id="url" class="input" type="url" inputmode="url" placeholder="https://en.wikipedia.org/wiki/Water_cycle">
+            <span class="field-hint">The server keeps the page's main text, without menus or footer. Pages built by JavaScript can't be read: paste their text instead.</span>
+          </div>
+        </div>
       </div>
     </section>
-    <details class="card" style="margin-top:1rem">
-      <summary>Raw API response (JSON)</summary>
-      <pre id="raw"></pre>
+
+    <section class="step">
+      <h2>2 · Shape the quiz</h2>
+      <div class="options-grid">
+        <fieldset>
+          <legend>How many questions?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="count" value="5">5</label>
+            <label class="chip"><input type="radio" name="count" value="10" checked>10</label>
+            <label class="chip"><input type="radio" name="count" value="15">15</label>
+            <label class="chip"><input type="radio" name="count" value="20">20</label>
+            <label class="chip"><input type="radio" name="count" value="other">Other</label>
+            <label for="count-other" class="sr-only">Number of questions, from 1 to 20</label>
+            <input id="count-other" class="count-other" type="number" min="1" max="20" value="8" hidden>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How hard?</legend>
+          <div id="difficulty" class="chips marker">
+            <label class="chip"><input type="radio" name="difficulty" value="mixed" checked>A mix</label>
+            <label class="chip"><input type="radio" name="difficulty" value="easy">Warm-up</label>
+            <label class="chip"><input type="radio" name="difficulty" value="medium">Solid</label>
+            <label class="chip"><input type="radio" name="difficulty" value="hard">Tough</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Questions with several right answers</legend>
+          <label class="check"><input id="multiple" type="checkbox" checked> Include some (about a third)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Language</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="language" value="auto" checked>Like the document</label>
+            <label class="chip"><input type="radio" name="language" value="fr">Français</label>
+            <label class="chip"><input type="radio" name="language" value="en">English</label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <details id="key-box" class="key">
+      <summary>Client key</summary>
+      <div class="key-body">
+        <label for="api-key" class="field-label">Client API key</label>
+        <input id="api-key" class="input" type="password" autocomplete="off" placeholder="qt_…" style="max-width:420px">
+        <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
+        <p class="field-hint">The server configuration must hold the hash of this key (<code>uv run quiztonic hash-key</code>). <code>make demo</code> prints one.</p>
+      </div>
     </details>
-  </section>
+
+    <section id="error" class="problem" role="alert" hidden></section>
+
+    <div class="go">
+      <button id="submit" type="submit" class="btn btn-primary btn-go">Make my quiz</button>
+      <span class="muted" style="max-width:360px;font-size:14px">Takes up to 2 minutes: every answer is checked against your document by a second AI.</span>
+    </div>
+  </form>
+</main>
+
+<!-- 2 · Waiting -->
+<main id="view-wait" class="view" tabindex="-1" hidden>
+  <div class="wait">
+    <div class="deck" aria-hidden="true">
+      <span></span><span></span>
+      <span><i style="width:90%"></i><i style="width:60%"></i><b style="margin-top:10px"></b><b></b><b></b></span>
+    </div>
+    <div class="wait-text">
+      <h1>Shuffling your cards…</h1>
+      <p id="wait-what" class="serif muted" style="font-size:18px"></p>
+      <div>
+        <div id="wait-bar" class="bar" role="progressbar" aria-label="Time elapsed out of about two minutes" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><div id="wait-fill" class="bar-fill"></div></div>
+        <div class="bar-legend"><span id="wait-time" aria-live="off">0:00 elapsed</span><span class="muted">up to about 2:00</span></div>
+      </div>
+      <ol id="wait-phases" class="phases">
+        <li>Reading your document</li>
+        <li>Writing questions, each tied to a quote</li>
+        <li>A second AI checks every answer against the text</li>
+      </ol>
+      <button id="cancel" type="button" class="link-btn" style="justify-self:start">Cancel (nothing more will be spent)</button>
+    </div>
+  </div>
+</main>
+
+<!-- 3 · Quiz, one card at a time -->
+<main id="view-quiz" class="view" tabindex="-1" hidden>
+  <div class="quiz">
+    <div class="quiz-top">
+      <span id="quiz-pos" aria-live="polite"></span>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <button id="finish" type="button" class="link-btn">See results</button>
+    </div>
+    <div id="cards"></div>
+  </div>
+</main>
+
+<!-- 4 · Results -->
+<main id="view-results" class="view" tabindex="-1" hidden>
+  <div class="results">
+    <div class="results-main">
+      <section class="sheet score-card">
+        <div class="sticker"><b id="score-n">0</b><span id="score-of">out of 0</span></div>
+        <div class="score-text">
+          <h1 id="score-title">Nice round!</h1>
+          <ul id="levels" class="levels" aria-label="Score by difficulty"></ul>
+          <div class="score-actions">
+            <button id="replay" type="button" class="btn btn-primary">Replay the misses</button>
+            <button id="new-doc" type="button" class="btn">New document</button>
+          </div>
+        </div>
+      </section>
+      <section class="sheet answers" style="box-shadow:none">
+        <h2>Your answers</h2>
+        <ul id="answers-list"></ul>
+      </section>
+      <section id="review-panel" class="sheet" style="box-shadow:none" hidden>
+        <h2>Review of this quiz</h2>
+        <p id="review-restored" class="muted" hidden>Review in progress restored from this browser.</p>
+        <div style="display:grid;gap:8px">
+          <span class="field-label">Flaws of the quiz as a whole</span>
+          <div id="quiz-tags" class="tags"></div>
+        </div>
+        <div style="display:grid;gap:8px">
+          <label for="quiz-comment" class="field-label">Comment on the quiz (optional)</label>
+          <textarea id="quiz-comment" class="comment review-control" placeholder="Overall impression, what is missing, what gets in the way…"></textarea>
+        </div>
+        <div id="repick-field" style="display:grid;gap:8px" hidden>
+          <label for="repick" class="field-label">Choose the file again to save</label>
+          <input id="repick" type="file" class="review-control">
+          <p id="repick-help" class="field-hint"></p>
+        </div>
+        <div id="review-key" style="display:grid;gap:8px" hidden>
+          <label for="review-key-input" class="field-label">Client API key, to save</label>
+          <input id="review-key-input" class="input review-control" type="password" autocomplete="off" placeholder="qt_…" style="max-width:420px">
+        </div>
+        <p id="review-progress" class="muted"></p>
+        <div class="row">
+          <button id="review-save" type="button" class="btn btn-primary review-control">Save review</button>
+          <button id="review-discard" type="button" class="btn review-control">Discard review</button>
+          <span id="review-status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+    <aside class="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this quiz</h2>
+      <dl class="stats">
+        <div><dt>Questions</dt><dd id="stat-questions"></dd></div>
+        <div><dt>Time</dt><dd id="stat-time"></dd></div>
+        <div><dt>Cost</dt><dd id="stat-cost"></dd></div>
+        <div><dt>Text covered</dt><dd id="stat-coverage"></dd></div>
+      </dl>
+      <p id="about-rewritten" style="font-size:15px" hidden></p>
+      <ul id="warnings" class="warnings"></ul>
+      <div id="models" class="models"></div>
+      <a id="download" href="#" download="quiz.json" style="font-weight:600">Download the quiz (JSON)</a>
+      <p id="trace" class="trace"></p>
+    </aside>
+  </div>
 </main>
 
 <script>
 (() => {
   const KEY_STORE = "quiztonic.apiKey";
   const DRAFT_STORE = "quiztonic.reviewDraft";
-  const DIFFICULTY = { easy: "easy", medium: "medium", hard: "hard" };
+  const EXPECTED_SECONDS = 120;
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
+  // The page names the three levels; the API values stay easy, medium and hard.
+  const LEVEL = { easy: "Warm-up", medium: "Solid", hard: "Tough" };
   // Review mode (C-49): the server turns it on with QUIZTONIC_DEMO__REVIEW_DIR.
   const REVIEW = document.body.dataset.reviewMode === "on";
   const VERDICTS = [["correct", "true"], ["incorrect", "false"], ["undeterminable", "undeterminable"]];
-  const FELT = [["easy", "easy"], ["medium", "medium"], ["hard", "hard"]];
+  const FELT = [["easy", "warm-up (easy)"], ["medium", "solid (medium)"], ["hard", "tough (hard)"]];
   const QUESTION_TAGS = [
     ["about_document_itself", "about the document itself (title, author, genre, metadata)"],
     ["trivial_detail", "trivial detail / not a real topic"],
@@ -347,12 +513,26 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     ["too_easy_overall", "too easy overall"],
     ["too_hard_overall", "too hard overall"],
   ];
+  // Plain-language text for the report's warning codes (api.md, "Response").
+  const WARNINGS = {
+    pages_skipped: (p) => `Some pages were skipped${p}.`,
+    text_layer_damaged: (p) => `The text of some pages looked damaged${p}.`,
+    pages_ocr_failed: (p) => `Some pages could not be read by OCR${p}.`,
+    language_unsupported: () => "The document is neither in French nor in English: the questions may be weaker.",
+    credit_limit_reached: () => "The OpenRouter credit limit was reached before the end.",
+    cost_incomplete: () => "Part of the cost could not be measured: the total is a lower bound.",
+    html_converted: () => "The pasted HTML was converted to text.",
+    duplicate_check_skipped: () => "Some questions were accepted without the duplicate check.",
+    hard_as_medium: () => "Some tough questions became solid: their part of the text had a single relevant passage.",
+  };
   const $ = (id) => document.getElementById(id);
 
-  // The quiz under review: { result, options, source, file, review, saved }.
-  // ``source`` = { kind: "file"|"markdown"|"url", filename, size, sha256, text, url }; ``file``
-  // is the File object uploaded for this quiz, which a page reload loses (it is re-chosen).
+  // The quiz on screen: { result, options, source, file, cards, answers, order, pos }.
+  // ``answers[id]`` = { chosen: Set, checked: bool }. In review mode the same object also
+  // carries ``review`` and ``saved``; ``source`` = { kind: "file"|"markdown"|"url", filename,
+  // size, sha256, text, url }; ``file`` is the uploaded File, which a page reload loses.
   let session = null;
+  let pending = null; // { controller, timer } while a quiz is being generated
 
   function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
@@ -360,18 +540,38 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       if (name === "class") node.className = value;
       else node.setAttribute(name, value);
     }
-    for (const child of children) {
-      if (child === null || child === undefined) continue;
+    for (const child of children.flat(Infinity)) {
+      if (child === null || child === undefined || child === false) continue;
       node.append(child instanceof Node ? child : document.createTextNode(String(child)));
     }
     return node;
   }
 
-  // Remembered key (per-browser convenience only).
+  // replaceChildren without the null, undefined and false that conditional children leave.
+  function fill(node, ...children) {
+    node.replaceChildren(...children.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false)
+      .map((c) => (c instanceof Node ? c : document.createTextNode(String(c)))));
+  }
+
+  function show(view) {
+    for (const id of ["view-setup", "view-wait", "view-quiz", "view-results"]) $(id).hidden = id !== view;
+    window.scrollTo(0, 0);
+    $(view).focus({ preventScroll: true });
+  }
+
+  function plural(n, word) { return `${n} ${word}${n === 1 ? "" : "s"}`; }
+  function clock(seconds) { return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`; }
+  function sizeText(bytes) { return bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} kB` : `${(bytes / 1e6).toFixed(1)} MB`; }
+  function letters(indices) { return indices.map((i) => LETTERS[i] || i + 1); }
+  function listText(items) { return items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`; }
+
+  // ── Setup ────────────────────────────────────────────────────────────────────────────────
+
   try {
     const stored = localStorage.getItem(KEY_STORE);
     if (stored) { $("api-key").value = stored; $("remember").checked = true; }
   } catch (_) { /* storage unavailable: nothing to restore */ }
+  $("key-box").open = !$("api-key").value;
 
   function rememberKey(key) {
     try {
@@ -380,45 +580,73 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     } catch (_) { /* storage unavailable */ }
   }
 
-  function mode() { return document.querySelector('input[name="mode"]:checked').value; }
-  for (const radio of document.querySelectorAll('input[name="mode"]')) {
+  function picked(name) { return document.querySelector(`input[name="${name}"]:checked`).value; }
+  function mode() { return picked("mode"); }
+  function syncMode() {
+    $("file-field").hidden = mode() !== "file";
+    $("text-field").hidden = mode() !== "text";
+    $("url-field").hidden = mode() !== "url";
+  }
+  for (const radio of document.querySelectorAll('input[name="mode"]')) radio.addEventListener("change", syncMode);
+  for (const radio of document.querySelectorAll('input[name="count"]')) {
     radio.addEventListener("change", () => {
-      $("file-field").hidden = mode() !== "file";
-      $("text-field").hidden = mode() !== "text";
-      $("url-field").hidden = mode() !== "url";
+      $("count-other").hidden = picked("count") !== "other";
+      if (!$("count-other").hidden) $("count-other").focus();
     });
   }
 
-  function showError(title, detail) {
-    const box = $("error");
-    box.replaceChildren(el("h2", {}, title), detail ? el("p", {}, detail) : null);
-    box.hidden = false;
+  function showFile() {
+    const file = $("file").files[0];
+    $("file-chip").hidden = !file;
+    if (!file) return;
+    const dot = file.name.lastIndexOf(".");
+    $("file-ext").textContent = dot > 0 ? file.name.slice(dot + 1, dot + 6) : "file";
+    $("file-name").textContent = file.name;
+    $("file-size").textContent = sizeText(file.size);
+  }
+  $("file").addEventListener("change", showFile);
+  $("file-clear").addEventListener("click", () => { $("file").value = ""; showFile(); $("file").focus(); });
+  const drop = $("drop");
+  drop.addEventListener("dragover", (event) => { event.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", (event) => {
+    event.preventDefault();
+    drop.classList.remove("over");
+    if (event.dataTransfer && event.dataTransfer.files.length) {
+      $("file").files = event.dataTransfer.files;
+      showFile();
+    }
+  });
+
+  function showError(title, detail, code) {
+    fill($("error"), 
+      el("h2", {}, title),
+      detail ? el("p", {}, detail) : null,
+      code ? el("span", { class: "problem-code" }, `code ${code}`) : null);
+    $("error").hidden = false;
+    $("error").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   function buildOptions() {
-    const count = Number.parseInt($("count").value, 10);
-    const multiple = Number.parseInt($("multiple").value, 10) || 0;
-    if (!Number.isInteger(count) || count < 1 || count > 20) {
-      throw new Error("The number of questions must be between 1 and 20.");
-    }
-    if (multiple < 0 || multiple > count) {
-      throw new Error("The number of multiple-answer questions must be between 0 and the number of questions.");
-    }
+    const choice = picked("count");
+    const count = Number.parseInt(choice === "other" ? $("count-other").value : choice, 10);
+    if (!Number.isInteger(count) || count < 1 || count > 20) throw new Error("The number of questions must be between 1 and 20.");
+    const multiple = $("multiple").checked ? Math.round(count / 3) : 0;
     const types = {};
     if (count - multiple > 0) types.single = count - multiple;
     if (multiple > 0) types.multiple = multiple;
     const options = { count, types };
-    // "Mixed" keeps the server's default mix; a preset asks every question at one level.
-    if ($("difficulty").value !== "mixed") options.difficulty = { [$("difficulty").value]: 1 };
-    if ($("language").value !== "auto") options.language = $("language").value;
+    // "A mix" keeps the server's default mix; a preset asks every question at one level.
+    if (picked("difficulty") !== "mixed") options.difficulty = { [picked("difficulty")]: 1 };
+    if (picked("language") !== "auto") options.language = picked("language");
     return options;
   }
 
-  // What the review will need to save the source again, read when the quiz is requested.
+  // What the request needs, and what the review will need to save the source again.
   function captureSource() {
     if (mode() === "file") {
       const file = $("file").files[0];
-      if (!file) throw new Error("Choose a PDF, Word, PowerPoint, OpenDocument, EPUB, subtitle, image, Markdown or text file.");
+      if (!file) throw new Error("Choose a file: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image, Markdown or text.");
       return { source: { kind: "file", filename: file.name, size: file.size }, file };
     }
     if (mode() === "url") {
@@ -431,7 +659,13 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     return { source: { kind: "markdown", text }, file: null };
   }
 
-  function callApi(key, options, captured) {
+  function sourceName(source) {
+    if (source.kind === "file") return source.filename;
+    if (source.kind === "url") { try { return new URL(source.url).hostname; } catch (_) { return source.url; } }
+    return "your text";
+  }
+
+  function callApi(key, options, captured, signal) {
     const headers = { Authorization: `Bearer ${key}` };
     const { source, file } = captured;
     if (source.kind === "file") {
@@ -439,13 +673,13 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       const form = new FormData();
       form.append("file", file);
       form.append("options", JSON.stringify(options));
-      return fetch("/v1/quizzes/from-file", { method: "POST", headers, body: form });
+      return fetch("/v1/quizzes/from-file", { method: "POST", headers, body: form, signal });
     }
     headers["Content-Type"] = "application/json";
     const body = source.kind === "url"
       ? JSON.stringify({ source: { type: "url", url: source.url }, options })
       : JSON.stringify({ source: { type: "markdown", text: source.text }, options });
-    return fetch("/v1/quizzes", { method: "POST", headers, body });
+    return fetch("/v1/quizzes", { method: "POST", headers, body, signal });
   }
 
   async function sha256Hex(blob) {
@@ -454,33 +688,319 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
-  function chip(text, warn = false) { return el("span", { class: warn ? "chip warn" : "chip" }, text); }
+  // ── Waiting ──────────────────────────────────────────────────────────────────────────────
+  // The API answers once, at the end: the bar shows the time spent against the usual two
+  // minutes, and the steps advance on the clock, as a description of the work, not a measure.
 
-  function renderSummary(report) {
-    const cost = report.cost || {};
-    const items = [
-      chip(`${report.delivered} / ${report.requested} questions`, report.delivered < report.requested),
-      chip(`${(report.latency_ms / 1000).toFixed(1)} s`),
-      chip(`cost $${Number(cost.total_usd || 0).toFixed(4)}${cost.complete === false ? " (incomplete)" : ""}`, cost.complete === false),
-      chip(`coverage ${Math.round((report.coverage || 0) * 100)}%`),
-      chip(`${report.attempts} attempts · ${report.regenerations} regenerations · ${report.replacements} replacements`),
-    ];
-    if (report.partial_reason) items.push(chip(`partial quiz: ${report.partial_reason}`, true));
-    const ocrPages = report.ocr_pages || [];
-    if (ocrPages.length) items.push(chip(`OCR: ${ocrPages.length === 1 ? "page" : "pages"} ${ocrPages.join(", ")}`));
-    const pagesOf = {
-      pages_skipped: report.skipped_pages,
-      text_layer_damaged: report.damaged_pages,
-      pages_ocr_failed: report.ocr_failed_pages,
+  function startWaiting(options, source) {
+    fill($("wait-what"), `${plural(options.count, "question")} from `, el("em", {}, sourceName(source)), ", spread across the whole document.");
+    const started = Date.now();
+    const phases = [...$("wait-phases").children];
+    const tick = () => {
+      const seconds = Math.round((Date.now() - started) / 1000);
+      $("wait-time").textContent = `${clock(seconds)} elapsed`;
+      $("wait-fill").style.width = `${Math.min(95, (seconds / EXPECTED_SECONDS) * 100)}%`;
+      $("wait-bar").setAttribute("aria-valuenow", String(Math.min(EXPECTED_SECONDS, seconds)));
+      const now = seconds < 5 ? 0 : seconds < 25 ? 1 : 2;
+      phases.forEach((li, i) => { li.className = i < now ? "done" : i === now ? "now" : ""; });
     };
-    for (const warning of report.warnings || []) {
-      const pages = pagesOf[warning] || [];
-      const where = pages.length ? ` (${pages.length === 1 ? "page" : "pages"} ${pages.join(", ")})` : "";
-      items.push(chip(`warning: ${warning}${where}`, true));
-    }
-    items.push(chip(`trace ${report.trace_id}`));
-    $("summary").replaceChildren(...items);
+    tick();
+    show("view-wait");
+    return setInterval(tick, 1000);
   }
+
+  // Closing the connection stops the generation on the server at once (C-62).
+  $("cancel").addEventListener("click", () => { if (pending) pending.controller.abort(); });
+
+  $("demo-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    $("error").hidden = true;
+    const key = $("api-key").value.trim();
+    if (!key) {
+      $("key-box").open = true;
+      showError("The client key is missing", "Paste the key printed by make demo or by uv run quiztonic hash-key.");
+      $("api-key").focus();
+      return;
+    }
+    let options;
+    let captured;
+    try { options = buildOptions(); captured = captureSource(); } catch (error) { showError("Something is missing", error.message); return; }
+    if (REVIEW && session && session.review && !session.saved && !window.confirm("The review in progress is not saved: a new quiz will replace it. Continue?")) return;
+    rememberKey(key);
+
+    const controller = new AbortController();
+    pending = { controller, timer: startWaiting(options, captured.source) };
+    $("submit").disabled = true;
+    try {
+      const response = await callApi(key, options, captured, controller.signal);
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        show("view-setup");
+        if (response.status === 401) $("key-box").open = true;
+        const title = payload && payload.title ? payload.title : `The server answered ${response.status}`;
+        showError(title, payload && payload.detail, payload && payload.code);
+        return;
+      }
+      session = { result: payload, options, source: captured.source, file: captured.file };
+      if (REVIEW) {
+        session.review = newReview(payload);
+        session.saved = false;
+        if (captured.file) captured.source.sha256 = await sha256Hex(captured.file).catch(() => null);
+        saveDraft();
+      }
+      startQuiz();
+    } catch (error) {
+      show("view-setup");
+      if (error.name === "AbortError") showError("Cancelled", "The generation was stopped; nothing more is spent.");
+      else showError("The request failed", error.message || String(error));
+    } finally {
+      clearInterval(pending.timer);
+      pending = null;
+      $("submit").disabled = false;
+    }
+  });
+
+  // ── Quiz ─────────────────────────────────────────────────────────────────────────────────
+
+  function questions() { return session.result.quiz.questions; }
+  function isRight(question) {
+    const answer = session.answers[question.id];
+    if (!answer.checked) return false;
+    const correct = new Set(question.correct_indices);
+    return answer.chosen.size === correct.size && [...answer.chosen].every((i) => correct.has(i));
+  }
+
+  // Where a quote sits in the document, or "" when the source has no pages, cues or chapters.
+  function whereText(citation) {
+    const place = citation.timestamp ? `At ${citation.timestamp.replace(/\.\d+$/, "")}`
+      : citation.chapter ? `Chapter "${citation.chapter}"`
+      : citation.page ? `Page ${citation.page}` : "";
+    return `${place}${citation.origin === "ocr" ? " (read by OCR)" : ""}`;
+  }
+
+  function citationBox(citation) {
+    const supports = citation.supports_options || [];
+    return el("section", { class: "cite" },
+      el("div", { class: "cite-head" },
+        el("h3", {}, whereText(citation) ? `From your document · ${whereText(citation)}` : "From your document"),
+        el("span", { class: "cite-proves" },
+          supports.length ? `Proves ${listText(letters(supports))}` : "",
+          citation.url ? [supports.length ? " · " : "", el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, "open the page")] : null)),
+      el("blockquote", { lang: session.result.quiz.language || "" }, "« ", el("mark", {}, citation.quote), " »"));
+  }
+
+  function renderCard(question, index) {
+    const isMultiple = question.type === "multiple";
+    const lang = session.result.quiz.language || "";
+    const items = question.options.map((text, i) => {
+      const input = el("input", { type: isMultiple ? "checkbox" : "radio", name: question.id, value: String(i) });
+      const label = el("label", { class: "opt" }, input,
+        el("span", { class: "letter", "aria-hidden": "true" }, LETTERS[i] || i + 1),
+        el("span", { class: "opt-text" }, text),
+        el("span", { class: "opt-mark" }));
+      return el("li", {}, label);
+    });
+    // In review mode the level stays hidden until the answer is shown, so that it does not
+    // colour the felt difficulty.
+    const level = el("span", { class: "pill pill-level" }, LEVEL[question.difficulty] || question.difficulty);
+    level.hidden = REVIEW;
+    const verdict = el("span", { class: "pill", hidden: "" });
+    const answer = el("div", { class: "answer", hidden: "" },
+      ...(question.citations || []).map(citationBox),
+      el("p", { class: "explanation", lang }, el("strong", {}, "Why? "), question.explanation));
+    const prev = el("button", { type: "button", class: "btn" }, "Previous");
+    const check = el("button", { type: "button", class: "btn btn-primary" }, "Check");
+    const next = el("button", { type: "button", class: "btn btn-primary", hidden: "" }, "Next card");
+    const card = el("article", { class: "sheet card", "data-id": question.id, hidden: "" },
+      el("div", { class: "card-tags" }, level, el("span", { class: "pill" }, isMultiple ? "Pick all that apply" : "Pick one"), verdict),
+      el("h1", { class: "stem", lang }, question.stem),
+      el("ul", { class: "opts", "aria-label": "Options" }, ...items),
+      answer,
+      el("div", { class: "card-nav" }, prev, el("div", { class: "right-side" }, check, next)));
+
+    const inputs = [...card.querySelectorAll(".opt input")];
+    inputs.forEach((input) => input.addEventListener("change", () => {
+      session.answers[question.id].chosen = new Set(inputs.filter((x) => x.checked).map((x) => Number(x.value)));
+    }));
+
+    function reveal() {
+      const state = session.answers[question.id];
+      state.checked = true;
+      const correct = new Set(question.correct_indices);
+      card.querySelectorAll(".opt").forEach((label, i) => {
+        const chosen = state.chosen.has(i);
+        const kind = correct.has(i) ? (chosen ? "right" : "missed") : (chosen ? "wrong" : "idle");
+        label.className = `opt locked ${kind}`;
+        label.querySelector("input").disabled = true;
+        label.querySelector(".opt-mark").textContent = { right: "✓ Right", missed: isMultiple && state.chosen.size ? "✓ Also right, missed" : "✓ Right answer", wrong: "✕ Not this one", idle: "" }[kind];
+      });
+      const right = isRight(question);
+      verdict.hidden = false;
+      verdict.className = state.chosen.size === 0 ? "pill" : right ? "pill pill-ok" : "pill pill-bad";
+      verdict.textContent = state.chosen.size === 0 ? "Answer shown" : right ? "Correct!" : "Not quite";
+      level.hidden = false;
+      answer.hidden = false;
+      check.hidden = true;
+      next.hidden = false;
+      card.querySelectorAll(".review-only").forEach((node) => { node.hidden = false; });
+      renderDots();
+    }
+    check.addEventListener("click", () => { reveal(); next.focus(); });
+    prev.addEventListener("click", () => goTo(session.pos - 1));
+    next.addEventListener("click", () => (session.pos + 1 < session.order.length ? goTo(session.pos + 1) : showResults()));
+    card.reveal = reveal;
+    card.prev = prev;
+    card.next = next;
+    if (REVIEW && session.review) attachReview(question, card, items, answer);
+    return card;
+  }
+
+  function renderDots() {
+    fill($("dots"), ...session.order.map((index, pos) => {
+      const question = questions()[index];
+      const state = session.answers[question.id];
+      const kind = pos === session.pos ? "now" : !state.checked ? "" : isRight(question) ? "right" : "wrong";
+      return el("span", { class: kind });
+    }));
+  }
+
+  function goTo(pos) {
+    if (pos < 0 || pos >= session.order.length) return;
+    session.pos = pos;
+    const index = session.order[pos];
+    session.cards.forEach((card, i) => { card.hidden = i !== index; });
+    const card = session.cards[index];
+    card.prev.disabled = pos === 0;
+    card.next.textContent = pos + 1 < session.order.length ? "Next card" : "See my results";
+    $("quiz-pos").textContent = `Card ${pos + 1} of ${session.order.length}`;
+    renderDots();
+    if ($("view-quiz").hidden) show("view-quiz");
+    else { window.scrollTo(0, 0); card.querySelector(".stem").setAttribute("tabindex", "-1"); card.querySelector(".stem").focus({ preventScroll: true }); }
+  }
+
+  // Builds every card once (review controls keep their state in them) and opens the order given.
+  function startQuiz(order) {
+    const all = questions();
+    if (!session.cards) {
+      session.answers = Object.fromEntries(all.map((q) => [q.id, { chosen: new Set(), checked: false }]));
+      session.cards = all.map(renderCard);
+      fill($("cards"), ...session.cards);
+    }
+    session.order = order || all.map((_, i) => i);
+    $("top-note").textContent = sourceName(session.source);
+    goTo(0);
+  }
+
+  $("finish").addEventListener("click", showResults);
+
+  // ── Results ──────────────────────────────────────────────────────────────────────────────
+
+  function showResults() {
+    const all = questions();
+    const right = all.filter(isRight).length;
+    $("score-n").textContent = String(right);
+    $("score-of").textContent = `out of ${all.length}`;
+    const ratio = all.length ? right / all.length : 0;
+    $("score-title").textContent = ratio === 1 ? "Perfect round!" : ratio >= 0.7 ? "Nice round!" : ratio >= 0.4 ? "Good start!" : "Let's look again";
+    fill($("levels"), ...["easy", "medium", "hard"].flatMap((level) => {
+      const of = all.filter((q) => q.difficulty === level);
+      if (!of.length) return [];
+      const ok = of.filter(isRight).length;
+      return [el("li", {},
+        el("span", { class: "lv" }, LEVEL[level]),
+        el("span", { class: "track", "aria-hidden": "true" }, el("span", { style: `width:${(ok / of.length) * 100}%` })),
+        el("span", { class: "n" }, `${ok}/${of.length}`))];
+    }));
+    const misses = all.map((q, i) => (isRight(q) ? -1 : i)).filter((i) => i >= 0);
+    $("replay").hidden = REVIEW || misses.length === 0;
+    $("replay").textContent = `Replay the ${misses.length === 1 ? "miss" : `${misses.length} misses`}`;
+    $("replay").onclick = () => replay(misses);
+    fill($("answers-list"), ...all.map(answerRow));
+    renderAbout(session.result);
+    if (REVIEW && session.review) renderReviewPanel();
+    else $("review-panel").hidden = true;
+    show("view-results");
+  }
+
+  function answerRow(question, index) {
+    const state = session.answers[question.id];
+    const right = isRight(question);
+    const kind = !state.checked ? "skip" : right ? "right" : "wrong";
+    const lang = session.result.quiz.language || "";
+    const chosen = [...state.chosen].sort((a, b) => a - b);
+    const open = el("button", { type: "button", class: "link-btn", style: "justify-self:start" }, "Open this card");
+    open.addEventListener("click", () => {
+      const pos = session.order.indexOf(index);
+      if (pos >= 0) goTo(pos);
+      else { session.order = questions().map((_, i) => i); goTo(index); }
+    });
+    const details = el("details", {},
+      el("summary", {},
+        el("span", { class: `status ${kind}`, "aria-label": { right: "right", wrong: "wrong", skip: "not answered" }[kind] }, { right: "✓", wrong: "✕", skip: "–" }[kind]),
+        el("span", { class: "q", lang }, question.stem),
+        el("span", { class: "lvl" }, LEVEL[question.difficulty] || question.difficulty)),
+      el("div", { class: "answer-body" },
+        el("p", { style: "font-size:15px" },
+          state.checked && chosen.length ? [el("span", { class: "muted" }, "You picked "), letters(chosen).join(", "), " · "] : null,
+          el("span", { class: "muted" }, question.correct_indices.length > 1 ? "right answers " : "right answer "),
+          el("strong", { lang }, question.correct_indices.map((i) => question.options[i]).join(" · "))),
+        ...(question.citations || []).map((c) => el("blockquote", { lang }, `« ${c.quote} » `, el("span", { class: "where" }, whereText(c)))),
+        el("p", { class: "explanation", lang }, question.explanation),
+        open));
+    details.open = state.checked && !right;
+    return el("li", {}, details);
+  }
+
+  function renderAbout(result) {
+    const report = result.report;
+    const cost = report.cost || {};
+    fill($("stat-questions"), `${report.delivered} of ${report.requested}`);
+    $("stat-time").textContent = `${Math.round(report.latency_ms / 1000)} s`;
+    fill($("stat-cost"), `$${Number(cost.total_usd || 0).toFixed(3)}`, cost.complete === false ? el("small", {}, "incomplete") : null);
+    $("stat-coverage").textContent = `${Math.round((report.coverage || 0) * 100)} %`;
+    const fixed = (report.regenerations || 0) + (report.replacements || 0);
+    $("about-rewritten").hidden = fixed === 0;
+    $("about-rewritten").textContent = `${plural(fixed, "question")} ${fixed === 1 ? "was" : "were"} rewritten after a check found a flaw.`;
+    const pagesOf = { pages_skipped: report.skipped_pages, text_layer_damaged: report.damaged_pages, pages_ocr_failed: report.ocr_failed_pages };
+    const notes = [];
+    if (report.partial_reason) notes.push(`Partial quiz: ${report.partial_reason}.`);
+    for (const code of report.warnings || []) {
+      const pages = pagesOf[code] || [];
+      const where = pages.length ? ` (${pages.length === 1 ? "page" : "pages"} ${pages.join(", ")})` : "";
+      notes.push(WARNINGS[code] ? WARNINGS[code](where) : `Warning: ${code}${where}.`);
+    }
+    const ocr = report.ocr_pages || [];
+    if (ocr.length) notes.push(`${ocr.length === 1 ? "Page" : "Pages"} ${ocr.join(", ")} ${ocr.length === 1 ? "was" : "were"} read by OCR.`);
+    fill($("warnings"), ...notes.map((text) => el("li", {}, text)));
+    const models = report.models || {};
+    fill($("models"), 
+      models.generation ? el("span", {}, "Written by ", el("strong", {}, models.generation)) : null,
+      models.verification ? el("span", {}, "Checked by ", el("strong", {}, models.verification)) : null);
+    const link = $("download");
+    if (link.dataset.url) URL.revokeObjectURL(link.dataset.url);
+    link.dataset.url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+    link.href = link.dataset.url;
+    $("trace").textContent = report.trace_id ? `trace ${report.trace_id}` : "";
+  }
+
+  function replay(indices) {
+    for (const index of indices) {
+      const question = questions()[index];
+      session.answers[question.id] = { chosen: new Set(), checked: false };
+      const fresh = renderCard(question, index);
+      session.cards[index].replaceWith(fresh);
+      session.cards[index] = fresh;
+    }
+    startQuiz(indices);
+  }
+
+  function backToStart() {
+    if (REVIEW && session && session.review && !session.saved && !window.confirm("The review in progress is not saved. Leave it? The draft stays in this browser.")) return;
+    $("top-note").textContent = "";
+    show("view-setup");
+  }
+  $("new-doc").addEventListener("click", backToStart);
+  $("home").addEventListener("click", () => { if (!pending) backToStart(); });
 
   // ── Review mode ──────────────────────────────────────────────────────────────────────────
 
@@ -490,15 +1010,15 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
   }
 
   function newReview(result) {
-    const questions = {};
+    const states = {};
     for (const question of result.quiz.questions) {
-      questions[question.id] = { verdicts: claimedVerdicts(question), felt: null, tags: [], comment: "", skipped: false };
+      states[question.id] = { verdicts: claimedVerdicts(question), felt: null, tags: [], comment: "", skipped: false };
     }
-    return { questions, tags: [], comment: "" };
+    return { questions: states, tags: [], comment: "" };
   }
 
   function saveDraft() {
-    if (!REVIEW || !session || session.saved) return;
+    if (!REVIEW || !session || !session.review || session.saved) return;
     const { result, options, source, review } = session;
     try {
       localStorage.setItem(DRAFT_STORE, JSON.stringify({ result, options, source, review }));
@@ -554,11 +1074,11 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
 
   function changed() { saveDraft(); updateProgress(); }
 
-  // Verdict controls under each option and the review block of one question.
-  function attachReview(question, card, optionItems, answer) {
+  // Verdict controls under each option and the review block of one card, shown once checked.
+  function attachReview(question, card, items, answer) {
     const state = session.review.questions[question.id];
     const claimed = claimedVerdicts(question);
-    optionItems.forEach((item, i) => {
+    items.forEach((item, i) => {
       const mark = el("span", { class: "changed-mark" }, "changed");
       const refresh = () => {
         const differs = state.verdicts[i] !== claimed[i];
@@ -566,10 +1086,9 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
         mark.hidden = !differs;
       };
       const control = segmented(VERDICTS, state.verdicts[i], (value) => { state.verdicts[i] = value; refresh(); changed(); });
-      item.append(el("div", { class: "verdicts review-only", hidden: "" }, mark, el("span", { class: "muted" }, "Your verdict:"), control));
+      item.append(el("div", { class: "verdicts review-only", hidden: "" }, mark, el("span", { class: "muted" }, `Your verdict on ${LETTERS[i] || i + 1}:`), control));
       refresh();
     });
-    card.querySelector(".options").classList.add("reviewing");
 
     const comment = el("textarea", { class: "comment review-control", placeholder: "Comment (optional)", "aria-label": `Comment on question ${question.id}` });
     comment.value = state.comment;
@@ -579,23 +1098,24 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     card.classList.toggle("skipped", state.skipped);
     skip.addEventListener("change", () => { state.skipped = skip.checked; card.classList.toggle("skipped", skip.checked); changed(); });
 
-    answer.append(el("div", { class: "review" },
+    answer.append(el("div", { class: "review review-only", hidden: "" },
       el("div", { class: "review-line" },
         el("h3", {}, "Felt difficulty"),
         segmented(FELT, state.felt, (value) => { state.felt = value; changed(); }, true)),
-      el("div", { class: "field" },
+      el("div", { style: "display:grid;gap:8px" },
         el("h3", {}, "Flaws"),
         tagButtons(QUESTION_TAGS, state.tags, (value, on) => { toggleTag(state.tags, value, on); changed(); })),
       comment,
       el("label", { class: "check" }, skip, "Do not count this question (not reviewed)")));
+    if (session.saved) card.querySelectorAll(".review-control").forEach((c) => { c.disabled = true; });
   }
 
   function updateProgress() {
-    if (!session) return;
+    if (!session || !session.review) return;
     const states = Object.values(session.review.questions);
     const counted = states.filter((s) => !s.skipped);
     const felt = counted.filter((s) => s.felt).length;
-    const byId = Object.fromEntries(session.result.quiz.questions.map((q) => [q.id, q]));
+    const byId = Object.fromEntries(questions().map((q) => [q.id, q]));
     let modified = 0;
     for (const [id, state] of Object.entries(session.review.questions)) {
       const claimed = claimedVerdicts(byId[id]);
@@ -603,11 +1123,11 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     }
     const flagged = counted.filter((s) => s.tags.length).length;
     const skipped = states.length - counted.length;
-    $("review-progress").textContent = `${felt} / ${counted.length} felt difficulties · ${modified} option${modified === 1 ? "" : "s"} changed · ${flagged} question${flagged === 1 ? "" : "s"} with a flaw${skipped ? ` · ${skipped} not counted` : ""}`;
+    $("review-progress").textContent = `${felt} / ${counted.length} felt difficulties · ${plural(modified, "option")} changed · ${plural(flagged, "question")} with a flaw${skipped ? ` · ${skipped} not counted` : ""}`;
   }
 
-  function renderReviewPanel(restored) {
-    $("review-restored").hidden = !restored;
+  function renderReviewPanel() {
+    $("review-restored").hidden = !session.restored;
     $("quiz-tags").replaceWith(Object.assign(
       tagButtons(QUIZ_TAGS, session.review.tags, (value, on) => { toggleTag(session.review.tags, value, on); changed(); }),
       { id: "quiz-tags" }));
@@ -616,16 +1136,23 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     $("repick-field").hidden = !needsFile;
     $("repick").value = "";
     if (needsFile) $("repick-help").textContent = `The file "${session.source.filename}" is not kept by the browser after a reload: choose it again to save it with the review.`;
-    $("review-status").textContent = "";
-    $("review-status").className = "";
-    document.querySelectorAll("#review-panel .review-control").forEach((c) => { c.disabled = false; });
-    $("review-save").textContent = "Save review";
+    if (!session.saved) {
+      $("review-status").textContent = "";
+      $("review-status").className = "";
+      document.querySelectorAll("#review-panel .review-control").forEach((c) => { c.disabled = false; });
+      $("review-save").textContent = "Save review";
+    } else {
+      document.querySelectorAll("#review-panel .review-control").forEach((c) => { c.disabled = true; });
+    }
+    $("review-key").hidden = Boolean($("api-key").value.trim());
     $("review-panel").hidden = false;
     updateProgress();
   }
 
+  $("review-key-input").addEventListener("input", () => { $("api-key").value = $("review-key-input").value; });
+
   $("quiz-comment").addEventListener("input", () => {
-    if (session) { session.review.comment = $("quiz-comment").value; saveDraft(); }
+    if (session && session.review) { session.review.comment = $("quiz-comment").value; saveDraft(); }
   });
 
   $("repick").addEventListener("change", async () => {
@@ -645,7 +1172,8 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     if (!session || !window.confirm("Discard this review? It will not be saved.")) return;
     clearDraft();
     session = null;
-    $("result").hidden = true;
+    $("top-note").textContent = "";
+    show("view-setup");
   });
 
   function submission() {
@@ -656,7 +1184,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       options: session.options,
       result: session.result,
       review: {
-        questions: session.result.quiz.questions.map((q) => {
+        questions: questions().map((q) => {
           const state = review.questions[q.id];
           return { question_id: q.id, skipped: state.skipped, verdicts: state.verdicts, felt_difficulty: state.felt, tags: state.tags, comment: state.comment.trim() };
         }),
@@ -670,7 +1198,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     const status = $("review-status");
     status.className = "";
     const key = $("api-key").value.trim();
-    if (!key) { status.textContent = "Enter the client API key to save."; return; }
+    if (!key) { $("review-key").hidden = false; status.textContent = "Enter the client key to save."; $("review-key-input").focus(); return; }
     if (session.source.kind === "file" && !session.file) { status.textContent = "Choose the file above again first."; return; }
     const form = new FormData();
     form.append("record", new Blob([JSON.stringify(submission())], { type: "application/json" }), "review.json");
@@ -689,7 +1217,7 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
       }
       session.saved = true;
       clearDraft();
-      document.querySelectorAll("#questions .review-control, #review-panel .review-control").forEach((c) => { c.disabled = true; });
+      document.querySelectorAll("#cards .review-control, #review-panel .review-control").forEach((c) => { c.disabled = true; });
       button.textContent = "Review saved";
       status.textContent = `Saved as ${payload.review_id}. The draft is cleared.`;
       status.className = "saved";
@@ -699,132 +1227,14 @@ textarea.comment { min-height: 2.6rem; font-size: 0.92rem; }
     }
   });
 
-  // ── Quiz ─────────────────────────────────────────────────────────────────────────────────
-
-  function renderQuestion(question, index) {
-    const isMultiple = question.type === "multiple";
-    const correct = new Set(question.correct_indices);
-    const optionItems = question.options.map((text, i) => {
-      const input = el("input", { type: isMultiple ? "checkbox" : "radio", name: question.id, value: String(i) });
-      const label = el("label", { class: "option" }, input, el("span", { class: "letter" }, LETTERS[i] || i + 1), el("span", {}, text));
-      return el("li", {}, label);
-    });
-    const verdict = el("p", { class: "verdict" });
-    const citations = (question.citations || []).map((citation) => el(
-      "div", {},
-      el("p", { class: "cite-meta" },
-        citation.timestamp ? `At ${citation.timestamp.replace(/\.\d+$/, "")}` : citation.chapter ? `Chapter "${citation.chapter}"` : citation.page ? `Page ${citation.page}` : "Quote",
-        `${citation.origin === "ocr" ? " (OCR)" : ""} · passage ${citation.passage_id} · supports ${citation.supports_options.map((i) => LETTERS[i] || i + 1).join(", ") || "—"}`,
-        ...(citation.url ? [" · ", el("a", { href: citation.url, target: "_blank", rel: "noopener noreferrer" }, "web page")] : [])),
-      el("blockquote", {}, citation.quote),
-    ));
-    const answer = el("div", { class: "answer", hidden: "" },
-      verdict,
-      el("p", {}, el("strong", {}, "Explanation: "), question.explanation),
-      ...citations);
-    const check = el("button", { type: "button", class: "secondary" }, "Check");
-    // In review mode the level stays hidden until the answer is shown, so that it does not
-    // colour the felt difficulty.
-    const level = el("span", { class: REVIEW ? "badge review-only" : "badge" }, DIFFICULTY[question.difficulty] || question.difficulty);
-    if (REVIEW) level.hidden = true;
-    const card = el("article", { class: "card question" },
-      el("div", { class: "q-head" },
-        el("span", { class: "q-num" }, `Question ${index + 1}`),
-        level,
-        el("span", { class: "badge" }, isMultiple ? "multiple answers" : "single answer")),
-      el("p", { class: "stem" }, question.stem),
-      el("ul", { class: "options" }, ...optionItems),
-      el("div", {}, check),
-      answer);
-    if (REVIEW && session) attachReview(question, card, optionItems, answer);
-
-    function reveal() {
-      const chosen = new Set();
-      card.querySelectorAll('.option input').forEach((input) => { if (input.checked) chosen.add(Number(input.value)); });
-      card.querySelectorAll(".option").forEach((label, i) => {
-        label.classList.toggle("correct", correct.has(i));
-        label.classList.toggle("wrong", chosen.has(i) && !correct.has(i));
-      });
-      const right = chosen.size === correct.size && [...chosen].every((i) => correct.has(i));
-      if (chosen.size === 0) { verdict.textContent = "Answer shown."; verdict.className = "verdict"; }
-      else if (right) { verdict.textContent = "Correct!"; verdict.className = "verdict ok"; }
-      else { verdict.textContent = "Not quite."; verdict.className = "verdict bad"; }
-      answer.hidden = false;
-      check.hidden = true;
-      card.querySelectorAll(".review-only").forEach((node) => { node.hidden = false; });
-    }
-    check.addEventListener("click", reveal);
-    card.reveal = reveal;
-    return card;
-  }
-
-  function renderResult(result, restored = false) {
-    renderSummary(result.report);
-    $("questions").replaceChildren(...result.quiz.questions.map(renderQuestion));
-    $("raw").textContent = JSON.stringify(result, null, 2);
-    $("result").hidden = false;
-    if (REVIEW && session) renderReviewPanel(restored);
-    else $("review-panel").hidden = true;
-  }
-
-  function revealAll() {
-    document.querySelectorAll("#questions .question").forEach((card) => card.reveal && card.reveal());
-  }
-  $("reveal-all").addEventListener("click", revealAll);
-
-  $("demo-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    $("error").hidden = true;
-    const key = $("api-key").value.trim();
-    if (!key) { showError("Missing API key", "Enter the client key given by the hash-key command."); return; }
-
-    let options;
-    let captured;
-    try { options = buildOptions(); captured = captureSource(); } catch (error) { showError("Invalid options", error.message); return; }
-    if (REVIEW && session && !session.saved && !window.confirm("The review in progress is not saved: a new quiz will replace it. Continue?")) return;
-    rememberKey(key);
-    $("result").hidden = true;
-
-    const button = $("submit");
-    const started = Date.now();
-    button.disabled = true;
-    $("status").hidden = false;
-    const tick = () => { $("status-text").textContent = `Generating… ${Math.round((Date.now() - started) / 1000)} s`; };
-    tick();
-    const timer = setInterval(tick, 1000);
-
-    try {
-      const response = await callApi(key, options, captured);
-      const payload = await response.json().catch(() => null);
-      if (!response.ok) {
-        const title = payload && payload.title ? `${response.status} · ${payload.title}` : `Error ${response.status}`;
-        const detail = payload ? [payload.detail, payload.code && `(code ${payload.code})`].filter(Boolean).join(" ") : "";
-        showError(title, detail);
-        return;
-      }
-      if (REVIEW) {
-        session = { result: payload, options, source: captured.source, file: captured.file, review: newReview(payload), saved: false };
-        if (captured.file) captured.source.sha256 = await sha256Hex(captured.file).catch(() => null);
-        saveDraft();
-      }
-      renderResult(payload);
-      $("result").scrollIntoView({ behavior: "smooth", block: "start" });
-    } catch (error) {
-      showError("Request failed", error.message || String(error));
-    } finally {
-      clearInterval(timer);
-      button.disabled = false;
-      $("status").hidden = true;
-    }
-  });
-
   if (REVIEW) {
     $("review-banner").hidden = false;
     const draft = loadDraft();
     if (draft && draft.result && draft.review && draft.source) {
-      session = { ...draft, file: null, saved: false };
-      renderResult(draft.result, true);
-      revealAll();
+      session = { ...draft, file: null, saved: false, restored: true };
+      startQuiz();
+      session.cards.forEach((card) => card.reveal());
+      showResults();
     }
   }
 })();

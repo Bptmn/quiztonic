@@ -119,6 +119,7 @@ quiztonic/
 │   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog)
 │   │   ├── demo.py               # test page GET /demo
 │   │   ├── static/demo.html      # the test page itself
+│   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
 │   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready

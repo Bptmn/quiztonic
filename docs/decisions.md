@@ -1542,3 +1542,25 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 
 - The audit of the generation rules found the form cues (length, stem echo, absolutes, balanced halves) and "plausible to a non-reader" covered, but nothing on the domain-knowledge share of guessable questions (about a third, [research/guessability.md](research/guessability.md) §3.4) or on distractors that general knowledge refutes.
 - D15 does not require questions unique to the document, so the rule stays a lever to measure, not a product change.
+
+#### C-63 — The test page: one card at a time, and typefaces served by the API
+
+*Decided 2026-12-09.*
+
+The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much as a test bench:
+
+- Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time with the cited passage under the answers once checked, then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
+- The look ("Carnet": light, flash cards, hard shadows) uses two typefaces under the SIL Open Font License, Bricolage Grotesque and Literata, kept in `api/static/fonts/` (latin subset, about 140 KB) and served by `GET /demo/fonts/{name}` from an allow-list, cached a week.
+- Review mode (C-49) keeps its data, draft and route; its controls appear on each card once checked, and the save button sits on the results page.
+
+**Alternatives set aside:**
+
+- Google Fonts or another CDN: a third party sees each visit, the page stops working offline, and a strict CSP would have to allow that host.
+- A front-end framework and a build step: a dependency chain and a build for one page, against D8's "core ready for a UI", not a UI project.
+- System fonts only: works, but the page is the portfolio's first impression.
+- The whole quiz on one page: long multi-answer questions and their quotes made it a wall of text; one card keeps the focus and the quote next to its answer.
+
+**Why:**
+
+- The API answers once, at the end, so the waiting screen shows time, not invented progress; its steps describe the work.
+- Same-origin fonts keep the page self-contained (`tests/api/test_demo.py`) and compatible with a `'self'`-only CSP.
