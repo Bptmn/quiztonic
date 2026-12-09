@@ -42,7 +42,7 @@ QUIZTONIC_CORS_ORIGINS=
 # LangSmith
 LANGSMITH_TRACING=false
 QUIZTONIC_TRACE_CONTENT=masked
-LANGSMITH_API_KEY=lsv2-SECRETMARKER
+LANGSMITH_API_KEY=SECRETMARKER
 """
 
 
@@ -116,7 +116,7 @@ def test_migrate_leaves_the_secrets_and_moves_the_settings(folder: Path) -> None
         "\n"
         "# LangSmith\n"
         "LANGSMITH_TRACING=false\n"
-        "LANGSMITH_API_KEY=lsv2-SECRETMARKER\n"
+        "LANGSMITH_API_KEY=SECRETMARKER\n"
     )
     toml = tomllib.loads((folder / "quiztonic.toml").read_text())
     assert toml == {
