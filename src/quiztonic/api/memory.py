@@ -7,14 +7,14 @@ one, so a client cannot learn which ids exist. Routes only translate HTTP; the s
 scope and retention (``storage/quizzes.py``).
 """
 
-from typing import Annotated, Any
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path, Query, Response
+from fastapi import APIRouter, Path, Query, Response
 from fastapi.exceptions import RequestValidationError
 
-from quiztonic.api.auth import require_api_key
+from quiztonic.api.auth import ApiKeyId
 from quiztonic.api.deps import StoreDep
-from quiztonic.api.schemas import Problem
+from quiztonic.api.schemas import problem_responses
 from quiztonic.domain.errors import QuizNotFound
 from quiztonic.domain.memory import (
     Attempt,
@@ -26,22 +26,21 @@ from quiztonic.domain.memory import (
 
 router = APIRouter(prefix="/quizzes", tags=["quiz memory"])
 
-ApiKeyId = Annotated[str, Depends(require_api_key)]
+# Every route lists the client key before the store: FastAPI resolves dependencies in that order,
+# so a request without a valid key gets its 401 before a 404 memory_disabled could tell it that the
+# server keeps no quizzes.
+
 QuizId = Annotated[str, Path(max_length=64, description="The id returned with the quiz.")]
-
-
-def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
-    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}
 
 
 _UNAUTHORIZED = {401: "Missing or invalid API key."}
 _OFF = "the server keeps no quizzes (memory_disabled)"
 _MISSING = f"No quiz with this id for this key (quiz_not_found), or {_OFF}."
-_LIST_PROBLEMS = _problems(
+_LIST_PROBLEMS = problem_responses(
     {**_UNAUTHORIZED, 404: f"Off: {_OFF}.", 422: "Invalid query parameters."}
 )
-_ONE_PROBLEMS = _problems({**_UNAUTHORIZED, 404: _MISSING})
-_ATTEMPT_PROBLEMS = _problems(
+_ONE_PROBLEMS = problem_responses({**_UNAUTHORIZED, 404: _MISSING})
+_ATTEMPT_PROBLEMS = problem_responses(
     {
         **_UNAUTHORIZED,
         404: _MISSING,

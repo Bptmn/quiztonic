@@ -1,6 +1,6 @@
 """Request and error DTOs of the public API (the success response is ``QuizResult``)."""
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -58,3 +58,8 @@ class Problem(BaseModel):
     detail: str
     instance: str
     code: str
+
+
+def problem_responses(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
+    """The ``responses`` of a route: each status code with its description and the Problem model."""
+    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}

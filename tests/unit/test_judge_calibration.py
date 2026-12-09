@@ -49,8 +49,9 @@ TEXT = "\n\n".join(
         "La photosynthèse a lieu dans les chloroplastes des feuilles. " * 12,
     ]
 )
-REFERENCE = Path("evals/datasets/bench-v1/components/verifier")
-RUNS = Path("evals/results/bench-v1/runs")
+ROOT = Path(__file__).resolve().parents[2]
+REFERENCE = ROOT / "evals/datasets/bench-v1/components/verifier"
+RUNS = ROOT / "evals/results/bench-v1/runs"
 
 
 def _document() -> Document:
@@ -363,6 +364,23 @@ async def test_run_budgeted_can_reserve_the_jobs_in_flight(reserve: bool, over_c
     )
     assert stopped
     assert (spend.total_usd > 4.0) is over_cap
+
+
+async def test_run_budgeted_stops_launching_jobs_after_a_failure() -> None:
+    spend = _Spend()
+    started: list[int] = []
+
+    async def job(index: int) -> None:
+        started.append(index)
+        if index == 1:
+            raise RuntimeError("provider down")
+        await asyncio.sleep(0.01)
+
+    with pytest.raises(RuntimeError, match="provider down"):
+        await run_budgeted(
+            20, job, tracker=cast("CostTracker", spend), budget_usd=100.0, concurrency=3
+        )
+    assert max(started) < 4  # nothing launched once the failure was seen
 
 
 async def test_judge_key_follows_the_prd_definition() -> None:

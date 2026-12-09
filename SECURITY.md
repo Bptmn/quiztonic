@@ -16,6 +16,7 @@ In scope:
 
 - the API and the `/demo` page (`src/quiztonic/api/`): authentication, request limits, error responses that could leak keys, document text or internal details;
 - reading of uploaded files and web pages (`src/quiztonic/ingestion/`): crafted files that crash the server, exhaust its memory or time, or escape the archive checks; addresses that reach private networks despite the SSRF checks ([ingestion](docs/ingestion.md#web-pages));
+- the quiz memory (`src/quiztonic/storage/`, `src/quiztonic/api/memory.py`): reaching the quizzes or scores of another client key, or more of a document being stored than the quotes of its questions;
 - secrets: anything that could expose `OPENROUTER_API_KEY`, client keys or LangSmith keys, in logs, traces or responses.
 
 Out of scope:

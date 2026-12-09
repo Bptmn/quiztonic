@@ -35,9 +35,9 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path.cwd()))
 
-from evals.replay import ingest_documents, run_budgeted
+from evals.replay import read_report, recorded_documents, run_budgeted
 from evals.runner import DATASETS_DIR, tracked
-from quiztonic.cli import _eval_settings
+from quiztonic.cli.measure.common import eval_settings
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.generation.assemble import MULTIPLE_SUFFIX
@@ -143,9 +143,13 @@ async def main_async(args: argparse.Namespace) -> None:
         for document in report["documents"]
         for question in document["questions"]
     ][: args.limit]
-    settings = _eval_settings()
-    documents = ingest_documents(
-        [d["id"] for d in report["documents"] if d["questions"]], "bench-v1", settings, DATASETS_DIR
+    settings = eval_settings()
+    documents = recorded_documents(
+        [read_report(args.run)],
+        [d["id"] for d in report["documents"] if d["questions"]],
+        "bench-v1",
+        settings,
+        DATASETS_DIR,
     )
     tracker = CostTracker()
     critiques: dict[int, dict[str, Any]] = {}

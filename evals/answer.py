@@ -23,8 +23,8 @@ from typing import Literal, cast, get_args
 from langchain_core.embeddings import Embeddings
 from pydantic import BaseModel, Field
 
-from evals.replay import _usd, read_reports, recorded_documents, run_budgeted
-from evals.report import SuiteReport, _pct, _table
+from evals.replay import read_reports, recorded_documents, run_budgeted, usd
+from evals.report import SuiteReport, md_table, pct
 from evals.runner import DATASETS_DIR, tracked
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
@@ -149,7 +149,7 @@ def shuffle_item(item: AnswerItem, item_index: int, *, seed: int) -> tuple[list[
     """Shuffle the options with ``random.Random(f"{seed}:{item_index}")`` and renumber the key."""
     order = list(range(len(item.options)))
     random.Random(f"{seed}:{item_index}").shuffle(order)  # noqa: S311 - not crypto
-    key = {old for old in item.correct_indices}
+    key = set(item.correct_indices)
     return [item.options[old] for old in order], [
         new for new, old in enumerate(order) if old in key
     ]
@@ -498,7 +498,7 @@ def answer_to_json(report: AnswerReport) -> str:
 
 
 def _acc(tally: Tally) -> str:
-    return "n/a" if tally.accuracy is None else _pct(tally.accuracy)
+    return "n/a" if tally.accuracy is None else pct(tally.accuracy)
 
 
 def _rows(groups: dict[str, Tally]) -> list[list[str]]:
@@ -520,8 +520,8 @@ def answer_to_markdown(report: AnswerReport) -> str:
         "- Conditions: " + ", ".join(f"`{c}`" for c in report.conditions),
         f"- Calls: {report.calls}",
         f"- Errors: {m.errors}",
-        f"- Total cost: {_usd(report.spent_usd)}",
-        f"- Cost per call: {_usd(cost)}",
+        f"- Total cost: {usd(report.spent_usd)}",
+        f"- Cost per call: {usd(cost)}",
         f"- Budget cap: {report.budget_usd:.4f} $ ("
         + ("reached, check stopped" if report.stopped_by_budget else "not reached")
         + ")",
@@ -535,20 +535,20 @@ def answer_to_markdown(report: AnswerReport) -> str:
             "model's general knowledge.",
             "",
             f"Overall accuracy: {_acc(m.options_only)} over {m.options_only.total} calls. "
-            f"Chance gives {_pct(CHANCE_SINGLE)} for a single-answer question "
+            f"Chance gives {pct(CHANCE_SINGLE)} for a single-answer question "
             "with four options.",
             "",
             "### By type",
             "",
-            *_table(header, _rows(m.by_type)),
+            *md_table(header, _rows(m.by_type)),
             "### By difficulty",
             "",
-            *_table(header, _rows(m.by_difficulty)),
+            *md_table(header, _rows(m.by_difficulty)),
             "### Single answer: is the correct answer the longest option?",
             "",
             "Ties count as `longest`.",
             "",
-            *_table(header, _rows(m.single_longest)),
+            *md_table(header, _rows(m.single_longest)),
         ]
     if "single_passage" in report.conditions:
         lines += [
@@ -590,7 +590,7 @@ def answer_to_markdown(report: AnswerReport) -> str:
             "",
             "### By difficulty",
             "",
-            *_table(header, _rows(m.retrieved_passage_by_difficulty)),
+            *md_table(header, _rows(m.retrieved_passage_by_difficulty)),
         ]
     if "cited_sentence" in report.conditions:
         lines += [
@@ -604,6 +604,6 @@ def answer_to_markdown(report: AnswerReport) -> str:
             "",
             "### By difficulty",
             "",
-            *_table(header, _rows(m.cited_sentence_by_difficulty)),
+            *md_table(header, _rows(m.cited_sentence_by_difficulty)),
         ]
     return "\n".join(lines)

@@ -18,7 +18,7 @@ from typing import Literal
 from quiztonic.config import Limits
 from quiztonic.domain.errors import UnsupportedMediaType
 from quiztonic.domain.sources import TextSource
-from quiztonic.ingestion.ooxml import UnreadPackage, package_format
+from quiztonic.ingestion.package import UnreadPackage, package_format
 from quiztonic.ingestion.segment import has_atx_heading
 
 FileFormat = Literal[

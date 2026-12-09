@@ -23,7 +23,7 @@ import evals.replay as replay_module
 import quiztonic.cli as cli_module
 import quiztonic.observability.logging as logging_module
 import quiztonic.wiring as wiring_module
-from evals.runner import _Evaluator, load_manifest
+from evals.runner import Evaluator, load_manifest
 from quiztonic.config import Settings
 from tests.support.cli import patch_measure_settings
 from tests.support.graph import always_pass
@@ -150,7 +150,7 @@ async def test_quality_run_trace_is_one_per_document_with_its_quiz_and_judge(
     manifest.write_text(yaml.safe_dump([*entries, {**entries[0], "id": "course-bis"}]))
     judge = TracedModel("test/judge", always_pass, "judge")
 
-    evaluate = _Evaluator(
+    evaluate = Evaluator(
         service=build_service(settings, traced=True),
         judge=judge,
         settings=settings,

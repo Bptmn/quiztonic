@@ -27,6 +27,8 @@ FONTS = frozenset({"bricolage-grotesque.woff2", "literata.woff2", "literata-ital
 _FONT_CACHE = "public, max-age=604800"
 # Build assets carry a content hash in their name: a new build gets new names.
 _ASSET_CACHE = "public, max-age=31536000, immutable"
+# Browsers must use the declared type, never guess one from the content.
+_NOSNIFF = {"X-Content-Type-Options": "nosniff"}
 _ASSET_TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 # The app's screens that have an address (web/src/lib/router.ts).
 PAGE_PATHS = ("/demo", "/demo/play", "/demo/results", "/demo/quizzes", "/demo/quizzes/{quiz_id}")
@@ -73,7 +75,10 @@ async def demo(settings: SettingsDep) -> HTMLResponse:
     page = _page()
     if settings.demo.review_dir is not None:
         page = page.replace("<body>", '<body data-review-mode="on">', 1)
-    return HTMLResponse(page, headers={"Content-Security-Policy": CSP, "Cache-Control": "no-cache"})
+    return HTMLResponse(
+        page,
+        headers={"Content-Security-Policy": CSP, "Cache-Control": "no-cache", **_NOSNIFF},
+    )
 
 
 for _path in PAGE_PATHS:
@@ -86,11 +91,15 @@ async def asset(name: str) -> Response:
     if content is None:
         raise HTTPException(status_code=404)  # the usual not_found problem
     media_type = _ASSET_TYPES[name[name.rindex(".") :]]
-    return Response(content, media_type=media_type, headers={"Cache-Control": _ASSET_CACHE})
+    return Response(
+        content, media_type=media_type, headers={"Cache-Control": _ASSET_CACHE, **_NOSNIFF}
+    )
 
 
 @router.get("/demo/fonts/{name}")
 async def font(name: str) -> Response:
     if name not in FONTS:
         raise HTTPException(status_code=404)  # the usual not_found problem
-    return Response(_font(name), media_type="font/woff2", headers={"Cache-Control": _FONT_CACHE})
+    return Response(
+        _font(name), media_type="font/woff2", headers={"Cache-Control": _FONT_CACHE, **_NOSNIFF}
+    )

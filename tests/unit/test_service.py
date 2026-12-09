@@ -311,7 +311,9 @@ class CutShortGenerator(ScriptedStructuredModel):
     ) -> T:
         hang = slot_number(tags) == 1 and not self._hung
         self._hung = self._hung or hang
-        async with asyncio.timeout(timeout_s):
+        # Only the hanging call is cut short: a normal call under a 0.05 s limit would fail too on
+        # a slow runner, and the test would count two timeouts.
+        async with asyncio.timeout(timeout_s if hang else None):
             await _MeteredChat(delay_s=10.0 if hang else 0.0).ainvoke(
                 "question", config={"tags": list(tags)}
             )
@@ -319,7 +321,7 @@ class CutShortGenerator(ScriptedStructuredModel):
 
 
 async def test_a_call_cut_short_in_the_graph_flags_the_quiz_cost(settings: Settings) -> None:
-    # Review line 109: the cut call reaches the report, through the graph's own callbacks.
+    # The cut call reaches the report, through the graph's own callbacks.
     settings = settings.model_copy(
         update={"generation": settings.generation.model_copy(update={"llm_timeout_s": 0.05})}
     )

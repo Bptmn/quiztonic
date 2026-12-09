@@ -6,7 +6,7 @@ How a candidate question is checked before delivery: the deterministic prechecks
 
 ## Deterministic prechecks
 
-`checks.py`, then `nodes.run_prechecks` for `hard_grid`. Run before any call to the verifier, in the order of the table. The first failure produces a rejection reason, recorded in the trace:
+`checks.py` (inverted stems in `stems.py`), then `nodes.run_prechecks` for `hard_grid`. Run before any call to the verifier, in the order of the table. The first failure produces a rejection reason, recorded in the trace:
 
 | Check | Rejection reason |
 |---|---|

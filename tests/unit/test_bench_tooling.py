@@ -443,6 +443,23 @@ def test_history_and_reference(bench: Benchmark, tmp_path: Path) -> None:
         mark_reference(bench, "missing", results)
 
 
+def test_a_run_recorded_twice_appears_once(bench: Benchmark, tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    row = _history(bench_run([bench_doc(d, delivery=1.0) for d in DOCS]))
+    append_history(bench, row, results)
+    mark_reference(bench, row["run"], results)
+    append_history(bench, row, results)  # e.g. a second branch bringing the same run
+    rows = read_history(bench, results)
+    assert [r["run"] for r in rows] == [row["run"]]
+    assert rows[0]["reference"] is True
+
+
+def test_the_committed_history_lists_each_run_once() -> None:
+    path = Path(__file__).resolve().parents[2] / "evals" / "results" / "bench-v1" / "history.jsonl"
+    runs = [json.loads(line)["run"] for line in path.read_text(encoding="utf-8").splitlines()]
+    assert len(runs) == len(set(runs)), "a run is listed twice: rewrite it with append_history"
+
+
 def test_estimate_uses_the_last_run_of_the_same_configuration(
     bench: Benchmark, tmp_path: Path
 ) -> None:
@@ -527,7 +544,7 @@ def _annotation_run() -> BenchRun:
 
 
 def test_select_items_balances_verdicts_and_hides_the_key() -> None:
-    items = select_items({"r1": _annotation_run()}, {d: "dev" for d in DOCS}, count=10, seed=0)
+    items = select_items({"r1": _annotation_run()}, dict.fromkeys(DOCS, "dev"), count=10, seed=0)
     assert len(items) == 10
     assert min(i.item for i in items) == "v1-0001"
     rejected = [i for i in items if not i.accepted]
@@ -544,14 +561,14 @@ def test_select_items_balances_verdicts_and_hides_the_key() -> None:
 def test_select_items_draws_a_subset_with_its_own_ids() -> None:
     items = select_items(
         {"r1": _annotation_run()},
-        {d: "dev" for d in DOCS},
+        dict.fromkeys(DOCS, "dev"),
         count=6,
         seed=0,
         documents={"a", "b"},
         prefix="v1-h",
     )
     assert {i.document for i in items} == {"a", "b"}
-    assert sorted(i.item for i in items)[0] == "v1-h-0001"
+    assert min(i.item for i in items) == "v1-h-0001"
 
 
 def test_selection_gives_the_rest_to_one_subset(tmp_path: Path) -> None:
@@ -581,7 +598,7 @@ def test_items_carry_the_verifier_detail_of_a_key_rejection() -> None:
     run.report.documents[1].slots[0].history[0].failures = [
         {"code": "key_exact", "detail": "verifier disagrees on options [0, 1]"}
     ]
-    items = select_items({"r1": run}, {d: "dev" for d in DOCS}, count=20, seed=0)
+    items = select_items({"r1": run}, dict.fromkeys(DOCS, "dev"), count=20, seed=0)
     by_doc = {i.document: i for i in items if not i.accepted and "key_exact" in i.codes}
     assert by_doc["a"].undetermined == [0] and by_doc["a"].disputed == []
     assert by_doc["a"].rule_b_case()

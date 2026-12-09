@@ -132,6 +132,8 @@ async def run_annotation(
             except (ModelOutputError, TimeoutError, QuizTonicError) as exc:
                 failed[document] = type(exc).__name__
                 return
+        else:  # every attempt ends in break or return; this keeps `answer` defined for mypy
+            return
         found = check_annotation(chosen, answer)
         if found is None:
             failed[document] = "items_mismatch"

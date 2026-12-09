@@ -363,11 +363,10 @@ def _photo(image: Image.Image, seed: int) -> Image.Image:
     light = Image.linear_gradient("L").rotate(35, expand=False).resize(warped.size)
     shaded = Image.blend(warped, Image.eval(light, lambda v: 60 + v // 2), 0.25)
     shaded = shaded.filter(ImageFilter.GaussianBlur(0.8))
-    sepia = Image.merge(
+    return Image.merge(
         "RGB",
         [shaded.point(lambda v: min(255, v + 12)), shaded, shaded.point(lambda v: int(v * 0.9))],
     )
-    return sepia
 
 
 def pdf_scan(entry: Entry) -> Output:

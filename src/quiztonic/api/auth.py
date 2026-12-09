@@ -80,6 +80,11 @@ async def require_api_key(
     raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Bearer"})
 
 
+# The key id of the request's valid bearer key (`session` for a browser session): the dependency
+# every protected route takes.
+ApiKeyId = Annotated[str, Depends(require_api_key)]
+
+
 def _header(scope: Scope, name: bytes) -> str | None:
     value = next((v for k, v in scope["headers"] if k == name), None)
     return value.decode("latin-1") if value is not None else None

@@ -36,7 +36,7 @@ from evals.replay import (
     read_reports,
     recorded_documents,
 )
-from evals.report import _pct, _table
+from evals.report import md_table, pct
 from evals.runner import DATASETS_DIR, tracked
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
@@ -510,7 +510,7 @@ def write_retrieval_reports(report: RetrievalReport, out_dir: Path) -> None:
 
 
 def _rate(value: float | None) -> str:
-    return "n/a" if value is None else _pct(value)
+    return "n/a" if value is None else pct(value)
 
 
 def _num(value: float | None, digits: int = 1) -> str:
@@ -518,7 +518,7 @@ def _num(value: float | None, digits: int = 1) -> str:
 
 
 def _recall_table(rows: Sequence[RecallRow], first: str) -> list[str]:
-    return _table(
+    return md_table(
         [
             first,
             "Method",
@@ -567,7 +567,7 @@ def retrieval_to_markdown(report: RetrievalReport) -> str:
         "",
         "## Documents",
         "",
-        *_table(
+        *md_table(
             ["Document", "Passages", "Characters", "Questions"],
             [
                 [f"`{d}`", str(v["passages"]), str(v["chars"]), str(v["questions"])]
@@ -601,7 +601,7 @@ def retrieval_to_markdown(report: RetrievalReport) -> str:
             "passages: share present in the top k passages (lower bound: a neighbouring "
             "passage can hold the same fact).",
             "",
-            *_table(
+            *md_table(
                 [
                     "Method",
                     "k",
