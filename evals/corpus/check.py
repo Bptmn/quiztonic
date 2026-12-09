@@ -239,7 +239,7 @@ def _expected_today(entry: Entry) -> str:
     if today.result == "rejected":
         return f"{today.http} {today.code}"
     if today.result == "accepted":
-        extra = [w for w in today.warnings] + (
+        extra = list(today.warnings) + (
             [f"skipped {_pages(today.skipped_pages)}"] if today.skipped_pages else []
         )
         return "accepted" + (f" ({', '.join(extra)})" if extra else "")

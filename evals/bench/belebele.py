@@ -35,12 +35,12 @@ from evals.replay import (
     VERIFIER_CODES,
     ReplayItem,
     ReplayOutcome,
-    _percentile,
+    percentile,
     plant_defects,
     replay_item,
     run_budgeted,
 )
-from evals.report import _table
+from evals.report import md_table
 from evals.runner import tracked
 from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document
@@ -397,8 +397,8 @@ async def run_belebele(
         input_tokens_per_call=usage.input_tokens / calls if usage and calls else None,
         output_tokens_per_call=usage.output_tokens / calls if usage and calls else None,
         timeout_s=timeout_s,
-        latency_p50_s=_percentile(latencies, 50),
-        latency_p95_s=_percentile(latencies, 95),
+        latency_p50_s=percentile(latencies, 50),
+        latency_p95_s=percentile(latencies, 95),
         counts=group_counts(launched_items, renumbered, inverted),
         outcomes=renumbered,
     )
@@ -534,7 +534,7 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
         "## Clean questions: is the right key confirmed?",
         "",
     ]
-    lines += _table(
+    lines += md_table(
         [
             "Questions",
             "Judged",
@@ -548,7 +548,7 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
         _clean_rows(clean),
     )
     lines += ["## Wrong key planted: is it detected?", ""]
-    lines += _table(
+    lines += md_table(
         [
             "Questions",
             "Judged",
@@ -570,7 +570,7 @@ def to_markdown(report: BelebeleReport, *, total: int) -> str:
         " Belebele and QuizTonic's guidelines, not a verifier error.",
         "",
     ]
-    lines += _table(
+    lines += md_table(
         ["Criterion", "Failures"],
         [
             [_CODE_LABELS[code], share(both.codes.get(code, 0), both.judged)]

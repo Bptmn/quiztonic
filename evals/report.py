@@ -355,11 +355,13 @@ def build_report(
     )
 
 
-def _pct(value: float) -> str:
+def pct(value: float) -> str:
+    """A share as a percentage with one decimal, the format of every measurement report."""
     return f"{value * 100:.1f}%"
 
 
-def _table(header: list[str], rows: list[list[str]]) -> list[str]:
+def md_table(header: list[str], rows: list[list[str]]) -> list[str]:
+    """The lines of a Markdown table, then a blank line; shared by every report writer."""
     lines = ["| " + " | ".join(header) + " |", "|" + "|".join(["---"] * len(header)) + "|"]
     lines.extend("| " + " | ".join(row) + " |" for row in rows)
     return [*lines, ""]
@@ -377,10 +379,10 @@ def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list
     if not single:
         return [*lines, "No single-answer question.", ""]
     positions = Counter(correct for _, correct in single)
-    lines += _table(
+    lines += md_table(
         ["Position", "Questions", "Share"],
         [
-            [chr(ord("A") + i), str(positions[i]), _pct(positions[i] / len(single))]
+            [chr(ord("A") + i), str(positions[i]), pct(positions[i] / len(single))]
             for i in range(max(4, max(positions) + 1))
         ],
     )
@@ -389,7 +391,7 @@ def _single_answer_position_section(documents: Sequence[DocumentReport]) -> list
     )
     lines += [
         f"Correct answer is the longest: {longest} / {len(single)} "
-        f"({_pct(longest / len(single))}), ties included.",
+        f"({pct(longest / len(single))}), ties included.",
         "",
     ]
     return lines
@@ -405,7 +407,7 @@ def _cache_rows(report: SuiteReport) -> list[list[str]]:
         ["Actual spend of this run", f"{report.spent_usd:.4f} $"],
         [
             "Model calls replayed from the cache",
-            f"{cache.hits} / {cache.calls}" + (f" ({_pct(rate)})" if rate is not None else ""),
+            f"{cache.hits} / {cache.calls}" + (f" ({pct(rate)})" if rate is not None else ""),
         ],
     ]
 
@@ -440,16 +442,16 @@ def to_markdown(report: SuiteReport) -> str:
         "## Summary",
         "",
     ]
-    lines += _table(
+    lines += md_table(
         ["Indicator", "Value"],
         [
             ["Delivered / requested questions", f"{totals.delivered} / {totals.requested}"],
-            ["Delivery rate (overall)", _pct(totals.delivery_rate)],
-            ["Valid citations (mean)", _pct(avg.get("citations_valid", 0.0))],
-            ["Coverage (mean)", _pct(avg.get("coverage", 0.0))],
+            ["Delivery rate (overall)", pct(totals.delivery_rate)],
+            ["Valid citations (mean)", pct(avg.get("citations_valid", 0.0))],
+            ["Coverage (mean)", pct(avg.get("coverage", 0.0))],
             [
                 "First-attempt rejection rate (mean)",
-                _pct(avg.get("first_pass_rejection_rate", 0.0)),
+                pct(avg.get("first_pass_rejection_rate", 0.0)),
             ],
             [
                 "Attempts / regenerations / replacements",
@@ -494,15 +496,15 @@ def to_markdown(report: SuiteReport) -> str:
                 f"{d.delivered} / {d.requested}",
                 str(d.attempts),
                 str(d.first_pass_rejections),
-                _pct(m["citations_valid"]) if "citations_valid" in m else "-",
-                _pct(m["coverage"]) if "coverage" in m else "-",
+                pct(m["citations_valid"]) if "citations_valid" in m else "-",
+                pct(m["coverage"]) if "coverage" in m else "-",
                 f"{sum(d.cost_by_task.values()):.4f} $",
                 f"{d.latency_s:.1f} s",
                 d.partial_reason or "-",
                 d.error or "-",
             ]
         )
-    lines += _table(
+    lines += md_table(
         [
             "Document",
             "Language",
@@ -522,7 +524,7 @@ def to_markdown(report: SuiteReport) -> str:
     lines += ["## Rejections by reason", ""]
     reasons = sorted(totals.rejections, key=lambda r: (-totals.rejections[r], r))
     if reasons:
-        lines += _table(
+        lines += md_table(
             ["Reason", "Total", *[d.id for d in report.documents]],
             [
                 [
@@ -538,10 +540,10 @@ def to_markdown(report: SuiteReport) -> str:
 
     lines += ["## First-attempt rejection by difficulty", ""]
     if totals.first_pass_by_difficulty:
-        lines += _table(
+        lines += md_table(
             ["Difficulty", "Initial slots", "Rejected", "Rate"],
             [
-                [d, str(c["slots"]), str(c["rejected"]), _pct(c["rejected"] / c["slots"])]
+                [d, str(c["slots"]), str(c["rejected"]), pct(c["rejected"] / c["slots"])]
                 for d, c in totals.first_pass_by_difficulty.items()
             ],
         )
@@ -552,7 +554,7 @@ def to_markdown(report: SuiteReport) -> str:
     by_difficulty = totals.rejections_by_difficulty
     codes = sorted({code for counts in by_difficulty.values() for code in counts})
     if codes:
-        lines += _table(
+        lines += md_table(
             ["Reason", *by_difficulty, "Total"],
             [
                 [
@@ -575,14 +577,14 @@ def to_markdown(report: SuiteReport) -> str:
             "and is less so (docs/research/quality-phase.md §2.3).",
             "",
         ]
-        lines += _table(
+        lines += md_table(
             ["Difficulty", "Questions", "Anchored", "Fully anchored"],
             [
                 [
                     d,
                     str(c["questions"]),
-                    f"{c['anchored']} ({_pct(c['anchored'] / c['questions'])})",
-                    f"{c['fully_anchored']} ({_pct(c['fully_anchored'] / c['questions'])})",
+                    f"{c['anchored']} ({pct(c['anchored'] / c['questions'])})",
+                    f"{c['fully_anchored']} ({pct(c['fully_anchored'] / c['questions'])})",
                 ]
                 for d, c in totals.anchoring_by_difficulty.items()
             ],
@@ -605,13 +607,13 @@ def to_markdown(report: SuiteReport) -> str:
             "",
         ]
     elif report.judge_averages:
-        lines += _table(
+        lines += md_table(
             ["Criterion", "Overall", *[d.id for d in report.documents]],
             [
                 [
                     c,
-                    _pct(report.judge_averages[c]),
-                    *[_pct(d.judge[c]) if c in d.judge else "-" for d in report.documents],
+                    pct(report.judge_averages[c]),
+                    *[pct(d.judge[c]) if c in d.judge else "-" for d in report.documents],
                 ]
                 for c in CRITERIA
             ],
@@ -626,13 +628,13 @@ def to_markdown(report: SuiteReport) -> str:
         lines += ["No judged question.", ""]
 
     lines += ["## Cost by task (generation)", ""]
-    lines += _table(
+    lines += md_table(
         ["Task", "Cost"],
         [[t, f"{c:.4f} $"] for t, c in totals.cost_by_task.items()],
     )
 
     lines += ["## Tokens by task", ""]
-    lines += _table(
+    lines += md_table(
         ["Task", "Input", "Output", "Calls", "Cost"],
         [
             [
@@ -663,9 +665,9 @@ def _level_features_section(totals: Totals) -> list[str]:
     ]
 
     def share(count: int, total: int) -> str:
-        return f"{count} ({_pct(count / total)})" if total else "n/a"
+        return f"{count} ({pct(count / total)})" if total else "n/a"
 
-    return lines + _table(
+    return lines + md_table(
         ["Difficulty", "Questions", "One passage", "Two or more distinct passages", "Paraphrased"],
         [
             [

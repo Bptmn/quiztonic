@@ -282,7 +282,7 @@ def _pdf(pages: list[PdfPage], ocr: OcrTranscripts | None = None):
         ([PdfPage(text="mot " * 62_500)] * 20, None, "more than 4000000 characters before"),
         (
             [PdfPage(text=None, skip_reason="image")] * 30,
-            OcrTranscripts(texts={n: "ﷺ" * 10_000 for n in range(1, 31)}),
+            OcrTranscripts(texts=dict.fromkeys(range(1, 31), "ﷺ" * 10000)),
             "compatibility characters",
         ),
     ],

@@ -438,7 +438,7 @@ def test_bench_run_spends_only_what_the_cache_did_not_replay(settings: Settings)
 async def test_evaluator_records_cache_usage_per_document(
     settings: Settings, tmp_path: Path, open_cache: OpenCache
 ) -> None:
-    from evals.runner import _Evaluator, load_manifest
+    from evals.runner import Evaluator, load_manifest
     from tests.support.service import CostedEmbeddings, build_service
 
     datasets = tmp_path / "datasets"
@@ -449,7 +449,7 @@ async def test_evaluator_records_cache_usage_per_document(
         "  source_url: null\n  options: {count: 2, seed: 3}\n",
         encoding="utf-8",
     )
-    evaluate = _Evaluator(
+    evaluate = Evaluator(
         service=build_service(settings),
         judge=None,
         settings=settings,

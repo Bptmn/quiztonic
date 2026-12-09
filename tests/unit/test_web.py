@@ -317,7 +317,7 @@ def raw_deflate(data: bytes) -> bytes:
     [
         ("gzip", gzip.compress),
         ("deflate", zlib.compress),
-        ("deflate", lambda data: raw_deflate(data)),
+        ("deflate", raw_deflate),
     ],
     ids=["gzip", "deflate-zlib", "deflate-raw"],
 )

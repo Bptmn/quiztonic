@@ -31,6 +31,17 @@ for name in [name for name in os.environ if name.startswith(("QUIZTONIC_", "OPEN
 
 
 @pytest.fixture(autouse=True)
+def _private_quiz_memory(
+    tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Point every Settings built by a test at a quiz memory of its own: the default,
+    ``data/quiztonic.sqlite`` in the working directory, is the developer's real memory, which a
+    test that runs the app's startup would otherwise create, migrate and purge."""
+    path = tmp_path_factory.mktemp("memory") / "quiztonic.sqlite"
+    monkeypatch.setenv("QUIZTONIC_MEMORY__PATH", str(path))
+
+
+@pytest.fixture(autouse=True)
 def _restore_structlog() -> Iterator[None]:
     """Put back structlog's global configuration after each test: ``configure_logging`` (called
     by tests and by every ``create_app``) binds it to that test's captured stdout."""

@@ -66,7 +66,7 @@ class RecordingPlainClient(_Recording, langsmith.Client):
 def default_client(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """A fresh process: no default LangSmith client yet, restored afterwards."""
     monkeypatch.setattr(run_trees, "_CLIENT", None)
-    yield
+    return
 
 
 def _settings(settings: Settings, content: str) -> Settings:

@@ -44,12 +44,12 @@ from evals.bench.annotate import Item, items_from_jsonl
 from evals.judge import judge_candidate
 from evals.replay import (
     ReplayItem,
-    _percentile,
-    _question_to_candidate,
+    percentile,
     plant_defects,
+    question_to_candidate,
     run_budgeted,
 )
-from evals.report import SuiteReport, _table
+from evals.report import SuiteReport, md_table
 from evals.runner import tracked
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
@@ -222,7 +222,7 @@ def replay_of(item: Item, report: SuiteReport) -> ReplayItem:
         question = next((q for q in document.questions if q["id"] == item.slot), None)
         if question is None:
             raise ValueError(f"{item.item}: no delivered question {item.slot!r}")
-        candidate = _question_to_candidate(question)
+        candidate = question_to_candidate(question)
         if question["type"] == "multiple":
             suffix = MULTIPLE_SUFFIX.get(cast("Literal['fr', 'en']", document.language), "")
             candidate = candidate.model_copy(update={"stem": candidate.stem.removesuffix(suffix)})
@@ -532,8 +532,8 @@ def build_report(
         cost_per_call_usd=usage.cost_usd / calls if usage and calls else None,
         input_tokens_per_call=usage.input_tokens / calls if usage and calls else None,
         output_tokens_per_call=usage.output_tokens / calls if usage and calls else None,
-        latency_p50_s=_percentile(latencies, 50),
-        latency_p95_s=_percentile(latencies, 95),
+        latency_p50_s=percentile(latencies, 50),
+        latency_p95_s=percentile(latencies, 95),
         items=list(items),
         outcomes=list(outcomes),
     )
@@ -617,13 +617,13 @@ def to_markdown(report: CalibrationReport) -> str:
                     _rate(r.specificity, r.specificity_interval, r.passed, r.negatives),
                 ]
             )
-    lines += _table(["Criterion", "Items", "Sensitivity", "Specificity"], rows)
+    lines += md_table(["Criterion", "Items", "Sensitivity", "Specificity"], rows)
     lines += ["", "## Flagged defects, by origin", ""]
     rows = []
     for criterion in SCORED:
         for kind, (n, caught) in sorted(detection_by_kind(items, outcomes, criterion).items()):
             rows.append([_CRITERION_NAMES[criterion], _KIND_NAMES[kind], f"{caught}/{n}"])
-    lines += _table(["Criterion", "Origin", "Flagged"], rows)
+    lines += md_table(["Criterion", "Origin", "Flagged"], rows)
     lines += ["", "## Options: judge status against the reference label", ""]
     for stratum in STRATA:
         agreement = option_agreement(items, outcomes, stratum=stratum)
@@ -637,7 +637,7 @@ def to_markdown(report: CalibrationReport) -> str:
         [label, *(str(agreement.confusion.get(label, {}).get(s, 0)) for s in labels)]
         for label in labels
     ]
-    lines += ["", *_table(["Reference \\ judge", *labels], confusion)]
+    lines += ["", *md_table(["Reference \\ judge", *labels], confusion)]
     lines += [
         "",
         "## Pedagogical criteria (no reference)",
@@ -646,7 +646,7 @@ def to_markdown(report: CalibrationReport) -> str:
         "specificity is possible without labels.",
         "",
     ]
-    lines += _table(
+    lines += md_table(
         ["Criterion", "Passed"],
         [[c, f"{p}/{n}"] for c, (n, p) in pedagogical_rates(items, outcomes).items()],
     )
@@ -660,5 +660,5 @@ def to_markdown(report: CalibrationReport) -> str:
     ]
     if disputed:
         lines += ["", "## Sound items whose key the judge disputes (strict rule)", ""]
-        lines += _table(["Item", "Confidence", "Judge statuses", "Reference"], disputed)
+        lines += md_table(["Item", "Confidence", "Judge statuses", "Reference"], disputed)
     return "\n".join(lines) + "\n"
