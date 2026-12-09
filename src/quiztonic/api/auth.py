@@ -1,5 +1,8 @@
 """Client authentication (docs/api.md#authentication): an API key, or a browser session.
 
+On a demo instance (C-72, ``api/demo.py``) every request passes as the ``demo`` key id, and
+the gate answers 403 ``demo_read_only`` to any POST but an attempt, before the body is read.
+
 A request is authenticated by a bearer key whose SHA-256 is configured, or, when the instance has
 a password, by a valid session cookie (``api/session.py``, C-69). Two layers check the same
 thing. ``ApiKeyGateMiddleware`` answers before the app reads the request body: FastAPI parses a
@@ -27,12 +30,13 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.security.utils import get_authorization_scheme_param
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from quiztonic.api.demo import DEMO_KEY_ID, READ_ONLY_DETAIL
 from quiztonic.api.deps import SettingsDep
-from quiztonic.api.limits import route_path
+from quiztonic.api.limits import ATTEMPT_SUFFIX, route_path
 from quiztonic.api.problems import problem_response, unauthorized
 from quiztonic.config import Settings
 from quiztonic.domain.api_keys import verify_api_key
-from quiztonic.domain.errors import CrossOrigin
+from quiztonic.domain.errors import CrossOrigin, DemoReadOnly
 from quiztonic.domain.sessions import SESSION_KEY_ID, SessionKeys, session_valid
 
 SESSION_COOKIE = "quiztonic_session"
@@ -68,7 +72,10 @@ async def require_api_key(
 ) -> str:
     """The key id of a valid bearer key, or ``session`` for a valid session cookie; else a 401.
 
-    A change authenticated by the cookie alone must come from this server's page (403)."""
+    A change authenticated by the cookie alone must come from this server's page (403). On a
+    demo instance, anyone passes as ``demo``."""
+    if settings.demo:
+        return DEMO_KEY_ID
     if credentials is not None:
         matched = verify_api_key(credentials.credentials, settings.api_key_hashes)
         if matched is not None:
@@ -133,6 +140,14 @@ class ApiKeyGateMiddleware:
             return
         settings: Settings = scope["app"].state.settings
         request_id = str(scope.get("state", {}).get("request_id", "req_unknown"))
+        if settings.demo:
+            # A visitor may retake a quiz; generating one would cost money (C-72).
+            if route_path(scope).endswith(ATTEMPT_SUFFIX):
+                await self.app(scope, receive, send)
+                return
+            response = problem_response(403, DemoReadOnly.code, READ_ONLY_DETAIL, request_id)
+            await response(scope, receive, send)
+            return
         key = _bearer_key(scope)
         if key is not None:
             if verify_api_key(key, settings.api_key_hashes) is not None:

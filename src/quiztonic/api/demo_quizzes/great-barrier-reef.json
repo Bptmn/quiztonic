@@ -1,0 +1,461 @@
+{
+ "title": "The Great Barrier Reef",
+ "source_kind": "url",
+ "source": {
+  "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "site": "en.wikipedia.org",
+  "revision": 1387887823,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "en",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Why did the reef's coral birth rate drop sharply in 2018, and what does that imply for how repeated bleaching affects the reef's future coral supply?",
+     "options": [
+      "Runoff of humanmade pollutants kills many mature breeding corals, which lowers later birth rates, and this is the reef's greatest threat.",
+      "Heat-driven bleaching kills many mature breeding corals, which lowers later birth rates, and recurring bleaching may repeat this before regrowth matures.",
+      "Fishing and tourism inside the marine park kill many mature breeding corals, which lowers later birth rates, and this is the reef's greatest threat.",
+      "Low coral birth rates come first and cause the mass death of mature breeding corals in bleaching events, so births drive the bleaching."
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Bleaching in 2016–17 killed many mature breeding corals, which led to low coral birth rates, and the percentage of baby corals born fell sharply in 2018. Bleaching is expected to recur annually, so the same loss of breeders could repeat before regrowth matures. The other options reverse the order of cause and effect, or name threats that the Marine Park Authority does not consider the greatest, which it identifies as climate change.",
+     "citations": [
+      {
+       "passage_id": "p-0005",
+       "page": null,
+       "char_start": 3496,
+       "char_end": 3605,
+       "quote": "Many of the mature breeding adults died in the bleaching events of 2016–17, leading to low coral birth rates.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16039,
+       "char_end": 16220,
+       "quote": "Mass coral bleaching events due to marine heatwaves occurred in the summers of 1998, 2002, 2006, 2016, 2017 and 2020, and coral bleaching is expected to become an annual occurrence.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 15861,
+       "char_end": 16038,
+       "quote": "The Great Barrier Reef Marine Park Authority considers the greatest threat to the Great Barrier Reef to be climate change, causing ocean warming which increases coral bleaching.",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Who named the Great Barrier Reef?",
+     "options": [
+      "James Cook, after he first sailed past the reef in 1770",
+      "The Aboriginal Australian and Torres Strait Islander peoples, who had long used the reef",
+      "Matthew Flinders, after his detailed mapping of the reef in 1802",
+      "The Great Barrier Reef Marine Park Authority, when it began managing the reef"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The passage states that Matthew Flinders named the Great Barrier Reef after his more detailed mapping of it in 1802. Cook was the first European to discover the reef, but he did not name it.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "page": null,
+       "char_start": 4936,
+       "char_end": 5040,
+       "quote": "It was Matthew Flinders who named the Great Barrier Reef, after his more detailed mapping of it in 1802.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Which reef shape dominates the central part of the Great Barrier Reef?",
+     "options": [
+      "Lagoonal reefs",
+      "Crescentic reefs",
+      "Fringing reefs",
+      "Planar reefs"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage states that crescentic reefs are the most common reef shape in the middle of the system, with the reefs around Lizard Island as an example. Fringing, lagoonal and planar reefs are attributed to other parts of the reef, mainly the south or the north.",
+     "citations": [
+      {
+       "passage_id": "p-0014",
+       "page": null,
+       "char_start": 10399,
+       "char_end": 10527,
+       "quote": "Crescentic reefs are the most common shape of reef in the middle of the system, for example the reefs surrounding Lizard Island.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "What percentage of the pollution reaching the Great Barrier Reef from north-eastern Australian rivers comes from farm runoff?",
+     "options": [
+      "Roughly 25%",
+      "Under 50%",
+      "About 40%",
+      "Over 90%"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage on pollution states that over 90% of the pollution reaching the reef comes from farm runoff, so the option giving a figure above 90% is correct.",
+     "citations": [
+      {
+       "passage_id": "p-0024",
+       "page": null,
+       "char_start": 18308,
+       "char_end": 18443,
+       "quote": "The rivers of north-eastern Australia pollute the Reef during tropical flood events. Over 90% of this pollution comes from farm runoff.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Fertiliser runoff from nearby farms raises the amount of phytoplankton in reef waters. What is the most likely consequence for crown-of-thorns starfish and the coral reef?",
+     "options": [
+      "Larval starfish survive in much greater numbers, which can lead to outbreaks that devastate coral.",
+      "Larval starfish survival stays the same, while sediment blocks light and cuts the coral's energy.",
+      "Larval starfish survive in much smaller numbers, which reduces predation on coral polyps.",
+      "Larval starfish survive in much greater numbers, but coastal wetlands still filter out the toxins."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Fertilisers add phytoplankton that starfish larvae eat, and a doubling of chlorophyll was linked to a tenfold rise in larval survival. Large starfish outbreaks can devastate reefs, so the greater larval survival leads to coral loss. The other options contradict the survival link or attribute effects to causes that do not explain the starfish response.",
+     "citations": [
+      {
+       "passage_id": "p-0027",
+       "page": null,
+       "char_start": 20252,
+       "char_end": 20514,
+       "quote": "Fertilizers also increase the amount of phytoplankton available for the crown-of-thorns starfish larvae to consume. A study showed that a doubling of the chlorophyll in the water leads to a tenfold increase in the crown-of-thorns starfish larvae's survival rate.",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0031",
+       "page": null,
+       "char_start": 21626,
+       "char_end": 21680,
+       "quote": "Large outbreaks of these starfish can devastate reefs.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "How was the Endeavour, captained by James Cook, saved after it ran aground on the Great Barrier Reef in 1770?",
+     "options": [
+      "It lightened the ship and refloated it on an outgoing tide",
+      "It added weight to the hull and refloated it on an outgoing tide",
+      "It added weight to the hull and refloated it on an incoming tide",
+      "It lightened the ship and refloated it on an incoming tide"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage states that the crew lightened the ship and refloated it during an incoming tide, which eventually saved it. The other options either reverse the tide or describe adding weight, which would not have helped the ship float free.",
+     "citations": [
+      {
+       "passage_id": "p-0039",
+       "page": null,
+       "char_start": 27349,
+       "char_end": 27575,
+       "quote": "On 11 June 1770, HM Bark *Endeavour*, captained by explorer James Cook, ran aground on the Great Barrier Reef, sustaining considerable damage. Lightening the ship and re-floating it during an incoming tide eventually saved it.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Oil and litter from city streets run off into the Great Barrier Reef. How is this urban runoff handled in the reef water-quality efforts?",
+     "options": [
+      "Through a requirement to trace each pollutant back to one outlet",
+      "Through separate legislation outside the agricultural targets",
+      "Through eco-tourism certification of reef operators",
+      "Through the targets set for nutrients and pesticides from farms"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The water-quality plan specifically targets nutrients, pesticides and sediment from agriculture, while non-point pollution attributed to urban areas falls under different legislation. Runoff from cities is therefore governed by separate law, not by the farm-focused targets. The other options either describe the farm targets, misstate the plan's non-point focus, or name a mechanism that the passages attach to general conservation rather than to this runoff.",
+     "citations": [
+      {
+       "passage_id": "p-0044",
+       "page": null,
+       "char_start": 32089,
+       "char_end": 32340,
+       "quote": "The plan specifically targets nutrients, pesticides and sediment that make their way into the reef as a result of agricultural activities. Other non-point sources of pollution that are attributed to urban areas are covered under different legislation.",
+       "origin": "text_layer",
+       "supports_options": [
+        1,
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "A research team collects new field measurements of reef water quality this year and wants them included in the next outlook report. What does the way these reports are prepared imply for those measurements?",
+     "options": [
+      "They would be included, because the report grades every new piece of evidence presented to it.",
+      "They would be included, because the report must be peer-reviewed before it is published.",
+      "They would be left out, because such reports use only information that is already readily available.",
+      "They would be left out, because the review barred any new research on the reef until 2013."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The 2006 review's outlook reports do no new research and draw only on readily available information, so measurements collected specifically for the report would not be featured in it. The other options misapply the grading, peer-review or zoning-timing rules the passages describe.",
+     "citations": [
+      {
+       "passage_id": "p-0049",
+       "page": null,
+       "char_start": 36850,
+       "char_end": 37039,
+       "quote": "No new research is done to produce the report. Only readily available information goes into the report so little of what is known about the Reef is actually featured in each outlook report.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-09",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "What percentage of the Great Barrier Reef Marine Park's income comes from the daily fee levied on tourists?",
+     "options": [
+      "About 60% of the park's income",
+      "About 40% of the park's income",
+      "About 5% of the park's income",
+      "About 20% of the park's income"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passages state that the daily fee levied on tourists, which goes towards reef research, ends up being 20% of the GBRMPA's income.",
+     "citations": [
+      {
+       "passage_id": "p-0056",
+       "page": null,
+       "char_start": 42417,
+       "char_end": 42543,
+       "quote": "A daily fee is levied that goes towards research of the Great Barrier Reef. This fee ends up being 20% of the GBRMPA's income.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-10",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "A reef zone with a permanent tourist platform has roughly ten times more diseased coral than a zone without one. Which mechanism best explains this gap?",
+     "options": [
+      "Seabird droppings washed into the sea, carrying nitrogen, phosphorus and pollutants",
+      "Anchors dragged across the seabed chipping hard coral and stirring up sediment",
+      "Fishing by traditional owners removing dugongs and turtles from the reef area",
+      "Excessive wake from tour boats disturbing the reef ecosystem around the zone"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Seabirds land on the platforms and their droppings wash into the sea. These droppings carry nitrogen, phosphorus, and often DDT and mercury, which cause coral diseases, so the zones with platforms show more diseased coral. The other options describe real reef harms, but the passages tie them to physical damage or hunting, not to coral disease.",
+     "citations": [
+      {
+       "passage_id": "p-0057",
+       "page": null,
+       "char_start": 42891,
+       "char_end": 43121,
+       "quote": "Seabirds will land on the platforms and defecate which will eventually be washed into the sea. The feces carry nitrogen, phosphorus and often DDT and mercury, which cause aspergillosis, yellow-band disease, and black band disease.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 10,
+   "by_type": {
+    "single": 10,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 5,
+    "hard": 2
+   },
+   "attempts": 12,
+   "regenerations": 2,
+   "replacements": 0,
+   "first_pass_rejections": 1,
+   "rejections": {
+    "citation_not_found": 1,
+    "distractors_plausible": 1
+   },
+   "blind_check": {
+    "checked": 2,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 0.9,
+   "cost": {
+    "total_usd": 0.020163214000000002,
+    "complete": true,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.00024182000000000004,
+      "input_tokens": 12091,
+      "output_tokens": 0,
+      "calls": 22,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.014271200000000001,
+      "input_tokens": 74760,
+      "output_tokens": 22036,
+      "calls": 12,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.005170546000000001,
+      "input_tokens": 21976,
+      "output_tokens": 11764,
+      "calls": 11,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00047964799999999995,
+      "input_tokens": 1925,
+      "output_tokens": 1145,
+      "calls": 2,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.014271200000000001
+   },
+   "latency_ms": 62237,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 2077664383,
+   "partial_reason": null,
+   "warnings": [],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-great-barrier-reef",
+   "trace_id": "01a25ccc-ffa9-74fc-9b4c-1c96fdfa0e4b"
+  }
+ }
+}

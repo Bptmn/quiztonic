@@ -243,3 +243,35 @@ Dokploy runs the same `compose.yaml` and puts Traefik in front, which sends `X-F
 4. **Deploy**, then run the checks of step 8. With "Autodeploy" on, each push to `main` redeploys: that is the update. The `quiztonic-data` volume is kept across deployments.
 5. **Backups**: run the command of step 9 on the server with `docker exec <app name>-api-1 …` in place of `docker compose exec api …`; the app name (such as `quiztonic-app-abc123`) is shown in the service's General tab, and the volume is `<app name>_quiztonic-data`.
 6. The first minute after the first deployment, the domain may answer with Traefik's own certificate and a 404, until Let's Encrypt issues the real one.
+
+## A demo instance
+
+A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase where anyone browses and retakes real quizzes, with no key, no password and no model call (C-72). The project's own runs at <https://demo.quiztonic.bvelabs.dev>.
+
+**What a visitor gets:**
+
+- **The quizzes:** the files in [`src/quiztonic/api/demo_quizzes/`](../src/quiztonic/api/demo_quizzes/LICENSE.md), ten quizzes made once by QuizTonic itself from Wikipedia articles, five in French and five in English, each mixing the three levels. Their licence and sources are in that folder's `LICENSE.md`.
+- **Retaking:** a visitor's score is recorded and shared with every other visitor until the next reset (at most 200 attempts per quiz are kept).
+- **Refused, with a dialog that explains why and links to this guide:** making a quiz (it would cost money), deleting a quiz or all of them. The API refuses them too, with 403 `demo_read_only` ([api.md](api.md#a-demo-instance)), so a script gets no further than the page.
+- **A banner** on every screen says it is a demo, that the data resets every night, and links here.
+- **The reset:** at every start and every night at 03:00 UTC, the memory is emptied and the demo quizzes are written again, dated from the reset. A task inside the API does it; there is no cron.
+
+**What it refuses to start with:**
+
+- any secret: `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES`, `QUIZTONIC_APP_PASSWORD`, `LANGSMITH_API_KEY` or `LANGCHAIN_API_KEY`. A demo is open to anyone; a secret set by mistake would be exposed, so it stops instead;
+- a value of `QUIZTONIC_DEMO` other than `true` or `false`;
+- a quiz memory that holds quizzes but is not a demo memory: the demo marks its file before writing to it, and refuses one without the mark, so it never wipes a real memory it was pointed at by mistake. Give it its own volume;
+- the memory or the web app turned off, or review mode on.
+
+**Update a quiz or add one** (paid, about $0.04 a quiz, untraced): add its article to `ARTICLES` in [`scripts/make_demo_quizzes.py`](../scripts/make_demo_quizzes.py), run `uv run --env-file .env python scripts/make_demo_quizzes.py <slug>`, and open a pull request with the new JSON file and the regenerated `LICENSE.md`. The script leaves out the article's reference sections (notes, bibliography, external links, "popular culture" lists) with the `focus` option, and checks every quote against the text QuizTonic read. Use openly licensed sources only (AGENTS.md, "Eval and test documents").
+
+### With Dokploy
+
+The demo follows `main` like the private instance: a second application from the same repository, with its own volume and domain, and no secret.
+
+1. **Create a second Compose service** in the same project, from the same GitHub repository, branch `main`, **Compose Path** `./compose.yaml`, with "Autodeploy" on.
+2. **Environment** tab: one line, `QUIZTONIC_DEMO=true`, and nothing else. Leave out the OpenRouter key and the password.
+3. **Domains** tab: `demo.quiztonic.bvelabs.dev` (an `A` record to the server first), service `api`, port `8000`, path `/`, HTTPS on with Let's Encrypt.
+4. **Deploy**, then check: `https://<demo host>/v1/ready` answers `{"status":"ready"}`, `/app` opens on the ten quizzes with the banner, and making a quiz shows the dialog.
+
+The volume is separate because Dokploy prefixes it with the application's name (`<demo app name>_quiztonic-data`). If the demo ever starts on a volume that holds real quizzes, it stops with "not a demo memory" in its logs and changes nothing.

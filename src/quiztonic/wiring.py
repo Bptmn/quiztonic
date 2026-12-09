@@ -56,7 +56,7 @@ async def open_wiring(
         provider = provider_preferences(settings)
         embeddings: TrackableEmbeddings = OpenRouterEmbeddings(
             model=settings.models.embeddings,
-            api_key=settings.openrouter_api_key,
+            api_key=settings.require_openrouter_key(),
             client=client,
             cost_tracker=None,
             provider=provider,

@@ -377,3 +377,13 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
 .login .input { width: 100%; }
 .top-signout { font: inherit; font-weight: 600; background: none; border: 0; padding: 8px 14px; border-radius: 11px; min-height: 40px; cursor: pointer; color: inherit; }
 .top-signout:hover { background: var(--marker-soft); }
+
+/* The public demo (components/Demo.tsx) */
+.demo-banner { max-width: 1080px; margin: 0 auto 8px; padding: 0 24px; }
+.demo-banner p { margin: 0; padding: 10px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--marker-soft); font-size: 15px; }
+.demo-backdrop { position: fixed; inset: 0; background: rgb(20 33 61 / 45%); display: grid; place-items: center; padding: 20px; z-index: 10; }
+.demo-dialog { max-width: 520px; padding: 24px 26px; display: grid; gap: 10px; }
+.demo-dialog h2 { margin: 0; font-size: 22px; }
+.demo-dialog p { margin: 0; }
+.demo-dialog-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.demo-dialog-actions .btn { display: inline-flex; align-items: center; text-decoration: none; }

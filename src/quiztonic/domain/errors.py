@@ -165,3 +165,11 @@ class TooManyAttempts(QuizTonicError):
 
     code = "too_many_attempts"
     status = 429
+
+
+class DemoReadOnly(QuizTonicError):
+    """The public demo instance (C-72) refuses what would cost money or change what every
+    visitor sees: generating a quiz, deleting quizzes. Retaking a quiz stays allowed."""
+
+    code = "demo_read_only"
+    status = 403

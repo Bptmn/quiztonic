@@ -75,14 +75,15 @@ async def test_without_a_password_the_app_asks_for_a_key(
 ) -> None:
     async with open_client(api_settings) as client:
         r = await client.get("/v1/session")
-        assert r.json() == {"password_login": False, "signed_in": False}
+        assert r.json() == {"password_login": False, "signed_in": False, "demo": False}
         assert (await _sign_in(client)).status_code == 401
 
 
 async def test_signing_in_sets_a_protected_cookie_of_thirty_days(
     client: httpx.AsyncClient,
 ) -> None:
-    assert (await client.get("/v1/session")).json() == {"password_login": True, "signed_in": False}
+    state = (await client.get("/v1/session")).json()
+    assert state == {"password_login": True, "signed_in": False, "demo": False}
     r = await _sign_in(client)
     assert r.status_code == 204
     cookie = r.headers["set-cookie"]

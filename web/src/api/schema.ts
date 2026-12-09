@@ -518,6 +518,12 @@ export interface components {
          */
         SessionState: {
             /**
+             * Demo
+             * @description The public demo instance: open to anyone, read-only, reset every night.
+             * @default false
+             */
+            demo: boolean;
+            /**
              * Password Login
              * @description The server has an instance password.
              */
@@ -718,6 +724,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            /** @description Refused on the public demo instance (demo_read_only). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             /** @description Payload, web page or document length above the limits. */
             413: {
                 headers: {
@@ -799,8 +814,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Off: the server keeps no quizzes (memory_disabled). */
-            404: {
+            /** @description Refused on the public demo instance (demo_read_only). */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -808,8 +823,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Invalid query parameters. */
-            422: {
+            /** @description Off: the server keeps no quizzes (memory_disabled). */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -852,6 +867,15 @@ export interface operations {
             };
             /** @description Missing or invalid API key. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Refused on the public demo instance (demo_read_only). */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -968,6 +992,15 @@ export interface operations {
             };
             /** @description Missing or invalid API key. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Refused on the public demo instance (demo_read_only). */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

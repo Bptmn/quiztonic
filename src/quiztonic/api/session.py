@@ -33,6 +33,10 @@ class SessionState(BaseModel):
 
     password_login: bool = Field(description="The server has an instance password.")
     signed_in: bool = Field(description="This browser holds a valid session.")
+    demo: bool = Field(
+        default=False,
+        description="The public demo instance: open to anyone, read-only, reset every night.",
+    )
 
 
 class SignIn(BaseModel):
@@ -81,7 +85,9 @@ async def session_state(request: Request) -> SessionState:
     """Whether this server signs browsers in with a password, and whether this one is."""
     keys = session_keys_of(request.app.state)
     return SessionState(
-        password_login=keys is not None, signed_in=cookie_session(request.cookies, keys)
+        password_login=keys is not None,
+        signed_in=cookie_session(request.cookies, keys),
+        demo=request.app.state.settings.demo,
     )
 
 

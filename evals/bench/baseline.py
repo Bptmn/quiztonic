@@ -1092,7 +1092,7 @@ def build_model(settings: Settings, arm: Arm, cache: Any) -> StructuredModel:
 
     return OpenRouterStructuredModel(
         model_id=arm.model,
-        api_key=settings.openrouter_api_key,
+        api_key=settings.require_openrouter_key(),
         temperature=GENERATION_TEMPERATURE,
         provider=provider_preferences(settings),
         reasoning_effort=cast("Any", arm.reasoning),

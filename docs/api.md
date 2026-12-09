@@ -139,7 +139,7 @@ F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quizton
 |---|---|
 | 400 | `invalid_request` (JSON body, or the upload's `options` field, that is not parsable JSON, or a malformed multipart form; parsable but non-conforming JSON stays a 422 `validation_error`) |
 | 401 | `unauthorized` (no valid key or session; also a wrong password at sign-in) |
-| 403 | `cross_origin` (a change made with the browser session from a page that is not this server's own, [Browser sessions](#browser-sessions)) |
+| 403 | `cross_origin` (a change made with the browser session from a page that is not this server's own, [Browser sessions](#browser-sessions)); `demo_read_only` (making or deleting a quiz on a [demo instance](#a-demo-instance)) |
 | 404 | `not_found` (no endpoint at this path); `quiz_not_found` (no stored quiz with this id for this key: deleted, expired, never kept or another key's); `memory_disabled` (the server keeps no quizzes) |
 | 405 | `method_not_allowed` (with the `Allow` header) |
 | 413 | `payload_too_large` (file, ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB), image or slide images beyond their caps, [ingestion.md](ingestion.md#caps), or web page beyond its size cap, [ingestion.md](ingestion.md#web-pages)), `too_many_pages` (PDF pages, slides, or pages to read by OCR beyond their cap), `document_too_long` |
@@ -192,6 +192,17 @@ C-69. For a server of your own, so the web app opens with a password instead of 
 `GET /` redirects to `/app`. None of these routes is in the OpenAPI contract, and none exists when `QUIZTONIC_APP__ENABLED` is off. The former `/demo` addresses answer 404, with no redirect (C-71).
 
 "My quizzes", from the header, lists the quizzes the memory kept, says how long they are kept and that the document is not, and offers for each one **Review** (the last round's answers and every correction, with its quotes), **Retake** and **Delete**, plus **Delete every quiz**; the results of a quiz offer **Retake the quiz**. Each full round (not a "Replay the misses") is sent as an attempt when its results first show ([Quiz memory](#quiz-memory)). With no quiz kept, it invites to make a first one; with the memory off, it says so and its link disappears.
+
+## A demo instance
+
+*C-72*. With `QUIZTONIC_DEMO=true` ([configuration.md](configuration.md#variables)), the instance is a public, read-only showcase; how to run one: [deployment.md](deployment.md#a-demo-instance).
+
+- **No authentication:** every request passes, under the key identifier `demo`; the instance holds no key hash, no password and no OpenRouter key (it refuses to start with one). `GET /v1/session` answers `"demo": true`, which the web app reads.
+- **Allowed:** listing and reading the stored quizzes, and `POST /v1/quizzes/{id}/attempts`. The memory is shared by every visitor; at most 200 attempts per quiz are kept, the oldest going first.
+- **Refused with 403 `demo_read_only`:** `POST /v1/quizzes`, `POST /v1/quizzes/from-file` (answered before the body is read), `DELETE /v1/quizzes/{id}` and `DELETE /v1/quizzes`. Review mode cannot be on, so `POST /app/reviews` does not exist.
+- **Readiness:** `/v1/ready` answers `ready` without a catalog check, since a demo calls no model.
+- **The memory:** reset to the committed demo quizzes at startup and every night at 03:00 UTC; the demo refuses a memory file that holds quizzes without its mark (`PRAGMA application_id`).
+- **The web app** opens on "My quizzes", shows a banner on every screen (a demo, reset every night, a link to install it), hides the key box and the sign-out, and answers "Make my quiz" and the delete buttons with a dialog that explains why and links to the install guide.
 
 ## Web app review mode
 

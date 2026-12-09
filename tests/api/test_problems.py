@@ -134,6 +134,7 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
 DOMAIN_ERRORS = [
     ("InvalidRequest", "invalid_request", 400),
     ("CrossOrigin", "cross_origin", 403),
+    ("DemoReadOnly", "demo_read_only", 403),
     ("TooManyAttempts", "too_many_attempts", 429),
     ("PayloadTooLarge", "payload_too_large", 413),
     ("TooManyPages", "too_many_pages", 413),

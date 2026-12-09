@@ -346,7 +346,7 @@ The repository describes no procedure to update an instance. With its commands: 
 
 ### Deploying a shared instance: not decided yet
 
-Installing a personal instance, for one user behind a password, is a step-by-step procedure in [deployment.md](deployment.md#on-a-server). This section is about opening one instance to several testers.
+Installing a personal instance, for one user behind a password, is a step-by-step procedure in [deployment.md](deployment.md#on-a-server). This section is about opening one instance to several testers. The public demo is not one: it generates nothing and holds no secret ([deployment.md](deployment.md#a-demo-instance)).
 
 No production target is chosen, and none is needed while testers run QuizTonic on their own machine with their own key (decided on 2026-12-07, [decisions.md](decisions.md)). The hosting platform is an open question (Q-1): it must let a request last longer than the deadline, cost $20 a month at most, and preferably be in the EU.
 

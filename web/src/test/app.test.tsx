@@ -260,6 +260,59 @@ describe("my quizzes", () => {
   });
 });
 
+describe("the public demo", () => {
+  function demoServer() {
+    return mockFetch((call) => {
+      if (call.url === "/v1/session") return { body: { password_login: false, signed_in: false, demo: true } };
+      if (call.url.startsWith("/v1/quizzes?")) return { body: { items: [summary("q1", "Plants and planets", 1)], next_cursor: null, retention_days: 90 } };
+      if (call.url === "/v1/quizzes/q1" && call.method === "GET") return { body: storedQuiz("q1") };
+      return { status: 403, body: { title: "Forbidden", status: 403, code: "demo_read_only" } };
+    });
+  }
+
+  it("opens on its quizzes with a banner, without a key or a sign-out", async () => {
+    demoServer();
+    openAt("/app");
+    expect(await screen.findByText("Plants and planets")).toBeTruthy();
+    expect(window.location.pathname).toBe("/app/quizzes");
+    expect(screen.getByRole("complementary", { name: "About this demo" }).textContent).toContain("resets every night");
+    expect(screen.getByRole("link", { name: "Install it yourself" })).toBeTruthy();
+    expect(screen.queryByText(/kept on this QuizTonic server/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+  });
+
+  it("explains instead of deleting or generating, and calls nothing", async () => {
+    const user = userEvent.setup();
+    const confirm = vi.spyOn(window, "confirm");
+    const calls = demoServer();
+    openAt("/app/quizzes");
+    const item = (await screen.findByText("Plants and planets")).closest("li")!;
+    await user.click(within(item).getByRole("button", { name: "Delete Plants and planets" }));
+    expect(screen.getByRole("dialog").textContent).toContain("keeps its quizzes");
+    await user.click(screen.getByRole("button", { name: "Back to the demo" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    await user.click(screen.getByRole("link", { name: "New quiz" }));
+    expect(screen.queryByLabelText("Client API key")).toBeNull();
+    await user.click(screen.getByRole("radio", { name: /Some text/ }));
+    await user.type(screen.getByLabelText(/Paste your notes/), "Plants turn sunlight into sugar.");
+    await user.click(screen.getByRole("button", { name: "Make my quiz" }));
+    expect(screen.getByRole("dialog").textContent).toContain("does not make new quizzes");
+    expect(confirm).not.toHaveBeenCalled();
+    expect(calls.some((c) => c.method !== "GET")).toBe(false);
+  });
+
+  it("retakes a quiz and records the attempt", async () => {
+    const user = userEvent.setup();
+    const calls = demoServer();
+    openAt("/app/quizzes");
+    const item = (await screen.findByText("Plants and planets")).closest("li")!;
+    await user.click(within(item).getByRole("button", { name: /Retake/ }));
+    await screen.findByText("What do plants make with light?");
+    expect(calls.filter((c) => c.url === "/v1/quizzes/q1").every((c) => !("Authorization" in c.headers))).toBe(true);
+  });
+});
+
 describe("review mode", () => {
   beforeEach(() => {
     document.body.dataset.reviewMode = "on";

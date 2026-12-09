@@ -1754,3 +1754,33 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 **Why:** the maintainer wants the interface to be presented as the product (2026-12-09), and the word "demo" kept for the public, read-only instance, so the two are never confused.
 
 **Trade-off accepted:** an old bookmark to `/demo` breaks, and an older `.env` that set a demo setting must be migrated before the server starts.
+
+#### C-72 — A public demo instance: the same image, read-only, open to anyone, real quizzes reset every night
+
+*Decided 2026-12-09 with the maintainer.*
+
+`QUIZTONIC_DEMO=true` turns an instance of the same image into the public showcase announced by C-71: visitors browse and retake quizzes already in its memory, and nothing they do costs money ([deployment.md](deployment.md#a-demo-instance), [api.md](api.md#a-demo-instance)).
+
+- **One strict flag:** only `true` or `false`, so a typo neither opens nor closes a public instance by surprise.
+- **Fail closed on secrets:** a demo refuses to start with `OPENROUTER_API_KEY`, client key hashes, the instance password or a LangSmith key. It needs none (it calls no model), and anything set on an instance open to anyone would be exposed. The OpenRouter key stays required everywhere else.
+- **One gate:** every request passes as the key id `demo`; the gate answers 403 `demo_read_only` to every POST but an attempt, before the body is read, and the generation and deletion routes refuse again on their own. The web app explains the refusal in a dialog, but the API is what refuses.
+- **Real quizzes, committed as data:** ten quizzes made once by QuizTonic from Wikipedia articles (five French, five English, every level), by `scripts/make_demo_quizzes.py`, which focuses each quiz on the article's own sections (not its references, bibliography or "popular culture" lists) and checks each quote against the text it read; stored as `QuizResult` JSON in `src/quiztonic/api/demo_quizzes/` under CC BY-SA 4.0, like their sources. Not the bench-v1 documents: those are measurement data, and a showcase should be general-interest.
+- **The memory is guarded and reset:** the demo writes its mark in the SQLite header (`application_id`) before any quiz, and refuses a file that holds quizzes without it. At startup and every night at 03:00 UTC, a task inside the API empties the memory and writes the quizzes again through `QuizStore.save`, dated from the reset.
+- **Shared attempts:** every visitor sees the scores of the others until the reset, which shows that the quizzes are played; at most 200 attempts per quiz are kept.
+- **Deployment:** a second Dokploy application from `main`, with its own volume and domain (`demo.quiztonic.bvelabs.dev`) and no secret, so the demo always shows the current code.
+
+**Alternatives set aside:**
+
+- A fork, branch or separate build for the demo: it would drift from the product it shows.
+- A SQL dump of a real memory: it bypasses the app's own write paths and its schema migrations, and would carry dates and owners from another instance.
+- Generation on a capped key: every visitor would spend the maintainer's money, and the instance would need the rate limits and egress firewall a shared instance needs ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet)).
+- Refusals made in the web app only: a script calls the API directly.
+- Attempts kept in the browser only: more code in the app for a showcase whose data resets every night anyway.
+
+**Limits accepted:**
+
+- Anyone can post attempts, with no rate limit: the scores shown can be skewed until the next reset; the 64 KiB body cap and the 200 attempts kept per quiz bound what is written.
+- A visitor sees the answers other visitors ticked (the last attempt of a quiz); attempts carry no name, address or other personal data.
+- Reads have no rate limit of their own: the reverse proxy is the protection against floods.
+- The nightly reset runs in the API process, so the demo runs a single process, as the image does by default.
+- The quizzes show the articles as they were on the day they were generated.

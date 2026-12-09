@@ -1,0 +1,446 @@
+{
+ "title": "Marie Curie",
+ "source_kind": "url",
+ "source": {
+  "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+  "site": "fr.wikipedia.org",
+  "revision": 241927721,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "fr",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Quelle était la nationalité de Marie Curie au moment de l'affaire Langevin, alors que la presse nationaliste la qualifiait de « Polonaise » ?",
+     "options": [
+      "Elle était française de naissance, la presse nationaliste se trompant sur ses origines.",
+      "Elle était française par naturalisation, obtenue grâce à son mariage avec Pierre Curie en 1895.",
+      "Elle était encore polonaise, n'ayant jamais obtenu la naturalisation française malgré son mariage.",
+      "Elle avait obtenu la nationalité française en 1911, au moment de son prix Nobel de chimie."
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le passage sur sa biographie indique qu'elle a été naturalisée française par son mariage avec Pierre Curie en 1895, soit bien avant l'affaire Langevin de 1911. Le passage sur l'affaire montre pourtant que la presse la désignait comme « Polonaise ». Combiner ces deux faits explique la contradiction : elle était française par naturalisation, née en Pologne. Les autres options contredisent la naturalisation de 1895 ou la naissance à Varsovie.",
+     "citations": [
+      {
+       "passage_id": "p-0002",
+       "page": null,
+       "char_start": 946,
+       "char_end": 1248,
+       "quote": "**Marie Curie** (ou **Marie Skłodowska-Curie**), née le à Varsovie (royaume de Pologne, sous domination russe) et morte le à Passy (Haute-Savoie), dans le sanatorium de Sancellemoz, est une physicienne et chimiste polonaise, naturalisée française par son mariage avec le physicien Pierre Curie en 1895.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0020",
+       "page": null,
+       "char_start": 15034,
+       "char_end": 15327,
+       "quote": "Le , alors que le congrès Solvay vient de se terminer, éclate l'« affaire Langevin » : la liaison extraconjugale de Paul Langevin avec Marie Curie (alors veuve depuis cinq ans) fait les gros titres de la presse nationaliste, qui la traite de « Polonaise venant briser un bon ménage français ».",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Après la mort de sa sœur Zofia puis de sa mère, quelle a été l'évolution des convictions religieuses de Maria Skłodowska ?",
+     "options": [
+      "Elle a renforcé sa foi catholique, en se tournant vers la pratique religieuse de sa mère.",
+      "Elle est devenue athée, comme son père, et a cessé toute réflexion religieuse.",
+      "Elle a perdu sa foi catholique et est devenue agnostique.",
+      "Elle a gardé sa foi catholique, tout en rejetant la religion de son père."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Les deuils successifs de Maria lui font perdre sa foi catholique et la conduisent à l'agnosticisme, position distincte de l'athéisme de son père.",
+     "citations": [
+      {
+       "passage_id": "p-0005",
+       "page": null,
+       "char_start": 3413,
+       "char_end": 3596,
+       "quote": "Le père de Maria est athée, sa mère catholique fervente. Les décès de sa sœur Zofia puis de sa mère lui font perdre sa foi dans la religion catholique et l'amène à devenir agnostique.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Deux échantillons contiennent la même quantité d'uranium, l'un sous forme de poudre fine et l'autre sous forme de bloc compact. Que peut-on conclure de leurs activités radioactives mesurées par Marie Curie ?",
+     "options": [
+      "Leur activité sera identique, car elle ne dépend pas de l'état physique du matériau.",
+      "Le bloc compact sera nettement plus actif, car sa masse volumique est plus élevée.",
+      "Leur activité différera selon la liaison chimique de l'uranium avec les autres éléments.",
+      "La poudre sera plus active, car la surface exposée aux rayonnements est plus grande."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Marie Curie constate que l'activité mesurée ne dépend pas de l'état des matériaux, mais uniquement de la proportion d'uranium qu'ils contiennent. Deux échantillons ayant la même proportion d'uranium ont donc la même activité, quelle que soit leur forme. Les autres options attribuent l'activité à la forme ou à la chimie, ce que le passage contredit.",
+     "citations": [
+      {
+       "passage_id": "p-0012",
+       "page": null,
+       "char_start": 8223,
+       "char_end": 8364,
+       "quote": "L'activité mesurée s'avère également indépendante de l'état des matériaux étudiés, mais dépend de la proportion d'uranium qu'ils contiennent.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "À quoi le nom du polonium, élément découvert par Marie et Pierre Curie, fait-il référence ?",
+     "options": [
+      "Le nom de Henri Becquerel, pionnier des radiations",
+      "La région de Bohême, d'où vient la pechblende",
+      "La ville de Sèvres, où Marie Curie enseigne",
+      "Le pays d'origine de l'élément, la Pologne"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Le polonium est nommé par l'Académie des sciences en référence à son pays d'origine, la Pologne. Les autres réponses renvoient à des éléments du texte (la Bohême, Becquerel, Sèvres) qui ne sont pas à l'origine du nom de l'élément.",
+     "citations": [
+      {
+       "passage_id": "p-0013",
+       "page": null,
+       "char_start": 9746,
+       "char_end": 9846,
+       "quote": "L'élément est nommé ainsi par l'Académie des sciences en référence à son pays d'origine, la Pologne.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Pourquoi Marie Curie a-t-elle fait don à l'université de Varsovie du gramme de radium qu'elle a reçu en 1929 ?",
+     "options": [
+      "Parce que la collecte de 1921 avait été organisée au profit de l'université de Varsovie",
+      "Parce qu'elle avait été naturalisée française par son mariage avec Pierre Curie",
+      "Parce qu'elle voulait faire profiter la Pologne, son pays natal, du radium obtenu grâce aux dons américains",
+      "Parce que l'usine de Pittsburgh lui avait cédé ce gramme sans contrepartie"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le gramme de 1929 a été obtenu grâce aux femmes américaines, puis donné à l'université de Varsovie. Marie Curie, qui n'a jamais perdu son sentiment d'identité polonaise, a ainsi choisi d'en faire bénéficier son pays d'origine. Le don relie donc deux faits situés dans des passages distincts : l'origine du radium et son attachement à la Pologne.",
+     "citations": [
+      {
+       "passage_id": "p-0027",
+       "page": null,
+       "char_start": 21309,
+       "char_end": 21444,
+       "quote": "En 1929, toujours grâce aux femmes américaines, elle reçoit un nouveau gramme de radium, dont elle fait don à l'université de Varsovie.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0028",
+       "page": null,
+       "char_start": 21642,
+       "char_end": 21765,
+       "quote": "Malgré sa naturalisation française liée à son mariage, Marie Curie n'a jamais perdu le sentiment de son identité polonaise.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Dans quel établissement Marie Curie est-elle hospitalisée à la fin de sa vie ?",
+     "options": [
+      "Le siège de l'Académie des sciences, à Paris",
+      "Le sanatorium de Sancellemoz, à Passy",
+      "Une mine d'uranium en Bohême",
+      "Un laboratoire de recherche en Pologne"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le passage indique que Marie Curie, atteinte d'une leucémie radio-induite, se rend au sanatorium de Sancellemoz à Passy pour y être hospitalisée. Les autres lieux sont liés à d'autres moments de sa carrière : son voyage en Pologne pour trouver un sujet de recherche, l'approvisionnement en minerai de Bohême, et les présentations de ses travaux à l'Académie des sciences.",
+     "citations": [
+      {
+       "passage_id": "p-0030",
+       "page": null,
+       "char_start": 23287,
+       "char_end": 23441,
+       "quote": "Atteinte d'une leucémie radio-induite ayant déclenché une anémie aplasique, elle se rend le au sanatorium de Sancellemoz à Passy pour y être hospitalisée.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Que peut-on conclure de la comparaison des demi-vies biologiques du radium dans le corps entier et dans les os ?",
+     "options": [
+      "Le radium s'élimine à la même vitesse dans les os et dans l'ensemble du corps.",
+      "Le radium s'élimine plus vite des os que de l'ensemble du corps.",
+      "Le radium s'élimine plus lentement des os que de l'ensemble du corps.",
+      "L'ostéoporose ralentit l'élimination du radium chez une femme ménopausée."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "La demi-vie biologique du radium est de 900 jours dans le corps entier, soit environ 2,5 ans, alors qu'elle atteint 5,5 ans dans les os. Le radium quitte donc les os plus lentement que l'ensemble du corps.",
+     "citations": [
+      {
+       "passage_id": "p-0042",
+       "page": null,
+       "char_start": 29963,
+       "char_end": 30060,
+       "quote": "La demi-vie biologique du radium est de 900 jours dans le corps entier et de 5,5 ans dans les os.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Un timbre-poste français paru en 1998 célèbre le centenaire d'une découverte de Marie Curie. En quelle année cette découverte a-t-elle été faite ?",
+     "options": [
+      "1938",
+      "1867",
+      "1948",
+      "1898"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Un centenaire se compte à partir de l'événement : si le timbre de 1998 marque cent ans après la découverte, celle-ci remonte à 1898, année de la découverte du radium par Pierre et Marie Curie. 1867 est l'année de naissance de Marie Curie, 1938 correspond aux 40 ans de la découverte, et 1948 ne correspond à aucun événement mentionné.",
+     "citations": [
+      {
+       "passage_id": "p-0053",
+       "page": null,
+       "char_start": 36202,
+       "char_end": 36318,
+       "quote": "Un timbre-poste a été émis en 1998 (catalogue Yvert-Tellier no 3210), pour le centenaire de la découverte du radium.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-09",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Dans quelle ville le Mémorial de la radiologie, qui rend hommage aux pionniers et aux victimes de la radioactivité, a-t-il été érigé à l'origine ?",
+     "options": [
+      "Gravelines",
+      "Hambourg",
+      "Varsovie",
+      "Montréal"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le mémorial comportant à l'origine 159 noms a été érigé dans le jardin de l'ancien hôpital Saint-Georges à Hambourg, en Allemagne. Varsovie, Gravelines et Montréal sont cités dans le texte pour d'autres lieux (un salon du Palais de la culture, un collège, une station du Réseau express métropolitain).",
+     "citations": [
+      {
+       "passage_id": "p-0057",
+       "page": null,
+       "char_start": 38186,
+       "char_end": 38345,
+       "quote": "Le mémorial qui comportait à l'origine 159 noms a été érigé dans le jardin de l'ancien hôpital Saint-Georges (de) à Hambourg (Allemagne) et a été inauguré le .",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-10",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Quels deux organismes décernent conjointement le grand prix franco-polonais qui porte le nom de Marie Sklodowska Curie et Pierre Curie ?",
+     "options": [
+      "L'Académie des sciences et le Musée Curie",
+      "La Fondation pour la science polonaise et la Fondation Nobel",
+      "L'Académie des sciences et la Fondation pour la science polonaise",
+      "Le Musée Curie et la Fondation Nobel"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le prix est décerné conjointement par l'Académie des sciences et la Fondation pour la science polonaise. Le Musée Curie et la Fondation Nobel apparaissent dans le document, mais sans lien avec ce prix.",
+     "citations": [
+      {
+       "passage_id": "p-0071",
+       "page": null,
+       "char_start": 42272,
+       "char_end": 42435,
+       "quote": "Grand prix franco-polonais « Marie Sklodowska Curie et Pierre Curie », décerné conjointement par l'Académie des sciences et la Fondation pour la science polonaise.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 10,
+   "by_type": {
+    "single": 10,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 5,
+    "hard": 2
+   },
+   "attempts": 12,
+   "regenerations": 2,
+   "replacements": 0,
+   "first_pass_rejections": 2,
+   "rejections": {
+    "difficulty_matches": 1,
+    "distractors_plausible": 1
+   },
+   "blind_check": {
+    "checked": 1,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 1.0,
+   "cost": {
+    "total_usd": 0.025123813000000002,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.0003356199999999999,
+      "input_tokens": 16781,
+      "output_tokens": 0,
+      "calls": 23,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.01677678,
+      "input_tokens": 79559,
+      "output_tokens": 26096,
+      "calls": 12,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.007427403,
+      "input_tokens": 26141,
+      "output_tokens": 15278,
+      "calls": 14,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00058401,
+      "input_tokens": 2025,
+      "output_tokens": 648,
+      "calls": 1,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.01677678
+   },
+   "latency_ms": 71523,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 1492297338,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-marie-curie",
+   "trace_id": "01a25cca-2e89-70f3-bf52-779288224a4c"
+  }
+ }
+}
