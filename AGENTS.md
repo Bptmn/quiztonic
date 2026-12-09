@@ -92,7 +92,7 @@ make web-build   # rebuild the committed web app into src/quiztonic/api/static/a
 **Layering** (enforced by `tests/unit/test_layers.py`: a new top-level module needs a layer there)
 - `domain` depends on nothing. `ingestion`, `retrieval` and `llm` depend on `domain`, and `generation` on those three.
 - `service` orchestrates; `wiring` builds the real dependencies; `storage` (the quiz memory, one SQLite file) depends on `domain` only; `api` uses `service`, `storage`, `domain` and `wiring`.
-- `cli` (the product CLI) has `hash-key` only. The measurement commands live in `cli/measure/` and are added only when the checkout holds `evals/`, so the Docker image has none of them (`tests/unit/test_cli_package.py`).
+- `cli` (the product CLI) has `hash-key` and `config` (check and tidy `.env` and `quiztonic.toml`) only. The measurement commands live in `cli/measure/` and are added only when the checkout holds `evals/`, so the Docker image has none of them (`tests/unit/test_cli_package.py`).
 - The API request DTOs (`api/schemas.py`) are separate from the domain models; the success response reuses the domain `QuizResult`, and the OpenAPI snapshot test guards that contract.
 
 **Wiring:** `wiring.py` builds the real dependencies once (httpx clients, model catalog, models per task, embeddings). The API lifespan and the measurement commands share them. `create_app(settings=None, *, service=None, catalog=None)` takes fakes in tests.

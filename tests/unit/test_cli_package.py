@@ -26,7 +26,7 @@ def test_a_checkout_adds_the_measurement_commands() -> None:
     assert {"hash-key", "quality", "reading", "replay-verifier"} <= command_names(app)
 
 
-def test_the_installed_package_has_hash_key_only(tmp_path: Path) -> None:
+def test_the_installed_package_has_the_product_commands_only(tmp_path: Path) -> None:
     # A copy of the package with no evals/ beside it, as `uv sync --no-editable` installs it.
     site = tmp_path / "site-packages"
     shutil.copytree(
@@ -46,4 +46,4 @@ def test_the_installed_package_has_hash_key_only(tmp_path: Path) -> None:
         cwd=Path(__file__).resolve().parents[2],  # evals/ in the working directory is ignored
         check=True,
     )
-    assert json.loads(result.stdout) == {"names": ["hash-key"], "evals": False}
+    assert json.loads(result.stdout) == {"names": ["hash-key", "config"], "evals": False}
