@@ -1,9 +1,16 @@
+import re
 from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
-from quiztonic.config import GenerationSettings, Settings, model_family
+from quiztonic.config import (
+    ConfigFileError,
+    GenerationSettings,
+    RenamedSettingError,
+    Settings,
+    model_family,
+)
 from quiztonic.domain.options import QuizOptions
 
 HASH_A = "a" * 64
@@ -256,20 +263,55 @@ def test_unknown_nested_setting_in_the_env_file_fails(tmp_path: Path) -> None:
         Settings(_env_file=env_file)
 
 
-def test_demo_review_dir_is_off_by_default_and_read_from_its_variable(
+def test_app_review_dir_is_off_by_default_and_read_from_its_variable(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
     monkeypatch.setenv("QUIZTONIC_API_KEY_HASHES", HASH_A)
-    assert Settings(_env_file=None).demo.review_dir is None
-    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", "")
-    assert Settings(_env_file=None).demo.review_dir is None
-    monkeypatch.setenv("QUIZTONIC_DEMO_ENABLED", "false")
-    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIR", str(tmp_path))
+    assert Settings(_env_file=None).app.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_APP__REVIEW_DIR", "")
+    assert Settings(_env_file=None).app.review_dir is None
+    monkeypatch.setenv("QUIZTONIC_APP__ENABLED", "false")
+    monkeypatch.setenv("QUIZTONIC_APP__REVIEW_DIR", str(tmp_path))
     settings = Settings(_env_file=None)
-    assert settings.demo.review_dir == tmp_path and settings.demo_enabled is False
-    monkeypatch.setenv("QUIZTONIC_DEMO__REVIEW_DIRR", str(tmp_path))
+    assert settings.app.review_dir == tmp_path and settings.app.enabled is False
+    monkeypatch.setenv("QUIZTONIC_APP__REVIEW_DIRR", str(tmp_path))
     with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
+@pytest.mark.parametrize(
+    ("old", "new"),
+    [
+        ("QUIZTONIC_DEMO_ENABLED", "QUIZTONIC_APP__ENABLED"),
+        ("QUIZTONIC_DEMO__REVIEW_DIR", "QUIZTONIC_APP__REVIEW_DIR"),
+    ],
+)
+@pytest.mark.parametrize("where", ["environment", "dotenv"])
+def test_a_former_demo_setting_name_stops_startup_with_its_new_name(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, old: str, new: str, where: str
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    env_file = tmp_path / ".env"
+    env_file.write_text(f"{old}=/secret/place\n" if where == "dotenv" else "", encoding="utf-8")
+    if where == "environment":
+        monkeypatch.setenv(old, "/secret/place")
+    with pytest.raises(RenamedSettingError, match=f"{old} is now {new}") as caught:
+        Settings(_env_file=env_file)
+    assert "/secret/place" not in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    ("text", "hint"), [("demo_enabled = false\n", "enabled in [app]"), ("[demo]\n", "[app]")]
+)
+def test_a_former_demo_name_in_the_settings_file_names_its_new_place(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, text: str, hint: str
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
+    toml_file = tmp_path / "quiztonic.toml"
+    toml_file.write_text(text, encoding="utf-8")
+    monkeypatch.setenv("QUIZTONIC_CONFIG_FILE", str(toml_file))
+    with pytest.raises(ConfigFileError, match=re.escape(hint)):
         Settings(_env_file=None)
 
 

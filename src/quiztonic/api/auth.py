@@ -9,7 +9,7 @@ then gives the route the key id (``session`` for a browser session) and declares
 ``HTTPBearer`` scheme in OpenAPI.
 
 **Same origin for changes made with the session.** The browser sends the cookie by itself, and
-``SameSite=Strict`` looks only at the site: a page on ``demo.example.dev`` is the same site as
+``SameSite=Strict`` looks only at the site: a page on ``blog.example.dev`` is the same site as
 ``app.example.dev``. So any change (every method but GET, HEAD and OPTIONS) authenticated by the
 cookie must come from this server's own page: its ``Origin`` must name the host the request was
 sent to, else 403 ``cross_origin``. A bearer key is never sent by the browser on its own, so it

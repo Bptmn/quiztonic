@@ -103,14 +103,14 @@ async def test_the_review_route_is_gated_only_when_review_mode_is_on(
 
     off = create_app(api_settings, service=service)
     sent = _Sent()
-    await off(_scope("/demo/reviews", []), receive, sent)
+    await off(_scope("/app/reviews", []), receive, sent)
     assert sent.status == 404
 
     on_settings = api_settings.model_copy(
-        update={"demo": api_settings.demo.model_copy(update={"review_dir": tmp_path})}
+        update={"app": api_settings.app.model_copy(update={"review_dir": tmp_path})}
     )
     sent = _Sent()
-    await create_app(on_settings, service=service)(_scope("/demo/reviews", []), receive, sent)
+    await create_app(on_settings, service=service)(_scope("/app/reviews", []), receive, sent)
     assert sent.status == 401
 
 

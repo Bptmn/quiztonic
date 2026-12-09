@@ -1,6 +1,6 @@
-"""A person's review of a generated quiz, saved by the demo's review mode (C-49).
+"""A person's review of a generated quiz, saved by the web app's review mode (C-49).
 
-The demo page sends a ``ReviewSubmission``: the API response it received, the options it
+The web app sends a ``ReviewSubmission``: the API response it received, the options it
 requested, and the reviewer's verdict on every option, felt difficulty, defect tags and
 comments. The server stores it as a ``ReviewRecord``, with a copy of the source and what it
 knows of its own build. ``quiztonic reviews summary`` reads the records back.
@@ -91,7 +91,7 @@ class QuizReview(_ReviewModel):
 
 
 class ReviewSubmission(_ReviewModel):
-    """What the demo page sends: the source bytes, when there are any, come as a file part."""
+    """What the web app sends: the source bytes, when there are any, come as a file part."""
 
     source_kind: SourceKind
     url: str | None = Field(default=None, max_length=2048)

@@ -27,7 +27,7 @@ def test_landing_page_fonts_are_next_to_it() -> None:
         assert (SITE / font).is_file(), font
 
 
-def test_landing_page_fonts_match_the_demo_page() -> None:
+def test_landing_page_fonts_match_the_web_app() -> None:
     # One typeface set for the product: the site keeps a copy because Pages serves site/ alone.
     for font in API_FONTS.iterdir():
         copy = SITE / "fonts" / font.name

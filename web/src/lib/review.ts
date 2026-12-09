@@ -1,5 +1,5 @@
 // Review mode (C-49): the owner's judgement of a quiz made from their own document. The server
-// turns it on (QUIZTONIC_DEMO__REVIEW_DIR) by marking <body data-review-mode="on">.
+// turns it on (QUIZTONIC_APP__REVIEW_DIR) by marking <body data-review-mode="on">.
 import type { Question, QuizResult } from "../api/types";
 import type { Session } from "./session";
 
@@ -88,7 +88,7 @@ export function progressText(session: Session): string {
   return `${felt} / ${counted.length} felt difficulties · ${plural(modified, "option")} changed · ${plural(flagged, "question")} with a flaw${skipped ? ` · ${skipped} not counted` : ""}`;
 }
 
-/** The record POST /demo/reviews validates (domain/review.py, ReviewSubmission). */
+/** The record POST /app/reviews validates (domain/review.py, ReviewSubmission). */
 export function submission(session: Session) {
   const review = session.review!;
   const source = session.source;

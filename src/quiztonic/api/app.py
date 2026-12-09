@@ -17,7 +17,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
 from quiztonic.api.auth import ApiKeyGateMiddleware
-from quiztonic.api.demo import router as demo_router
 from quiztonic.api.limits import (
     QUIZ_PATH_PREFIX,
     REVIEW_PATH,
@@ -31,6 +30,7 @@ from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.review import router as review_router
 from quiztonic.api.routes import router
 from quiztonic.api.session import router as session_router
+from quiztonic.api.webapp import router as webapp_router
 from quiztonic.config import Settings
 from quiztonic.domain.sessions import derive_session_keys
 from quiztonic.observability.logging import configure_logging
@@ -103,7 +103,7 @@ def create_app(
         max_file_mb=settings.limits.max_file_mb,
         max_chars=settings.limits.max_chars,
     )
-    review_mode = settings.demo_enabled and settings.demo.review_dir is not None
+    review_mode = settings.app.enabled and settings.app.review_dir is not None
     app.add_middleware(
         ApiKeyGateMiddleware,
         paths={QUIZ_PATH_PREFIX, UPLOAD_PATH, *([REVIEW_PATH] if review_mode else [])},
@@ -122,8 +122,8 @@ def create_app(
     app.include_router(router, prefix="/v1")
     app.include_router(memory_router, prefix="/v1")
     app.include_router(session_router, prefix="/v1")
-    if settings.demo_enabled:
-        app.include_router(demo_router)
+    if settings.app.enabled:
+        app.include_router(webapp_router)
     if review_mode:  # C-49
         app.include_router(review_router)
     return app

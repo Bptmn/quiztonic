@@ -17,7 +17,7 @@ import pytest
 from fastapi import FastAPI
 
 from quiztonic.api.app import create_app
-from quiztonic.config import DemoSettings, Settings
+from quiztonic.config import AppSettings, Settings
 from quiztonic.service import QuizService
 
 PUBLIC = {
@@ -35,13 +35,13 @@ PUBLIC = {
     ("GET", "/redoc"),
     # The web app's shell, scripts and fonts: it asks for the key before any call.
     ("GET", "/"),
-    ("GET", "/demo"),
-    ("GET", "/demo/play"),
-    ("GET", "/demo/results"),
-    ("GET", "/demo/quizzes"),
-    ("GET", "/demo/quizzes/{quiz_id}"),
-    ("GET", "/demo/assets/{name}"),
-    ("GET", "/demo/fonts/{name}"),
+    ("GET", "/app"),
+    ("GET", "/app/play"),
+    ("GET", "/app/results"),
+    ("GET", "/app/quizzes"),
+    ("GET", "/app/quizzes/{quiz_id}"),
+    ("GET", "/app/assets/{name}"),
+    ("GET", "/app/fonts/{name}"),
 }
 WRONG_KEY = {"Authorization": "Bearer qt_not_a_key_of_this_server"}
 _PARAMETER = re.compile(r"\{[^}]+\}")
@@ -61,7 +61,7 @@ def _routes(app: FastAPI) -> Iterator[tuple[str, str]]:
 
 @pytest.fixture
 def full_settings(api_settings: Settings, tmp_path: Path) -> Settings:
-    return api_settings.model_copy(update={"demo": DemoSettings(review_dir=tmp_path / "reviews")})
+    return api_settings.model_copy(update={"app": AppSettings(review_dir=tmp_path / "reviews")})
 
 
 @pytest.fixture
@@ -83,7 +83,7 @@ def test_the_route_table_is_read_whole(routes: set[tuple[str, str]]) -> None:
         ("POST", "/v1/quizzes"),
         ("POST", "/v1/quizzes/from-file"),
         ("GET", "/v1/quizzes/{quiz_id}"),
-        ("POST", "/demo/reviews"),
+        ("POST", "/app/reviews"),
     } <= routes
 
 

@@ -23,11 +23,11 @@ describe("options", () => {
 
 describe("router", () => {
   it("reads every screen address and writes it back", () => {
-    for (const path of ["/demo", "/demo/play", "/demo/results", "/demo/quizzes", "/demo/quizzes/q%201"]) {
+    for (const path of ["/app", "/app/play", "/app/results", "/app/quizzes", "/app/quizzes/q%201"]) {
       expect(href(parse(path))).toBe(path);
     }
-    expect(parse("/demo/quizzes/q%201")).toEqual({ name: "stored", id: "q 1" });
-    expect(parse("/demo/quizzes/")).toEqual({ name: "library" });
+    expect(parse("/app/quizzes/q%201")).toEqual({ name: "stored", id: "q 1" });
+    expect(parse("/app/quizzes/")).toEqual({ name: "library" });
   });
 });
 

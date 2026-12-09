@@ -1,22 +1,22 @@
 /* "Carnet": light, flash cards, hard shadows (C-63). The same palette and typefaces as the
    landing page in site/ (tests/unit/test_site.py). Typefaces served by the API itself
-   (GET /demo/fonts/…, from api/static/fonts/), SIL Open Font License 1.1. */
+   (GET /app/fonts/…, from api/static/fonts/), SIL Open Font License 1.1. */
 @font-face {
   font-family: "Bricolage Grotesque";
-  src: url("/demo/fonts/bricolage-grotesque.woff2") format("woff2");
+  src: url("/app/fonts/bricolage-grotesque.woff2") format("woff2");
   font-weight: 400 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Literata";
-  src: url("/demo/fonts/literata.woff2") format("woff2");
+  src: url("/app/fonts/literata.woff2") format("woff2");
   font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Literata";
-  src: url("/demo/fonts/literata-italic.woff2") format("woff2");
+  src: url("/app/fonts/literata-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
