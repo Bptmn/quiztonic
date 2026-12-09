@@ -123,9 +123,9 @@ git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
 
 Options: `--review` to judge each question (reviews stay on your machine), `--dev` to reload on code changes.
 
-On a server of your own, set `QUIZTONIC_APP_PASSWORD` (15 characters or more): the web app then opens with a sign-in screen and keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
-
 **With Docker or the API**: create a client key, start the container, then call `/v1/quizzes/…`. Step-by-step guide: [docs/operations.md](docs/operations.md#1-starting). The interactive API contract is served at `/docs`.
+
+**On a server of your own**: set `QUIZTONIC_APP_PASSWORD` (15 characters or more) and the web app opens with a sign-in screen, then keeps the browser signed in for 30 days ([operations](docs/operations.md#a-password-for-the-web-app)).
 
 ## 🔒 Security
 

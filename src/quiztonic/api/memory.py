@@ -75,7 +75,7 @@ async def delete_all_quizzes(api_key_id: ApiKeyId, store: StoreDep) -> Response:
 
 
 @router.get("/{quiz_id}", responses=_ONE_PROBLEMS)
-async def get_quiz(quiz_id: QuizId, api_key_id: ApiKeyId, store: StoreDep) -> StoredQuiz:
+async def get_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> StoredQuiz:
     """A stored quiz in full, as it was delivered, with its attempts."""
     stored = await store.get(quiz_id, owner=api_key_id)
     if stored is None:
@@ -84,7 +84,7 @@ async def get_quiz(quiz_id: QuizId, api_key_id: ApiKeyId, store: StoreDep) -> St
 
 
 @router.delete("/{quiz_id}", status_code=204, responses=_ONE_PROBLEMS)
-async def delete_quiz(quiz_id: QuizId, api_key_id: ApiKeyId, store: StoreDep) -> Response:
+async def delete_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> Response:
     """Delete a stored quiz and its attempts."""
     if not await store.delete(quiz_id, owner=api_key_id):
         raise _not_found()
@@ -93,7 +93,7 @@ async def delete_quiz(quiz_id: QuizId, api_key_id: ApiKeyId, store: StoreDep) ->
 
 @router.post("/{quiz_id}/attempts", status_code=201, responses=_ATTEMPT_PROBLEMS)
 async def add_attempt(
-    quiz_id: QuizId, body: AttemptIn, api_key_id: ApiKeyId, store: StoreDep
+    api_key_id: ApiKeyId, quiz_id: QuizId, body: AttemptIn, store: StoreDep
 ) -> Attempt:
     """Record an attempt at a stored quiz; the server scores it against the right answers."""
     try:
