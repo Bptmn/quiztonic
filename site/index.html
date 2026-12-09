@@ -35,13 +35,14 @@ p, ul, ol { margin: 0; }
 code { font-family: var(--mono); }
 .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)); }
 .section { padding-block: clamp(64px, 9vw, 112px); }
-.band { border-block: 2px solid var(--ink); }
-.band-white { background: var(--paper); }
-.band-night { background: var(--ink); color: #fff; }
-.band-marker { background: var(--marker); }
+.framed { padding-block: clamp(40px, 6vw, 72px); }
+.frame { padding: clamp(32px, 5vw, 56px); border-radius: 28px; border: 2px solid var(--ink); }
+.frame-night { background: var(--ink); color: #fff; box-shadow: 8px 8px 0 var(--cta); }
+.frame-marker { background: var(--marker); box-shadow: 8px 8px 0 var(--ink); }
+.frame-white { background: var(--paper); box-shadow: 8px 8px 0 var(--ink); }
 .h2 { font-size: clamp(34px, 4.6vw, 48px); font-weight: 800; }
 .lede { font-family: var(--serif); font-size: clamp(17px, 1.8vw, 19px); color: var(--muted); max-width: 700px; }
-.band-night .lede { color: var(--night-text); }
+.frame-night .lede { color: var(--night-text); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 56px); align-items: end; margin-bottom: 48px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 14px; border: 2px solid var(--ink); background: var(--cta); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 4px 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
 .btn:hover { color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
@@ -60,7 +61,7 @@ code { font-family: var(--mono); }
 .nav .gh { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
 
 /* 1. Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); align-items: center; padding-block: 48px 112px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 72px); align-items: center; padding-block: 48px clamp(48px, 7vw, 80px); }
 .hero-text { display: flex; flex-direction: column; gap: 26px; }
 .pill { align-self: flex-start; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); font-weight: 600; font-size: 14px; }
 .hero h1 { font-size: clamp(44px, 6.2vw, 70px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
@@ -85,13 +86,21 @@ code { font-family: var(--mono); }
 .quote mark { background: var(--marker); color: inherit; }
 .quote-where { font-family: var(--sans); font-weight: 600; font-size: 13px; white-space: nowrap; }
 .stamp { position: absolute; right: -8px; bottom: 0; padding: 8px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--cta); }
-.formats { display: flex; gap: 10px 30px; align-items: center; flex-wrap: wrap; padding-block: 24px; font-weight: 600; font-size: 17px; }
-.formats em { font-family: var(--serif); font-weight: 400; color: var(--muted); }
+.formats { padding-bottom: clamp(40px, 6vw, 64px); }
+.formats-title { font-family: var(--serif); color: var(--muted); margin-bottom: 16px; }
+.formats-title b { font-family: var(--sans); color: var(--ink); }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.chip-format { display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border-radius: 999px; background: var(--paper); border: 2px solid var(--ink); font-weight: 600; font-size: 16px; }
+.chip-icon { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -0.03em; }
+.chip-icon .ico { width: 19px; height: 19px; }
 
 /* 2. Features */
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
-.features h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-.features p { font-size: 16px; color: var(--muted); }
+.feat-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.feat-icon { flex: none; width: 50px; height: 50px; border-radius: 14px; background: var(--mint); border: 2px solid var(--ink); color: var(--green); display: grid; place-items: center; }
+.feat-icon .ico { width: 24px; height: 24px; }
+.features h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.features p { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
 
 /* 3. Workflow */
 .workflow { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); gap: clamp(40px, 6vw, 64px); align-items: start; }
@@ -172,7 +181,6 @@ thead .qt { background: var(--marker); }
   .split { align-items: start; }
   .workflow-intro { position: static; }
   .features, .layers, .guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero { padding-bottom: 80px; }
 }
 @media (max-width: 600px) {
   body { font-size: 17px; }
@@ -183,6 +191,7 @@ thead .qt { background: var(--marker); }
   table { font-size: 14px; }
   th, td { padding: 10px 12px; }
   .cta .btn { white-space: normal; }
+  .frame { padding: 24px; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -236,12 +245,19 @@ thead .qt { background: var(--marker); }
     </div>
   </section>
 
-  <section class="band band-white" aria-label="Formats">
-    <div class="wrap formats">
-      <em>Reads</em>
-      <span>PDF and scans</span><span>Word</span><span>PowerPoint</span><span>OpenDocument</span><span>EPUB</span><span>Subtitles</span><span>Photos of text</span><span>Markdown</span><span>Web pages</span>
-      <em>in French and English</em>
-    </div>
+  <section class="wrap formats" aria-label="Formats">
+    <p class="formats-title"><b>Reads nine formats,</b> in French and English</p>
+    <ul class="chips">
+        <li class="chip-format"><span class="chip-icon" style="background: #C8372D" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>PDF and scans</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #2B5CAA" aria-hidden="true">W</span>Word</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #C4461C" aria-hidden="true">P</span>PowerPoint</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #1F7A4D" aria-hidden="true">O</span>OpenDocument</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #6E4A9E" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg></span>EPUB</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #14213D" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h4M14 15h3M7 11h10"/></svg></span>Subtitles</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #D08A00" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Photos of text</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #3D4A63" aria-hidden="true">M↓</span>Markdown</li>
+        <li class="chip-format"><span class="chip-icon" style="background: #1D74B8" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Web pages</li>
+    </ul>
   </section>
 
   <!-- 2. Features -->
@@ -249,21 +265,18 @@ thead .qt { background: var(--marker); }
     <h2 class="h2">Not a chatbot asked for a quiz</h2>
     <p class="lede" style="margin-top: 14px">It proves each answer from the text, spreads the questions over the whole document, and tells you what each quiz cost.</p>
     <div class="features">
-      <div class="card shadow"><h3>Every answer quoted</h3><p>Word for word, with its page, slide or timestamp. A quote not in the document is thrown out.</p></div>
-      <div class="card shadow"><h3>A second opinion</h3><p>An AI from another family re-checks each answer; a third, blind to the key, settles the doubts.</p></div>
-      <div class="card shadow"><h3>The whole document</h3><p>One part per question, so the last chapter gets its share.</p></div>
-      <div class="card shadow"><h3>Three levels</h3><p>Recognize a fact, understand a passage, or combine two places.</p></div>
-      <div class="card shadow"><h3>Scans read too</h3><p>Pages without text go to a vision model, page by page.</p></div>
-      <div class="card shadow"><h3>Cost on every quiz</h3><p>In real dollars, per task. Never a silent zero.</p></div>
-      <div class="card shadow"><h3>Under two minutes</h3><p>Past the deadline you get the questions already checked, not an error.</p></div>
-      <div class="card shadow"><h3>A page to play it</h3><p>One card at a time, the proof under each answer, the score by level.</p></div>
-      <div class="card shadow"><h3>An API to plug in</h3><p>A documented REST contract, client keys, standard error codes.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg></span><h3>Every answer quoted</h3></div><p>Word for word, with its page, slide or timestamp. A quote not in the document is thrown out.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>A second opinion</h3></div><p>An AI from another family re-checks each answer; a third, blind to the key, settles the doubts.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 10h7M9 14h7M9 18h4"/></svg></span><h3>The whole document</h3></div><p>One part per question, so the last chapter gets its share, scanned pages included.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5M12 20V10M19 20V4"/></svg></span><h3>Three levels</h3></div><p>Recognize a fact, understand a passage, or combine two places.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5"/><path d="M15.5 9.5a5 5 0 1 1-6 6"/></svg></span><h3>Cost on every quiz</h3></div><p>In real dollars, task by task. Never a silent zero.</p></div>
+      <div class="card shadow"><div class="feat-head"><span class="feat-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3>A page and an API</h3></div><p>Play it one card at a time, or plug in the documented REST API.</p></div>
     </div>
   </section>
 
   <!-- 3. Workflow -->
-  <section id="how" class="band-night">
-    <div class="wrap section workflow">
+  <section id="how" class="wrap framed">
+    <div class="frame frame-night workflow">
       <div class="workflow-intro">
         <h2 class="h2">A workflow, not an agent</h2>
         <p class="lede">A quiz is a LangGraph workflow with one node per stage. The models never choose the steps, so each stage's cost and failure are known.</p>
@@ -297,8 +310,8 @@ thead .qt { background: var(--marker); }
   </section>
 
   <!-- 5. Cost -->
-  <section id="cost" class="band band-marker">
-    <div class="wrap section cost">
+  <section id="cost" class="wrap framed">
+    <div class="frame frame-marker cost">
       <div class="cost-intro">
         <h2 class="h2">About two cents a quiz</h2>
         <p class="lede">A small model writes, a model of another family checks, and the code throws out bad quotes before anything else is paid for.</p>
@@ -334,8 +347,8 @@ thead .qt { background: var(--marker); }
   </section>
 
   <!-- 7. Architecture -->
-  <section id="architecture" class="band band-white">
-    <div class="wrap section">
+  <section id="architecture" class="wrap framed">
+    <div class="frame frame-white">
       <div class="split">
         <h2 class="h2">One container, nothing stored</h2>
         <p class="lede">A stateless API in layers that a test enforces. Models are routed per task, and the measuring tools stay out of the image.</p>
