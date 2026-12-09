@@ -69,6 +69,7 @@ quiztonic/
 │   │   ├── quiz.py               # Question, Citation, Quiz
 │   │   ├── report.py             # GenerationReport, CostBreakdown
 │   │   ├── review.py             # demo review records: ReviewSubmission, ReviewRecord (C-49)
+│   │   ├── memory.py             # quiz memory: stored quiz, summary, attempt, scoring (F-42)
 │   │   └── errors.py             # domain exceptions with a stable machine code
 │   ├── ingestion/
 │   │   ├── sources.py            # ingest(): source → Document; ingest_page(): web page → Document
@@ -115,16 +116,19 @@ quiztonic/
 │   │   ├── runtime.py            # runtime context: budget, deadline, collector
 │   │   ├── graph.py              # parent graph and slot subgraph
 │   │   └── assemble.py           # final quiz and report
+│   ├── storage/
+│   │   └── quizzes.py            # QuizStore: the quiz memory in one SQLite file (F-42, C-66)
 │   ├── api/
-│   │   ├── app.py                # FastAPI factory, lifespan
-│   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog)
+│   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
+│   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
 │   │   ├── demo.py               # test page GET /demo
 │   │   ├── static/demo.html      # the test page itself
 │   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
 │   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
-│   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready
-│   │   ├── schemas.py            # API DTOs of the requests; the response reuses the domain QuizResult
+│   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready; stores each quiz
+│   │   ├── memory.py             # quiz memory routes: list, read, delete, attempts (F-42)
+│   │   ├── schemas.py            # API DTOs of the requests; the response is the domain QuizResult plus its id
 │   │   ├── auth.py               # client key: gate before the body, and the route dependency
 │   │   ├── disconnect.py         # cancels a quiz whose client disconnected
 │   │   ├── problems.py           # RFC 9457 errors
@@ -159,9 +163,10 @@ quiztonic/
 
 ### Layering rule
 
-`domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` depends on those three; `service` orchestrates; `api` depends only on `service`, `domain` and `wiring`, the composition root that builds the real dependencies. Every layer may use `config`, `observability.logging` and `png`. Further details:
+`domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` depends on those three; `service` orchestrates; `storage` (the quiz memory, F-42) depends on `domain` only; `api` depends only on `service`, `storage`, `domain` and `wiring`, the composition root that builds the real dependencies. Every layer may use `config`, `observability.logging` and `png`. Further details:
 
 - `retrieval` may use `llm`: the embeddings adapter is a model call and shares cost tracking, the response cache and error classification;
+- `storage` stays out of `service` and the graph: generation knows nothing of the quiz memory, the API stores the quiz it delivers (`api/routes.py`) and the lifespan opens the store, so the measurement commands never write to it;
 - `observability.tracing` sits at the level of `service`: a trace's metadata names prompt versions and costs;
 - `smoke` (live check) renders the real prompts: it sits above `generation`;
 - the product command line (`cli`) has `hash-key` only. The measurement commands (`cli.measure`: benches, replays, checks) measure the internal packages and may therefore use them (`generation`, `ingestion`, `llm`, `wiring`), but nothing in the product imports them. They run the code of the `evals/` folder, which the installed package does not ship: `cli` adds them only if the checkout the package is installed from (editable install, `uv sync`) contains `evals/`, never from the current directory. The Docker image therefore has only `hash-key`.
@@ -198,7 +203,8 @@ sequenceDiagram
     end
     G->>G: replan (replacements) or finalize
     S-->>A: QuizResult (quiz + report)
-    A-->>C: 200 JSON
+    A->>A: quiz memory: store it under the key (F-42)
+    A-->>C: 200 JSON (quiz, report, id)
 ```
 
 The service creates the deadline when the request is received: ingestion (OCR included) and indexing use the same time budget as generation.
@@ -235,7 +241,7 @@ flowchart TD
 
 - **Parent graph:** `plan` → fan-out `Send("solve_slot", {"slot": s})` for each slot → `replan`. LangGraph runs `replan` only once every slot of the wave has finished. `replan` starts a wave of replacements through `Send`, or moves on to `finalize`. A wave holds at most as many slots as there are attempts left in the budget: a replacement that could not start would inflate `report.replacements`. The first failed slots, in the order of their ids, are replaced.
 - **`solve_slot` subgraph:** a compiled graph used as a node. Each step (generation, precheck, verification, blind check) is a visible step in the LangSmith trace. `blind_check` runs only when the verifier confirms the key without being able to decide on at least one option ([verification.md](verification.md#blind-check)).
-- **No checkpointer:** a request is a single, stateless run (D2, N-12).
+- **No checkpointer:** a request is a single, stateless run (D2, N-12); the quiz memory keeps the delivered quiz, outside the graph (F-42).
 
 ### State and context
 

@@ -19,3 +19,5 @@ evals/datasets/bench-v*/downloads
 .claude/launch.json
 .claude/settings.local.json
 .claude/worktrees/
+# The quiz memory of start.sh and make run (C-66): quizzes and scores, never versioned.
+/data/

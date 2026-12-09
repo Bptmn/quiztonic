@@ -52,7 +52,7 @@ RAG demos are many, and few public projects show **measured, replayable quality*
 ### 4.1 Non-goals of v1
 
 - **Monetisation:** no billing, self-service sign-up or terms of service.
-- **Content persistence:** QuizTonic stores no document, passage, embedding or quiz between two requests. No persistent vector store (decision D2, [decisions.md](decisions.md)).
+- **Content persistence:** QuizTonic stores no document, passage or embedding between two requests, and no persistent vector store (decision D2, [decisions.md](decisions.md)). The only thing it keeps is each delivered quiz, for its owner to find again (F-42, C-66).
 - **Asynchronous execution:** no jobs, webhooks or polling. The API is synchronous (Q-14 for after v1).
 - **Streaming** of results (SSE) on the API side.
 - **User interface:** no UI in v1. The core must however be easy to plug into a future UI (requirement F-12).
@@ -213,6 +213,7 @@ Priorities: **P0** = MVP; **P1** = v1, delivered by the iterations after the MVP
 | F-19 | P0 | **Normalised errors** in the Problem Details format (RFC 9457), with a stable machine code. | Codes covered at least: 400, 401, 413, 415, 422, 429 (with `Retry-After`), 502 or 503 (OpenRouter or models unavailable). Each machine code is documented and tested. |
 | F-20 | P0 | **Operations endpoints:** `health` (liveness) and `ready` (valid configuration and OpenRouter reachable). | Used by the Docker healthcheck. Neither consumes LLM tokens. |
 | F-21 | P0 | **Correlation:** each response exposes a `request_id` and a `trace_id`. | Both appear in the headers, the report, the logs and the trace. |
+| F-42 | P1 | **Quiz memory:** every delivered quiz is kept for the client key that made it, which can list it, read it again, retake it (attempts scored by the server) and delete it, one quiz or all. The document is never kept; a quiz expires after a retention period. Decided by the maintainer on 2026-12-09. | A key never reaches another key's quiz (404). Stored rows hold the quiz and its quotes, never a passage no question quotes (tested). Retention and a per-key cap are settings. A quiz that cannot be stored is still delivered. |
 
 ### 7.5 Authentication and limits
 
@@ -309,7 +310,7 @@ Priorities: **P0** = MVP; **P1** = v1, delivered by the iterations after the MVP
 |---|---|---|---|
 | N-10 | P0 | Retries with backoff on OpenRouter's transient errors, with a timeout per call. | Tested with a simulated client (5xx error, 429, timeout). |
 | N-11 | P0 | Model outputs **structured and validated** by schema. An invalid output counts as a failed attempt, never as a crash. | No 500 on the evaluation set nor in the output fuzzing tests. |
-| N-12 | P0 | The service keeps no business state between two requests. A restart loses nothing but the rate-limit counters. | Documented. Tested by a restart in CI (smoke). |
+| N-12 | P0 | The service keeps no business state between two requests, except the quiz memory (F-42), a file that outlives a restart. A restart loses nothing else but the rate-limit counters. | Documented. Tested by a restart in CI (smoke). |
 
 ### 8.4 Security and privacy
 

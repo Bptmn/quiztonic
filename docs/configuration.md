@@ -46,12 +46,16 @@ Every setting QuizTonic reads, its default and its effect, and how settings are 
 | `QUIZTONIC_CORS_ORIGINS` | empty | CORS (F-12) |
 | `QUIZTONIC_DEMO_ENABLED` | `true` | Test page `GET /demo` (and redirect of `/`) |
 | `QUIZTONIC_DEMO__REVIEW_DIR` | empty | Review mode of the test page (C-49, [api.md](api.md#demo-page-review-mode)): folder where `POST /demo/reviews` saves the reviews; empty, the route does not exist. `./start.sh --review` sets it to `.reviews/` of the main checkout; without `--review`, `start.sh` clears it for its server |
+| `QUIZTONIC_MEMORY__ENABLED` | `true` | Quiz memory (F-42, C-66, [api.md](api.md#quiz-memory)): every delivered quiz is kept for its client key; `false` keeps nothing, and the memory routes answer 404 `memory_disabled` |
+| `QUIZTONIC_MEMORY__PATH` | `data/quiztonic.sqlite` | The SQLite file, relative to the working directory unless absolute; its folder is created readable by its owner only. `./start.sh` uses `data/` of the main checkout, the Docker image `/app/data/quiztonic.sqlite` in a volume |
+| `QUIZTONIC_MEMORY__SCOPE` | `key` | `key`: each client key sees only its own quizzes; `instance`: every key of the server sees them all, for one user whose key changes at every start (`./start.sh` sets it) |
+| `QUIZTONIC_MEMORY__RETENTION_DAYS`, `__MAX_QUIZZES` | `90`, `500` | Days a quiz is kept (0: until deleted); quizzes kept per scope (one key, or the whole server), the oldest deleted first |
 | `QUIZTONIC_LOG_FORMAT` | `auto` | Log rendering: `auto` (readable lines if stdout is a terminal, JSON otherwise), `console` or `json` ([operations.md](operations.md)) |
 | `QUIZTONIC_TRACE_CONTENT` | `masked` | Document text in LangSmith traces: `masked` (structure, verdicts, codes, numbers and costs only) or `full` (F-31, [operations.md](operations.md)) |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Tracing (EU region possible; the key must belong to the endpoint's region) |
 
 ## Bounds and loading
 
-- **Bounds checked at startup:** durations and the budget factor > 0, concurrency and caps ≥ 1, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S`, `MIN_CHARS` and `VERIFICATION_HEDGE_S` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`, `OCR__MAX_OUTPUT_TOKENS` ≥ 256; the other ranges (`BATCH_SIZE`, `OCR__SIDE_PX`, `WEB__*`) are given in their rows.
+- **Bounds checked at startup:** durations and the budget factor > 0, concurrency and caps ≥ 1 (`MEMORY__MAX_QUIZZES` included), `MEMORY__RETENTION_DAYS`, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S`, `MIN_CHARS` and `VERIFICATION_HEDGE_S` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`, `OCR__MAX_OUTPUT_TOKENS` ≥ 256; the other ranges (`BATCH_SIZE`, `OCR__SIDE_PX`, `WEB__*`) are given in their rows.
 - **Loading `.env`:** the LangSmith SDK reads only environment variables: outside Docker, `.env` is loaded by `uv run --env-file .env` (targets `make run`, `make demo` and `make quality-*`).
 - **Precedence:** a variable already present in the environment wins over `.env`, in uv as in pydantic-settings: `start.sh` uses this to replace the key hashes with that of an ephemeral key.

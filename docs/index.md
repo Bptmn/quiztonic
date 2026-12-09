@@ -24,7 +24,7 @@ Each fact lives on one page; other pages link to it rather than repeat it.
 | [generation.md](generation.md) | Generator input and output schema, difficulty levels, prompts, generation settings | Change a prompt, a level or a generation setting |
 | [verification.md](verification.md) | Deterministic prechecks, the LLM verifier, aggregation in code, blind check, duplicates, assembly | Change a check, a verifier rule or the assembly |
 | [models-and-costs.md](models-and-costs.md) | Model port, routing per task, catalog validation, data policy, cost tracking, cost and latency figures | Change a model, a provider setting, cost accounting |
-| [api.md](api.md) | Endpoints, request and response, RFC 9457 errors, client keys, the `/demo` page and its review mode | Add or change a route, an error code, the demo page |
+| [api.md](api.md) | Endpoints, request and response, the quiz memory, RFC 9457 errors, client keys, the `/demo` page and its review mode | Add or change a route, an error code, the demo page, what is stored |
 | [configuration.md](configuration.md) | Every `QUIZTONIC_*` variable, its default and its effect | Add or change a setting |
 | [operations.md](operations.md) | Running the service: start, client keys and rotation, OpenRouter spend cap, LangSmith traces, logs, limits, response cache, updates | Run, deploy or observe the service |
 | [development.md](development.md) | Tests and their doubles, CI, tooling, dependencies, P1 anchor points, build order, early risks | Run the checks, add a dependency, write a test |
@@ -48,7 +48,7 @@ Outside `docs/`:
 ## The architecture in brief
 
 - **Request flow:** `api/routes.py` → `QuizService.generate` (`service.py`) → ingestion → passage index → LangGraph graph → assembled quiz with a `GenerationReport` (cost, coverage, warnings).
-- **Layers** (checked by `tests/unit/test_layers.py`): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those three; `service` orchestrates; `wiring` builds the real dependencies; `api` uses `service`, `domain` and `wiring`. A new top-level module needs a layer there.
+- **Layers** (checked by `tests/unit/test_layers.py`): `domain` depends on nothing; `ingestion`, `retrieval` and `llm` depend on `domain`; `generation` on those three; `service` orchestrates; `storage` (the quiz memory) depends on `domain` only; `wiring` builds the real dependencies; `api` uses `service`, `storage`, `domain` and `wiring`. A new top-level module needs a layer there.
 - **The graph:** `plan` (N equal zones for N questions, deterministic and seeded) → one `Send("solve_slot")` per slot (generate → prechecks → verify → blind check → accept or regenerate) → `replan` (replacement waves) → finalize. Objects that cannot be serialized live in the LangGraph runtime context (`GenerationContext`), not in the state.
 - **Models** are routed per task through OpenRouter; generation and verification must come from different families.
 - **The product CLI** has `hash-key` only; the measurement commands live in `cli/measure/` and exist only in a checkout that holds `evals/`, so the Docker image has none.
@@ -58,7 +58,8 @@ Outside `docs/`:
 ```
 src/quiztonic/
   domain/        models and errors shared by every layer: sources, Document, passages, options,
-                 Quiz, GenerationReport, review records, client keys (api_keys.py), stable error
+                 Quiz, GenerationReport, review records, stored quizzes and attempts (memory.py),
+                 client keys (api_keys.py), stable error
                  codes (errors.py)
   ingestion/     sources.py (entry), detect.py (format by content), ooxml.py (ZIP-based files:
                  checks before any parser), one reader per format (pdf, word, powerpoint,
@@ -73,9 +74,10 @@ src/quiztonic/
                  checks.py (deterministic prechecks), verifier.py, blind.py, quotes.py, grid.py,
                  assemble.py, runtime.py (budget, deadline, collector), schemas.py
   observability/ logging.py (structlog, request and trace ids), tracing.py (LangSmith)
-  api/           app.py (create_app), deps.py, routes.py, schemas.py (request DTOs), auth.py
-                 (client keys), limits.py, middleware.py, problems.py (RFC 9457), demo.py and
-                 static/ (/demo), review.py (review mode)
+  storage/       quizzes.py (QuizStore: the quiz memory in one SQLite file)
+  api/           app.py (create_app), deps.py, routes.py, memory.py (quiz memory routes),
+                 schemas.py (request DTOs), auth.py (client keys), limits.py, middleware.py,
+                 problems.py (RFC 9457), demo.py and static/ (/demo), review.py (review mode)
   cli/           product CLI (hash-key); tracing.py (--langsmith); measure/ the measurement
                  commands, added only when the checkout holds evals/
   service.py     QuizService: ingestion → index → graph → quiz

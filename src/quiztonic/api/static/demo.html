@@ -282,6 +282,19 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
 .models { display: grid; gap: 4px; font-size: 14px; color: var(--muted); padding-top: 14px; border-top: 2px dashed var(--line-soft); overflow-wrap: anywhere; }
 .models strong { color: var(--ink); }
 .trace { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+/* 5 · My quizzes (the quiz memory) */
+.top-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.library { max-width: 820px; display: grid; gap: 22px; padding-top: 16px; }
+.library-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.library-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.library-item { padding: 18px 22px; display: grid; gap: 10px; box-shadow: 4px 4px 0 var(--ink); }
+.library-item h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.library-meta { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.library-meta strong { color: var(--ink); }
+.library-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.library-actions .btn { min-height: 42px; font-size: 15px; padding: 0 16px; border-radius: 12px; }
+.library-actions .link-btn { margin-left: auto; font-size: 14px; }
+.memory-note { font-size: 14px; color: var(--muted); }
 #review-panel { padding: 24px; display: grid; gap: 16px; }
 #review-panel h2 { font-size: 22px; font-weight: 800; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -290,7 +303,10 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
 <body>
 <header class="top">
   <button id="home" class="brand" type="button" aria-label="QuizTonic, back to the start"><span class="brand-mark" aria-hidden="true">Q</span>quiztonic</button>
-  <span id="top-note" class="top-note"></span>
+  <div class="top-right">
+    <span id="top-note" class="top-note"></span>
+    <button id="nav-library" type="button" class="link-btn">My quizzes</button>
+  </div>
 </header>
 
 <!-- 1 · Document and options -->
@@ -442,10 +458,12 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
         <div class="sticker"><b id="score-n">0</b><span id="score-of">out of 0</span></div>
         <div class="score-text">
           <h1 id="score-title">Nice round!</h1>
+          <p id="memory-note" class="memory-note" hidden></p>
           <ul id="levels" class="levels" aria-label="Score by difficulty"></ul>
           <div class="score-actions">
             <button id="replay" type="button" class="btn btn-primary">Replay the misses</button>
             <button id="new-doc" type="button" class="btn">New document</button>
+            <button id="retake" type="button" class="btn" hidden>Retake the quiz</button>
           </div>
         </div>
       </section>
@@ -495,6 +513,24 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
       <a id="download" href="#" download="quiz.json" style="font-weight:600">Download the quiz (JSON)</a>
       <p id="trace" class="trace"></p>
     </aside>
+  </div>
+</main>
+
+<!-- 5 · My quizzes: the quizzes this server kept (quiz memory) -->
+<main id="view-library" class="view" tabindex="-1" hidden>
+  <div class="library">
+    <div class="library-head">
+      <h1 class="headline">My <mark>quizzes</mark></h1>
+      <button id="library-new" type="button" class="btn btn-primary">Make a new quiz</button>
+    </div>
+    <p id="library-privacy" class="note serif"></p>
+    <section id="library-error" class="problem" role="alert" hidden></section>
+    <p id="library-empty" class="muted" hidden>No quiz kept yet. Every quiz you make here is added to this list.</p>
+    <ul id="library-list" class="library-list"></ul>
+    <div class="row">
+      <button id="library-more" type="button" class="btn" hidden>Show older quizzes</button>
+      <button id="library-clear" type="button" class="link-btn" hidden>Delete every quiz</button>
+    </div>
   </div>
 </main>
 
@@ -567,7 +603,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
   }
 
   function show(view) {
-    for (const id of ["view-setup", "view-wait", "view-quiz", "view-results"]) $(id).hidden = id !== view;
+    for (const id of ["view-setup", "view-wait", "view-quiz", "view-results", "view-library"]) $(id).hidden = id !== view;
     window.scrollTo(0, 0);
     $(view).focus({ preventScroll: true });
   }
@@ -686,6 +722,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
   }
 
   function sourceName(source) {
+    if (source.kind === "stored") return source.title;
     if (source.kind === "file") return source.filename;
     if (source.kind === "url") { try { return new URL(source.url).hostname; } catch (_) { return source.url; } }
     return "your text";
@@ -772,7 +809,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
         showError(title, payload && payload.detail, payload && payload.code);
         return;
       }
-      session = { result: payload, options, source: captured.source, file: captured.file };
+      session = { result: payload, options, source: captured.source, file: captured.file, quizId: payload.id || null };
       if (REVIEW) {
         session.review = newReview(payload);
         session.saved = false;
@@ -924,6 +961,8 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
       fill($("cards"), ...session.cards);
     }
     session.order = order || all.map((_, i) => i);
+    // A full round is an attempt the quiz memory records once, when its results first show.
+    if (!order) session.attemptSent = false;
     $("top-note").textContent = sourceName(session.source);
     goTo(0);
   }
@@ -953,6 +992,9 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
     $("replay").textContent = `Replay the ${misses.length === 1 ? "miss" : `${misses.length} misses`}`;
     $("replay").onclick = () => replay(misses);
     fill($("answers-list"), ...all.map(answerRow));
+    $("retake").hidden = !session.quizId;
+    renderMemoryNote();
+    if (session.quizId && session.attemptSent === false) sendAttempt();
     renderAbout(session.result);
     if (REVIEW && session.review) renderReviewPanel();
     else $("review-panel").hidden = true;
@@ -1030,6 +1072,174 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
     }
     startQuiz(indices);
   }
+
+  // ── My quizzes (quiz memory) ─────────────────────────────────────────────────────────────
+  // The server keeps every quiz it delivers, with its quotes but never the document, under the
+  // client key (docs/api.md#quiz-memory). The page lists them, reopens one to review its
+  // answers, retakes it, and sends each finished round as an attempt the server scores.
+
+  let libraryCursor = null;
+
+  function apiKey() { return $("api-key").value.trim(); }
+  function authHeaders() { return { Authorization: `Bearer ${apiKey()}` }; }
+  function dateText(iso) {
+    return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+
+  function renderMemoryNote() {
+    const note = $("memory-note");
+    if (!session.quizId) { note.hidden = true; return; }
+    note.hidden = false;
+    if (!note.textContent) note.textContent = "Kept in My quizzes: you can review or retake it later.";
+  }
+
+  async function sendAttempt() {
+    session.attemptSent = true;
+    const answers = questions()
+      .filter((q) => session.answers[q.id].checked)
+      .map((q) => ({ question_id: q.id, chosen: [...session.answers[q.id].chosen].sort((a, b) => a - b) }));
+    const note = $("memory-note");
+    try {
+      const response = await fetch(`/v1/quizzes/${encodeURIComponent(session.quizId)}/attempts`, {
+        method: "POST", headers: { ...authHeaders(), "Content-Type": "application/json" }, body: JSON.stringify({ answers }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      const attempt = await response.json();
+      note.textContent = `Kept in My quizzes, with this score (${attempt.score} out of ${attempt.total}).`;
+    } catch (_) {
+      note.textContent = "Kept in My quizzes, but this score could not be saved.";
+    }
+  }
+
+  function libraryError(title, detail) {
+    fill($("library-error"), el("h2", {}, title), detail ? el("p", {}, detail) : null);
+    $("library-error").hidden = false;
+  }
+
+  function privacyText(days) {
+    const kept = days ? `for ${plural(days, "day")}` : "until you delete them";
+    return `Your quizzes are kept on this QuizTonic server ${kept}: the questions, the answers, the quotes from your document and your scores. The document itself is never kept.`;
+  }
+
+  async function openLibrary() {
+    if (pending) return;
+    if (REVIEW && session && session.review && !session.saved && !window.confirm("The review in progress is not saved. Leave it? The draft stays in this browser.")) return;
+    $("top-note").textContent = "";
+    $("library-error").hidden = true;
+    fill($("library-list"));
+    libraryCursor = null;
+    show("view-library");
+    if (!apiKey()) {
+      $("library-privacy").hidden = true;
+      libraryError("The client key is missing", "Enter it on the first page, under the options, then come back.");
+      return;
+    }
+    await loadLibraryPage();
+  }
+
+  async function loadLibraryPage() {
+    const query = new URLSearchParams({ limit: "20" });
+    if (libraryCursor) query.set("cursor", libraryCursor);
+    let page;
+    try {
+      const response = await fetch(`/v1/quizzes?${query}`, { headers: authHeaders() });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) {
+        if (payload && payload.code === "memory_disabled") $("nav-library").hidden = true;
+        libraryError(payload && payload.title ? payload.title : `The server answered ${response.status}`, payload && payload.detail);
+        return;
+      }
+      page = payload;
+    } catch (error) {
+      libraryError("The request failed", error.message || String(error));
+      return;
+    }
+    $("library-privacy").hidden = false;
+    $("library-privacy").textContent = privacyText(page.retention_days);
+    $("library-list").append(...page.items.map(libraryItem));
+    libraryCursor = page.next_cursor;
+    $("library-more").hidden = !libraryCursor;
+    const any = $("library-list").children.length > 0;
+    $("library-empty").hidden = any;
+    $("library-clear").hidden = !any;
+  }
+
+  function libraryItem(item) {
+    const scores = item.attempt_count
+      ? [el("span", {}, "Last score ", el("strong", {}, `${item.last_score}/${item.question_count}`)),
+        el("span", {}, "Best ", el("strong", {}, `${item.best_score}/${item.question_count}`)),
+        el("span", {}, plural(item.attempt_count, "round"))]
+      : [el("span", {}, "Not taken yet")];
+    const review = el("button", { type: "button", class: "btn" }, "Review");
+    const retake = el("button", { type: "button", class: "btn btn-primary" }, "Retake");
+    const remove = el("button", { type: "button", class: "link-btn" }, "Delete");
+    const node = el("li", { class: "sheet library-item" },
+      el("h2", {}, item.title),
+      el("div", { class: "library-meta" },
+        el("span", {}, dateText(item.created_at)),
+        el("span", {}, plural(item.question_count, "question")),
+        ...scores),
+      el("div", { class: "library-actions" }, review, retake, remove));
+    review.addEventListener("click", () => openStored(item.id, "review"));
+    retake.addEventListener("click", () => openStored(item.id, "retake"));
+    remove.addEventListener("click", async () => {
+      if (!window.confirm(`Delete "${item.title}" and its scores? This cannot be undone.`)) return;
+      const response = await fetch(`/v1/quizzes/${encodeURIComponent(item.id)}`, { method: "DELETE", headers: authHeaders() }).catch(() => null);
+      if (!response || (!response.ok && response.status !== 404)) { libraryError("The quiz could not be deleted", response ? `The server answered ${response.status}.` : null); return; }
+      if (session && session.quizId === item.id) session.quizId = null;
+      node.remove();
+      $("library-empty").hidden = $("library-list").children.length > 0;
+      $("library-clear").hidden = !$("library-empty").hidden;
+    });
+    return node;
+  }
+
+  async function openStored(id, how) {
+    let stored;
+    try {
+      const response = await fetch(`/v1/quizzes/${encodeURIComponent(id)}`, { headers: authHeaders() });
+      const payload = await response.json().catch(() => null);
+      if (!response.ok) { libraryError(payload && payload.title ? payload.title : `The server answered ${response.status}`, payload && payload.detail); return; }
+      stored = payload;
+    } catch (error) {
+      libraryError("The request failed", error.message || String(error));
+      return;
+    }
+    session = { result: stored.result, options: null, source: { kind: "stored", title: stored.summary.title }, file: null, quizId: stored.summary.id };
+    $("memory-note").textContent = "";
+    if (how === "retake") { startQuiz(); return; }
+    // Review: the answers of the last round, revealed, then the results with every correction.
+    startQuiz();
+    session.attemptSent = true;
+    const last = stored.attempts[0];
+    const chosen = Object.fromEntries((last ? last.answers : []).map((a) => [a.question_id, a.chosen]));
+    session.cards.forEach((card, i) => {
+      const question = questions()[i];
+      if (!(question.id in chosen)) return;
+      session.answers[question.id].chosen = new Set(chosen[question.id]);
+      card.querySelectorAll(".opt input").forEach((input) => { input.checked = session.answers[question.id].chosen.has(Number(input.value)); });
+      card.reveal();
+    });
+    $("memory-note").textContent = last ? `Your last round, ${dateText(last.created_at)}.` : "Not taken yet: here are the right answers and their quotes.";
+    showResults();
+  }
+
+  $("nav-library").addEventListener("click", openLibrary);
+  $("library-new").addEventListener("click", backToStart);
+  $("library-more").addEventListener("click", loadLibraryPage);
+  $("library-clear").addEventListener("click", async () => {
+    if (!window.confirm("Delete every quiz kept on this server, with their scores? This cannot be undone.")) return;
+    const response = await fetch("/v1/quizzes", { method: "DELETE", headers: authHeaders() }).catch(() => null);
+    if (!response || !response.ok) { libraryError("The quizzes could not be deleted", response ? `The server answered ${response.status}.` : null); return; }
+    if (session) session.quizId = null;
+    await openLibrary();
+  });
+  $("retake").addEventListener("click", () => {
+    if (!session) return;
+    session.cards = null;
+    $("memory-note").textContent = "";
+    startQuiz();
+  });
 
   function backToStart() {
     if (REVIEW && session && session.review && !session.saved && !window.confirm("The review in progress is not saved. Leave it? The draft stays in this browser.")) return;

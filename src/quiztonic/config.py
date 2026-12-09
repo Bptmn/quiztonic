@@ -250,6 +250,25 @@ class DemoSettings(_NestedSettings):
         return value
 
 
+class MemorySettings(_NestedSettings):
+    """The quiz memory (C-66, docs/api.md#quiz-memory): every delivered quiz is stored in one
+    SQLite file, so its owner can find it again, review it and retake it.
+
+    ``path`` is relative to the working directory unless absolute; ``start.sh`` points it at
+    ``data/`` of the main checkout and the Docker image at its ``/app/data`` volume.
+    ``scope`` ``key``: each client key sees only its own quizzes; ``instance``: every key of the
+    server sees them all, for a server with one user whose key changes at every start, as
+    ``start.sh`` runs it. ``retention_days`` 0 keeps quizzes until deleted; ``max_quizzes``
+    bounds one scope (one key, or the whole server), the oldest going first.
+    """
+
+    enabled: bool = True
+    path: Path = Path("data/quiztonic.sqlite")
+    scope: Literal["key", "instance"] = "key"
+    retention_days: int = Field(default=90, ge=0)
+    max_quizzes: int = Field(default=500, ge=1)
+
+
 class Settings(BaseSettings):
     """Root settings; nested groups read ``QUIZTONIC_<GROUP>__<NAME>``."""
 
@@ -277,6 +296,7 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
     demo_enabled: bool = True
     demo: DemoSettings = Field(default_factory=DemoSettings)
+    memory: MemorySettings = Field(default_factory=MemorySettings)
     log_format: LogFormat = "auto"
     # Document text in LangSmith traces (F-31): "masked" keeps the structure, verdicts, codes,
     # numbers and costs and replaces every other string by its length; "full" sends it all.

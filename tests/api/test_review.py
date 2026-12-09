@@ -146,7 +146,8 @@ async def test_saves_a_text_review_with_its_source(
     assert record.source.kind == "markdown" and record.source.stored_as == "source/text.md"
     assert record.source.sha256 == hashlib.sha256(MD.encode()).hexdigest()
     assert record.source.size_bytes == len(MD.encode()) and record.source.filename is None
-    assert record.result.model_dump(mode="json") == result  # the full API response
+    # The full API response, less the quiz memory's id.
+    assert record.result.model_dump(mode="json") == {k: v for k, v in result.items() if k != "id"}
     assert record.review.questions[0].verdicts[-1] == "undeterminable"
     assert record.review.questions[2].skipped and record.review.tags == ["repetitive"]
     assert record.server.settings["models"]["generation"]

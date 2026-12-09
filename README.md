@@ -25,7 +25,7 @@ Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, 
 - 📄 **Many formats**: PDF (scans read by OCR), Word, PowerPoint, OpenDocument, EPUB, SRT and WebVTT subtitles, PNG, JPEG and WebP images, Markdown, plain text, a public web page. French and English documents.
 - 💸 **About $0.02 for 10 questions**, with the cost of each quiz reported per task, in real provider dollars, never a silent zero.
 - ⏱️ **Graceful limits**: a 120 s deadline yields a partial quiz with the questions already accepted; errors are RFC 9457 problems with stable codes.
-- 🐳 **One container, nothing stored**: no database, no document or quiz kept; your own OpenRouter key pays the model calls.
+- 🐳 **One container, your quizzes kept, never your documents**: each quiz is saved in one local SQLite file to review or retake later (90 days by default, deletable, can be turned off); your own OpenRouter key pays the model calls.
 
 ## 🧭 How it works
 
@@ -45,10 +45,11 @@ A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The
 
 ## 🧱 Architecture
 
-One stateless API in one container:
+One API in one container, whose only state is the quiz memory, a SQLite file:
 
 - **`api`**: FastAPI routes, client keys hashed with SHA-256, rate and size limits, RFC 9457 errors, and a `/demo` test page with a review mode that keeps reviews on your machine.
 - **`service`**: `QuizService` chains ingestion, index and graph for one request.
+- **`storage`**: the quiz memory, delivered quizzes and attempts in one SQLite file (Python's own `sqlite3`), per client key.
 - **`generation`**: the LangGraph graph, prechecks, verifier, blind check, assembly.
 - **`ingestion`**, **`retrieval`**, **`llm`**: one reader per format, the passage index, the model port and OpenRouter adapter with routing per task and cost tracking.
 
@@ -149,7 +150,7 @@ The interactive API contract is served at `/docs`. A quiz takes tens of seconds 
 
 ## 🔒 Security
 
-- **Nothing stored**: no document, no quiz, no client key in clear (only SHA-256 hashes, in the environment).
+- **No document stored**: the quiz memory keeps each delivered quiz (with its quotes) and your scores in a local file, per client key, for 90 days by default; never the document, never a client key in clear (only SHA-256 hashes, in the environment).
 - **Models asked to keep nothing**: every call goes through OpenRouter with `data_collection: deny`; `QUIZTONIC_OPENROUTER_ZDR=true` restricts to zero-retention providers. LangSmith tracing is off by default; when on, traces keep steps, models, verdicts, tokens and costs, and every text that may come from the document is replaced by its length (`QUIZTONIC_TRACE_CONTENT=masked`; `full` sends it whole, for debugging on your own documents).
 - **Hostile files**: archive checks before any office or book parser, caps on pages, characters, XML nodes and HTML tags, DRM refused.
 - **Web pages**: public addresses only (SSRF guard on every redirect), HTML only, 5 MB and 10 s at most, no cookies.

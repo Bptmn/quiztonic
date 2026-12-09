@@ -20,6 +20,11 @@
 # script clears that setting for its server, so a value in .env does not turn the mode on.
 # --dev reloads the server on every change to src/.
 #
+# Quiz memory (C-66): every quiz made here is kept in data/quiztonic.sqlite in the main checkout,
+# shared by its worktrees and ignored by git and Docker, unless QUIZTONIC_MEMORY__PATH (environment
+# or .env) puts it elsewhere. Its scope is the whole instance (QUIZTONIC_MEMORY__SCOPE=instance,
+# unless set): the client key changes at every run, and the quizzes must outlive it.
+#
 # Usage: ./start.sh [--port N | N] [--no-open] [--review] [--dev] [--help]   (or make demo)
 # Environment: PORT (default 8000), READY_TIMEOUT (seconds, default 60), NO_COLOR,
 # QUIZTONIC_DEMO__REVIEW_DIR (folder of the reviews, with --review).
@@ -120,16 +125,17 @@ ready_timeout=$((10#$ready_timeout))
 
 base_url="http://127.0.0.1:$port"
 
-# Review mode: .reviews/ in the main checkout, shared by its git worktrees, unless told otherwise.
+# The main checkout, whose .reviews/ and data/ its git worktrees share.
+if common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
+  main_checkout=$(dirname -- "$common_dir")
+else
+  main_checkout=$PWD
+fi
+
+# Review mode: .reviews/ in the main checkout, unless told otherwise.
 review_dir=''
 if ((review)); then
-  if [[ -n ${QUIZTONIC_DEMO__REVIEW_DIR:-} ]]; then
-    review_dir=$QUIZTONIC_DEMO__REVIEW_DIR
-  elif common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
-    review_dir="$(dirname -- "$common_dir")/.reviews"
-  else
-    review_dir="$PWD/.reviews"
-  fi
+  review_dir=${QUIZTONIC_DEMO__REVIEW_DIR:-"$main_checkout/.reviews"}
 fi
 
 # ── .env: one value read, one value written, nothing printed ───────────────────────────────────
@@ -486,6 +492,13 @@ if [[ -n $review_dir ]]; then
   info "Review mode: reviews saved in $review_dir"
 fi
 
+# Quiz memory: data/ of the main checkout and the whole instance as scope, unless set.
+memory_path=${QUIZTONIC_MEMORY__PATH:-$(env_value QUIZTONIC_MEMORY__PATH)}
+memory_path=${memory_path:-"$main_checkout/data/quiztonic.sqlite"}
+memory_scope=${QUIZTONIC_MEMORY__SCOPE:-$(env_value QUIZTONIC_MEMORY__SCOPE)}
+memory_scope=${memory_scope:-instance}
+memory_enabled=${QUIZTONIC_MEMORY__ENABLED:-$(env_value QUIZTONIC_MEMORY__ENABLED)}
+
 # Job control gives the server its own process group: Ctrl+C reaches only this script, whose
 # trap then stops the whole group (uv, the reload supervisor and the worker with --dev) and
 # frees the port.
@@ -493,6 +506,8 @@ set -m
 QUIZTONIC_API_KEY_HASHES="$key_hash" \
   QUIZTONIC_DEMO_ENABLED=true \
   QUIZTONIC_DEMO__REVIEW_DIR="$review_dir" \
+  QUIZTONIC_MEMORY__PATH="$memory_path" \
+  QUIZTONIC_MEMORY__SCOPE="$memory_scope" \
   QUIZTONIC_LOG_FORMAT="${QUIZTONIC_LOG_FORMAT:-console}" \
   NO_COLOR="$server_no_color" \
   PYTHONUNBUFFERED=1 \
@@ -587,6 +602,10 @@ fi
 if [[ -n $review_dir ]]; then
   printf '   📝 Review mode    reviews saved in %s (on this machine only)\n' "$review_dir"
 fi
+case $memory_enabled in
+  [Ff][Aa][Ll][Ss][Ee] | 0 | [Nn][Oo] | [Oo][Ff][Ff]) ;;
+  *) printf '   🗂️  My quizzes     kept in %s (on this machine only)\n' "$memory_path" ;;
+esac
 if ((dev)); then
   printf '   🛠️  Development    reloaded on every change to src/; API reference at %s/docs\n' "$base_url"
 fi

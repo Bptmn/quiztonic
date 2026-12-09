@@ -26,6 +26,8 @@ ALLOWED: dict[str, frozenset[str]] = {
     # and the upstream error mapping of llm.
     "retrieval": BASE | {"llm"},
     "generation": BASE | {"ingestion", "llm", "retrieval"},
+    # The quiz memory: domain models in a SQLite file, no model call.
+    "storage": BASE,
     # Trace metadata names the prompt and rubric versions and the costs of a generation.
     "observability.tracing": BASE | {"generation", "llm"},
     "service": BASE | {"generation", "ingestion", "llm", "observability.tracing", "retrieval"},
@@ -34,7 +36,7 @@ ALLOWED: dict[str, frozenset[str]] = {
     # The composition root: builds the real dependencies for the API and the CLI.
     # It also installs the LangSmith client that masks document text (F-31).
     "wiring": BASE | {"llm", "observability.tracing", "retrieval", "service"},
-    "api": BASE | {"service", "wiring"},
+    "api": BASE | {"service", "storage", "wiring"},
     # The product's command line adds the measurement commands when evals/ is there.
     "cli": BASE | {"cli.measure"},
     # The quality and reading benches, replays and checks measure the internals they reach

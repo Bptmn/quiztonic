@@ -1,0 +1,114 @@
+"""Quiz memory routes: list, read, delete the stored quizzes, and record attempts at them
+(docs/api.md#quiz-memory, C-66).
+
+Every route takes the client key: with ``QUIZTONIC_MEMORY__SCOPE=key`` a key reaches only the
+quizzes it made, and another key's quiz answers 404 ``quiz_not_found``, exactly as a missing
+one, so a client cannot learn which ids exist. Routes only translate HTTP; the store applies
+scope and retention (``storage/quizzes.py``).
+"""
+
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, Path, Query, Response
+from fastapi.exceptions import RequestValidationError
+
+from quiztonic.api.auth import require_api_key
+from quiztonic.api.deps import StoreDep
+from quiztonic.api.schemas import Problem
+from quiztonic.domain.errors import QuizNotFound
+from quiztonic.domain.memory import (
+    Attempt,
+    AttemptIn,
+    QuizPage,
+    StoredQuiz,
+    UnknownQuestion,
+)
+
+router = APIRouter(prefix="/quizzes", tags=["quiz memory"])
+
+ApiKeyId = Annotated[str, Depends(require_api_key)]
+QuizId = Annotated[str, Path(max_length=64, description="The id returned with the quiz.")]
+
+
+def _problems(descriptions: dict[int, str]) -> dict[int | str, dict[str, Any]]:
+    return {code: {"model": Problem, "description": text} for code, text in descriptions.items()}
+
+
+_UNAUTHORIZED = {401: "Missing or invalid API key."}
+_OFF = "the server keeps no quizzes (memory_disabled)"
+_MISSING = f"No quiz with this id for this key (quiz_not_found), or {_OFF}."
+_LIST_PROBLEMS = _problems(
+    {**_UNAUTHORIZED, 404: f"Off: {_OFF}.", 422: "Invalid query parameters."}
+)
+_ONE_PROBLEMS = _problems({**_UNAUTHORIZED, 404: _MISSING})
+_ATTEMPT_PROBLEMS = _problems(
+    {
+        **_UNAUTHORIZED,
+        404: _MISSING,
+        413: "Request body above the limit.",
+        422: "Invalid answers, or an answer to a question the quiz does not have.",
+    }
+)
+
+
+def _not_found() -> QuizNotFound:
+    return QuizNotFound("No stored quiz with this id for this key: deleted, expired or never kept.")
+
+
+@router.get("", responses=_LIST_PROBLEMS)
+async def list_quizzes(
+    store: StoreDep,
+    api_key_id: ApiKeyId,
+    limit: Annotated[int, Query(ge=1, le=100, description="Quizzes per page.")] = 50,
+    cursor: Annotated[
+        str | None, Query(max_length=64, description="The previous page's next_cursor.")
+    ] = None,
+) -> QuizPage:
+    """The stored quizzes, newest first, without their questions."""
+    return await store.page(owner=api_key_id, limit=limit, cursor=cursor)
+
+
+@router.delete("", status_code=204, responses=_LIST_PROBLEMS)
+async def delete_all_quizzes(store: StoreDep, api_key_id: ApiKeyId) -> Response:
+    """Delete every stored quiz this key can see, and their attempts."""
+    await store.delete_all(owner=api_key_id)
+    return Response(status_code=204)
+
+
+@router.get("/{quiz_id}", responses=_ONE_PROBLEMS)
+async def get_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) -> StoredQuiz:
+    """A stored quiz in full, as it was delivered, with its attempts."""
+    stored = await store.get(quiz_id, owner=api_key_id)
+    if stored is None:
+        raise _not_found()
+    return stored
+
+
+@router.delete("/{quiz_id}", status_code=204, responses=_ONE_PROBLEMS)
+async def delete_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) -> Response:
+    """Delete a stored quiz and its attempts."""
+    if not await store.delete(quiz_id, owner=api_key_id):
+        raise _not_found()
+    return Response(status_code=204)
+
+
+@router.post("/{quiz_id}/attempts", status_code=201, responses=_ATTEMPT_PROBLEMS)
+async def add_attempt(
+    quiz_id: QuizId, body: AttemptIn, store: StoreDep, api_key_id: ApiKeyId
+) -> Attempt:
+    """Record an attempt at a stored quiz; the server scores it against the right answers."""
+    try:
+        attempt = await store.add_attempt(quiz_id, body, owner=api_key_id)
+    except UnknownQuestion:
+        raise RequestValidationError(
+            [
+                {
+                    "loc": ("body", "answers"),
+                    "msg": "An answer names a question this quiz does not have.",
+                    "type": "value_error",
+                }
+            ]
+        ) from None
+    if attempt is None:
+        raise _not_found()
+    return attempt

@@ -21,6 +21,11 @@ ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
+# The quiz memory (C-66): one SQLite file in a volume the app user owns, so it outlives the
+# container. QUIZTONIC_MEMORY__ENABLED=false keeps no quiz.
+RUN mkdir -m 700 /app/data && chown app:app /app/data
+ENV QUIZTONIC_MEMORY__PATH=/app/data/quiztonic.sqlite
+VOLUME ["/app/data"]
 USER app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
