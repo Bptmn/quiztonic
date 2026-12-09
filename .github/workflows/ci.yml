@@ -1,12 +1,13 @@
 name: CI
 
-# Pull requests, plus the branches they merge into: feat/mvp (the default branch today) and main
-# (the default branch the maintainer has decided to switch to). Pushes to feature branches are
-# covered by their pull request; pull requests from forks run without secrets (none is used).
+# Pull requests, plus the two long-lived branches (C-70): development, where pull requests land,
+# and main, the default and release branch, which changes only by merging development. Pushes to
+# feature branches are covered by their pull request; pull requests from forks run without
+# secrets (none is used).
 # workflow_dispatch: run it by hand from the Actions tab.
 on:
   push:
-    branches: [main, feat/mvp]
+    branches: [main, development]
   pull_request:
   workflow_dispatch:
 
@@ -16,8 +17,8 @@ permissions:
 # Actions are pinned by commit SHA (a tag can be moved to other code); the comment gives the
 # version, and Dependabot (.github/dependabot.yml) updates both.
 
-# A new push to a pull request cancels the run it makes obsolete. Runs on main and feat/mvp are
-# never cancelled, so every merge commit keeps its result.
+# A new push to a pull request cancels the run it makes obsolete. Runs on main and development
+# are never cancelled, so every merge commit keeps its result.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}

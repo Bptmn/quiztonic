@@ -18,7 +18,7 @@ Each `Dn` and `C-n` entry gives the date it was decided and, when it changed lat
 
 *2026-12-07.*
 
-The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` becomes the default branch and changes only through a pull request with green CI. There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. The publication audit is in Git (`git show 6cb72d3:docs/OPEN_SOURCE.md`); what a shared instance would need is in [operations.md](operations.md#deploying-a-shared-instance-not-decided-yet).
+The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` is the default branch and changes only through a pull request with green CI (branch model: C-70). There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. The publication audit is in Git (`git show 6cb72d3:docs/OPEN_SOURCE.md`); what a shared instance would need is in [operations.md](operations.md#deploying-a-shared-instance-not-decided-yet).
 
 ### Everything in English
 
@@ -1621,7 +1621,7 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 
 *Decided 2026-12-09.*
 
-The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main` or `feat/mvp`; the job is skipped while the repository is private.
+The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main`, the release branch (C-70); the job is skipped while the repository is private.
 
 - It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
 - It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
@@ -1694,3 +1694,20 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 - One source of defaults means a default changed in the code reaches every user who did not choose otherwise.
 
 **Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.
+
+#### C-70 — Two long-lived branches: `development` for work, `main` for releases
+
+*Decided 2026-12-09 by the maintainer.*
+
+Pull requests target `development`, the integration branch. `main` is the default branch, the one visitors see and the landing page is published from; it changes only through a `development` → `main` pull request with green CI, merged as a merge commit, so both branches keep one history and no force push is ever needed.
+
+- CI runs on pull requests and on pushes to both branches; Dependabot opens its pull requests against `development`.
+- The landing page (C-65) goes live from `main` only: a change to `site/` reaches the site once `development` is merged into `main`.
+
+**Alternatives set aside:**
+
+- Work straight on `main`: every merged pull request would reach visitors and the site at once, before a set of changes is checked together.
+- An integration branch as the default, with `main` left behind: visitors saw an outdated README and docs, and GitHub lists only the default branch's workflows in the Actions tab.
+- Squash or rebase merges from `development` to `main`: they rewrite the commits, so the two branches drift apart and the next merge conflicts.
+
+**Trade-off accepted:** one more merge step before a change is public.
