@@ -57,8 +57,8 @@ def _not_found() -> QuizNotFound:
 
 @router.get("", responses=_LIST_PROBLEMS)
 async def list_quizzes(
-    store: StoreDep,
     api_key_id: ApiKeyId,
+    store: StoreDep,
     limit: Annotated[int, Query(ge=1, le=100, description="Quizzes per page.")] = 50,
     cursor: Annotated[
         str | None, Query(max_length=64, description="The previous page's next_cursor.")
@@ -69,14 +69,14 @@ async def list_quizzes(
 
 
 @router.delete("", status_code=204, responses=_LIST_PROBLEMS)
-async def delete_all_quizzes(store: StoreDep, api_key_id: ApiKeyId) -> Response:
+async def delete_all_quizzes(api_key_id: ApiKeyId, store: StoreDep) -> Response:
     """Delete every stored quiz this key can see, and their attempts."""
     await store.delete_all(owner=api_key_id)
     return Response(status_code=204)
 
 
 @router.get("/{quiz_id}", responses=_ONE_PROBLEMS)
-async def get_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) -> StoredQuiz:
+async def get_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> StoredQuiz:
     """A stored quiz in full, as it was delivered, with its attempts."""
     stored = await store.get(quiz_id, owner=api_key_id)
     if stored is None:
@@ -85,7 +85,7 @@ async def get_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) -> St
 
 
 @router.delete("/{quiz_id}", status_code=204, responses=_ONE_PROBLEMS)
-async def delete_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) -> Response:
+async def delete_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> Response:
     """Delete a stored quiz and its attempts."""
     if not await store.delete(quiz_id, owner=api_key_id):
         raise _not_found()
@@ -94,7 +94,7 @@ async def delete_quiz(quiz_id: QuizId, store: StoreDep, api_key_id: ApiKeyId) ->
 
 @router.post("/{quiz_id}/attempts", status_code=201, responses=_ATTEMPT_PROBLEMS)
 async def add_attempt(
-    quiz_id: QuizId, body: AttemptIn, store: StoreDep, api_key_id: ApiKeyId
+    api_key_id: ApiKeyId, quiz_id: QuizId, body: AttemptIn, store: StoreDep
 ) -> Attempt:
     """Record an attempt at a stored quiz; the server scores it against the right answers."""
     try:

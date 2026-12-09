@@ -158,6 +158,7 @@ F-19, RFC 9457. An `application/problem+json` response with `type` (`urn:quizton
 F-22.
 
 - Header `Authorization: Bearer <key>` (`HTTPBearer` scheme, visible in OpenAPI).
+- **Every route needs the key except a public list** that neither spends credit nor reads a quiz: `/v1/health`, `/v1/ready`, the contract (`/openapi.json`, `/docs`, `/redoc`) and the web app's shell, scripts and fonts (`/`, the `/demo` screens, `/demo/assets/…`, `/demo/fonts/…`). Without a valid key, every other route answers the same 401 `unauthorized`, before it tells anything else (that the memory is off, that a quiz does not exist). `tests/api/test_route_access.py` reads the route table, so a route added later is covered at once.
 - `QUIZTONIC_API_KEY_HASHES` holds the **SHA-256 hashes** of the keys, separated by commas: no key in clear in the configuration. `quiztonic hash-key` generates a random key and its hash.
 - At startup, each hash must be a hexadecimal SHA-256 (64 characters, brought to lowercase), otherwise the configuration is refused without quoting the faulty value.
 - **Checked before the body:** for the quiz routes (the attempt route included), a middleware checks the key before the body is read, so an unauthenticated client never gets its upload received or parsed; the `require_api_key` dependency checks it again for the route, gives it the key identifier and declares the scheme in OpenAPI ([Endpoints](#endpoints)).
