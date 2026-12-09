@@ -34,7 +34,7 @@ make web-build   # rebuild the committed web app into src/quiztonic/api/static/a
 - **Intended OpenAPI contract change:** `UPDATE_SNAPSHOT=1 uv run pytest tests/api/test_openapi_contract.py`.
 - **Client key:** `uv run quiztonic hash-key` prints the key once, with its SHA-256. Only the hash goes in `QUIZTONIC_API_KEY_HASHES`.
 - **Container:** `docker compose up -d --build`. Compose reads `.env`.
-- **CI** (`.github/workflows/ci.yml`) runs these checks, the web app's checks, gitleaks and `docker build`, on pull requests and on pushes to `development` and `main` only: run `make lint typecheck test` before any push, and `make web-check web-build` too after a change to `web/` or to the OpenAPI contract.
+- **CI** (`.github/workflows/ci.yml`) runs these checks, the web app's checks, gitleaks and `docker build`, on pull requests and on pushes to `main` and `development` only: run `make lint typecheck test` before any push, and `make web-check web-build` too after a change to `web/` or to the OpenAPI contract.
 - **Web app:** `web/` (React, TypeScript, Vite; Node only to change it, version in `web/.node-version`). Its build is committed in `src/quiztonic/api/static/app/`, so users need uv only; CI fails if the committed build or `web/src/api/schema.ts` differs from a fresh one. How to work on it: `docs/development.md`, "Web app".
 - **Two measurement benches** (C-25, C-37):
   - **Quality bench** (`quiztonic quality …`, `make quality-*`): the frozen `evals/datasets/bench-v1/` generates quizzes and measures their quality (see "Benchmark" below).
@@ -74,7 +74,7 @@ make web-build   # rebuild the committed web app into src/quiztonic/api/static/a
   - Stage files one by one, never with `git add -A` or `git add .`.
   - Leave alone the files another session is changing.
 - **Commits:** messages follow `type(scope): summary` (see `git log`). Use a GitHub noreply address as the author email, never a personal one.
-- **Branches** (C-70): pull requests target `development`. `main`, the default and release branch, changes only through a `development` → `main` pull request with green CI, merged as a merge commit (never squash or rebase).
+- **Branches** (C-70): until the public launch, pull requests target `main`, the default branch, with green CI. From the launch on, they target `development`, and `main` changes only through a `development` → `main` pull request merged as a merge commit (never squash or rebase).
 - **Pushing:** never push to `main` or `development`, and never force-push.
 - **Dependencies:** ask before adding one. Permissive licences only, no GPL or AGPL.
   - LangGraph 1.x and langchain-openrouter change quickly: check their current docs before using an API.
