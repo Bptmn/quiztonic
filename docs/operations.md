@@ -14,7 +14,7 @@ Amounts are in US dollars, as OpenRouter bills them and the repository records t
 
 ## 1. Starting
 
-First: copy `.env.example` to `.env`, then set at least `OPENROUTER_API_KEY` and `QUIZTONIC_API_KEY_HASHES` (section 2). Every other setting has a default, described in `.env.example`.
+First: copy `.env.example` to `.env`, then set `OPENROUTER_API_KEY` and `QUIZTONIC_API_KEY_HASHES` (section 2); `make demo` needs the OpenRouter key only, and asks for it. Every other setting has a default in the code; to change one, write it in an optional `quiztonic.toml` ([configuration.md](configuration.md#settings-file)). A `.env` copied from an older `.env.example` repeats every default and hides their later changes: `uv run quiztonic config migrate` tidies it, after a backup ([configuration.md](configuration.md#tidying-an-older-env)).
 
 ### Locally
 
@@ -40,6 +40,7 @@ curl http://localhost:8000/v1/ready   # {"status":"ready"} when all is well
 ```
 
 - **What Compose reads:** `compose.yaml` loads the whole `.env` file into the container, including the `LANGSMITH_*` variables.
+- **Settings file:** to use your `quiztonic.toml` in the container, uncomment its line in `compose.yaml`, which mounts it read-only at `/app/quiztonic.toml`. The image never contains it (`.dockerignore`). Leave the line commented when the file does not exist: Docker would create an empty folder in its place.
 - **Access:** the port is open on your machine only (`127.0.0.1:8000`), because the API spends the credit of its OpenRouter key. To serve other machines, `compose.yaml` recommends a reverse proxy with TLS in front (a server that receives requests over HTTPS and forwards them), rather than opening the port to every address.
 - **Image:** a non-root user, a single server process.
 - **Stop:** `docker compose down`.
@@ -88,7 +89,7 @@ The command prints the key **once**, then its hash. Give the key to the client; 
 QUIZTONIC_API_KEY_HASHES=<hash-1>,<hash-2>
 ```
 
-The same command exists in the Docker image: it is the only command of the installed package.
+The same command exists in the Docker image, beside `quiztonic config`: these two are the commands of the installed package.
 
 ### Changing a key (rotation)
 
@@ -148,7 +149,7 @@ Each task has its model, named by its OpenRouter id (`provider/model`); the defa
 | `QUIZTONIC_MODELS__OCR` | Reads PDF pages without a usable text layer |
 | `QUIZTONIC_MODELS__JUDGE` | Measurements only: the API never calls it, but the catalog checks it |
 
-- **Reasoning effort:** `QUIZTONIC_REASONING__<TASK>`, empty by default (the model's default), except the blind check, set to `low`. `.env.example` warns that `low` clearly lowers question acceptance with the current models: do not change it without a measurement.
+- **Reasoning effort:** `QUIZTONIC_REASONING__<TASK>`, empty by default (the model's default), except the blind check, set to `low`. `low` clearly lowers question acceptance with the current models ([configuration.md](configuration.md#variables)): do not change it without a measurement.
 - **Family rule** (D7, F-25): a model's family is what precedes the `/` of its id. The verifier must come from another family than the generator, and the blind check from a family different from both. Otherwise **the server refuses to start**. The override `QUIZTONIC_ALLOW_SAME_FAMILY=true` exists, but it removes the guarantee of an independent second opinion.
 - **Startup check:** the server checks each model in OpenRouter's catalog (list in section 1). After a model change, restart and look at `/v1/ready`.
 - **Data policy:** by default, OpenRouter excludes providers that keep or reuse data (`QUIZTONIC_OPENROUTER_DATA_COLLECTION=deny`). `QUIZTONIC_OPENROUTER_ZDR=true` further restricts to providers that keep nothing.
@@ -248,7 +249,7 @@ The repository provides no log collector and no retention period.
 
 ## 7. Limits
 
-All are set in `.env`; the defaults come from `src/quiztonic/config.py`. The product reference plans to adjust them after measurement (Q-7).
+Each can be changed in `quiztonic.toml` (`[limits]`, `[web]`) or by its environment variable; the defaults come from `src/quiztonic/config.py`. The product reference plans to adjust them after measurement (Q-7).
 
 | Limit | Setting | Default | Beyond |
 |---|---|---|---|
@@ -273,7 +274,7 @@ All are set in `.env`; the defaults come from `src/quiztonic/config.py`. The pro
 - **Request body:** cut as soon as it exceeds its limit, before any reading (413 `payload_too_large`). For a file, the maximum size plus 1 MiB; for JSON, 6 bytes per allowed character plus 64 KiB, so about 1.6 MB by default.
 - **Number of questions:** from 1 to 20 per quiz, 10 by default (F-7).
 - **Deadline:** it starts when the request is received; reading the document, OCR included, uses the same time as generation. A hosting platform must therefore let an HTTP request last more than 120 s, with a margin ([product](product.md)).
-- **OCR:** `QUIZTONIC_OCR__ENABLED=false` turns it off. Only the PDF text layer is then read, and a PDF with too little of it gets a 422 `pdf_no_text_layer`. The other settings (`__MAX_CONCURRENCY`, `__SIDE_PX`, `__MAX_OUTPUT_TOKENS`) are in `.env.example`.
+- **OCR:** `QUIZTONIC_OCR__ENABLED=false` turns it off. Only the PDF text layer is then read, and a PDF with too little of it gets a 422 `pdf_no_text_layer`. The other settings (`__MAX_CONCURRENCY`, `__SIDE_PX`, `__MAX_OUTPUT_TOKENS`) are in [configuration.md](configuration.md#variables).
 - **Web pages:** `QUIZTONIC_WEB__ENABLED=false` turns off reading pages by their address (422 `url_not_allowed`). The server reads only pages of the public web: an address leading to a private machine, the loopback or the cloud metadata service is refused, including after a redirect ([ingestion](ingestion.md)).
 
 ## 8. Response cache
@@ -308,6 +309,7 @@ The deletion is permanent. The file is recreated empty at the next run.
 | The API | No document, no plain key, and the passage index lives for one request (D2, N-12). A restart loses nothing but what the quiz memory keeps on disk. | Nothing to back up |
 | Quiz memory | One SQLite file: delivered quizzes (with their quotes, never the document) and attempts, per client key (F-42) | [Quiz memory](#quiz-memory) |
 | `.env` | The secrets: OpenRouter key, client key hashes, LangSmith key. Never in git. | The repository provides nothing |
+| `quiztonic.toml` | Optional settings that differ from the defaults, no secret. Never in git. | Copy it with your configuration |
 | Response cache | A local file, rebuilt by paying the calls again (section 8) | Optional |
 | Measurement results | `evals/results/`, versioned in git: the only source of truth | Git |
 | Downloaded quality-bench documents | Ignored by git; `make quality-fetch` downloads them again and checks their hashes, and the GitHub release `bench-v1` keeps a copy | If the repository is recreated, copy this release again ([the quality bench](quality-bench.md)) |
@@ -331,7 +333,7 @@ The quizzes the API delivered and the attempts at them, in one SQLite file (F-42
 
 ### Updating
 
-The repository describes no procedure to update an instance. With its commands: fetch the new code, then `make install` (without Docker) or `docker compose up -d --build` (the image is rebuilt). Compare your `.env` with `.env.example`, which lists the new settings, then check `/v1/ready`.
+The repository describes no procedure to update an instance. With its commands: fetch the new code, then `make install` (without Docker) or `docker compose up -d --build` (the image is rebuilt). New defaults reach you as long as neither `.env` nor `quiztonic.toml` sets those settings: run `uv run quiztonic config check` to find lines of `.env` that repeat an old default, then check `/v1/ready`.
 
 ### Deploying: not decided yet
 

@@ -30,7 +30,7 @@ This guide is for you if someone asked you to try QuizTonic and you are not nece
 
    The script explains each step as it goes:
    - if **uv** (the tool that installs Python and the dependencies) is missing, it offers to install it: press Enter;
-   - it asks for your **OpenRouter key** the first time: paste it and press Enter (it stays hidden, and is saved in the `.env` file, on your computer only). It then checks with OpenRouter that the key works, for free;
+   - it asks for your **OpenRouter key** the first time: paste it and press Enter (it stays hidden, and is saved in the `.env` file, on your computer only; that file holds nothing else). It then checks with OpenRouter that the key works, for free;
    - it installs QuizTonic (a minute or two the first time), starts it and **opens QuizTonic in your browser, ready to use**: there is nothing to copy or paste.
 
 3. **To stop**: `Ctrl+C` in the terminal. Next time, `./start.sh` again: it no longer asks anything.

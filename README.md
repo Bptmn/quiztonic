@@ -118,7 +118,7 @@ git clone https://github.com/Bptmn/quiztonic.git && cd quiztonic
 `./start.sh`:
 
 1. installs [uv](https://docs.astral.sh/uv/) if needed (uv installs Python 3.14 itself);
-2. asks for your OpenRouter key once and saves it in `.env`;
+2. asks for your OpenRouter key once and saves it in `.env`, the only thing it holds (other settings have defaults; change them in an optional `quiztonic.toml`, see [configuration](docs/configuration.md#settings-file));
 3. starts the server and opens the web app at `http://127.0.0.1:8000/demo`, ready to use.
 
 Options: `--review` to judge each question (reviews stay on your machine), `--dev` to reload on code changes.
