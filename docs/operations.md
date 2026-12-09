@@ -42,6 +42,7 @@ curl http://localhost:8000/v1/ready   # {"status":"ready"} when all is well
 - **What Compose reads:** `compose.yaml` loads the whole `.env` file into the container, including the `LANGSMITH_*` variables.
 - **Settings file:** to use your `quiztonic.toml` in the container, uncomment its line in `compose.yaml`, which mounts it read-only at `/app/quiztonic.toml`. The image never contains it (`.dockerignore`). Leave the line commented when the file does not exist: Docker would create an empty folder in its place.
 - **Access:** the port is open on your machine only (`127.0.0.1:8000`), because the API spends the credit of its OpenRouter key. To serve other machines, `compose.yaml` recommends a reverse proxy with TLS in front (a server that receives requests over HTTPS and forwards them), rather than opening the port to every address.
+- **Least privilege:** the container's file system is read-only except the quiz memory volume and a 256 MB `/tmp` in memory, where large uploads are spooled; it keeps no Linux capability and cannot gain privileges (`compose.yaml`).
 - **Image:** a non-root user, a single server process.
 - **Stop:** `docker compose down`.
 
