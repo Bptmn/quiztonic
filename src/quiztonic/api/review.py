@@ -1,7 +1,7 @@
-"""The demo's review mode: ``POST /demo/reviews`` saves the owner's judgment of a quiz.
+"""The web app's review mode: ``POST /app/reviews`` saves the owner's judgment of a quiz.
 
-Only there when ``QUIZTONIC_DEMO__REVIEW_DIR`` is set (``start.sh`` sets it), and out of
-the OpenAPI contract like the demo page itself (C-49).
+Only there when ``QUIZTONIC_APP__REVIEW_DIR`` is set (``start.sh`` sets it), and out of
+the OpenAPI contract like the web app itself (C-49).
 
 The page re-sends the source with the review instead of the server keeping each upload in
 memory until a review arrives. The server then holds nothing between requests, no upload of an
@@ -77,7 +77,7 @@ async def save_review(
     record: Annotated[UploadFile, File(description="The ReviewSubmission, as JSON.")],
     source: Annotated[UploadFile | None, File(description="The file or the text.")] = None,
 ) -> dict[str, str]:
-    review_dir = settings.demo.review_dir
+    review_dir = settings.app.review_dir
     if review_dir is None:  # the route is only mounted with a review directory
         raise InvalidRequest("Review mode is off.")
     submission = _parse_submission(await read_limited(record, MAX_RECORD_MB))

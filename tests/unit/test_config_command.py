@@ -167,6 +167,36 @@ def test_unknown_names_and_bad_values_are_reported_and_kept(folder: Path) -> Non
     assert "QUIZTONIC_GENERATION__DEADLINE_S (invalid value)" in text
 
 
+def test_former_demo_names_are_renamed_removed_or_moved(folder: Path) -> None:
+    (folder / ".env").write_text(
+        f"OPENROUTER_API_KEY={OPENROUTER_VALUE}\n"
+        "QUIZTONIC_DEMO_ENABLED=true\n"
+        "export QUIZTONIC_DEMO__REVIEW_DIR=/somewhere/reviews\n"
+    )
+    (folder / "quiztonic.toml").write_text("# mine\n")
+    code, output = _run("check")
+    text = plain(output)
+    assert code == 3
+    assert "QUIZTONIC_DEMO__REVIEW_DIR -> QUIZTONIC_APP__REVIEW_DIR" in text
+    assert "/somewhere" not in text
+    _run("migrate", "--yes")
+    env = (folder / ".env").read_text()
+    # The default goes; the setting of the user's own keeps its value under the new name.
+    assert "DEMO" not in env
+    assert "export QUIZTONIC_APP__REVIEW_DIR=/somewhere/reviews\n" in env
+    assert Settings().app.review_dir == Path("/somewhere/reviews")
+
+
+def test_a_former_demo_name_moves_to_a_new_settings_file_under_its_new_place(
+    folder: Path,
+) -> None:
+    (folder / ".env").write_text("QUIZTONIC_DEMO__REVIEW_DIR=/somewhere/reviews\n")
+    _run("migrate", "--yes")
+    toml = tomllib.loads((folder / "quiztonic.toml").read_text())
+    assert toml["app"]["review_dir"] == "/somewhere/reviews"
+    assert "DEMO" not in (folder / ".env").read_text()
+
+
 def test_a_value_the_settings_file_cannot_hold_stays_in_env(folder: Path) -> None:
     # TOML has no null: an empty effort that overrides the blind check's `low` stays in .env.
     (folder / ".env").write_text("QUIZTONIC_REASONING__BLIND=\n")
@@ -200,6 +230,8 @@ def test_get_reads_environment_then_env_then_settings_file(
         "[memory]\nscope = 'instance'\npath = 'elsewhere.sqlite'\nenabled = false\n"
     )
     monkeypatch.setenv("QUIZTONIC_MEMORY__ENABLED", "true")
+    # conftest points the memory path at a temporary file; this test reads it from the file.
+    monkeypatch.delenv("QUIZTONIC_MEMORY__PATH")
     code, output = _run("get", "memory.path", "memory.scope", "memory.enabled", "web.max_mb")
     assert code == 0
     assert output.splitlines() == ["elsewhere.sqlite", "key", "true", ""]

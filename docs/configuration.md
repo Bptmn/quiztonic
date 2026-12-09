@@ -8,7 +8,7 @@ Every setting QuizTonic reads, its default and its effect, and where settings co
 
 Two kinds of values, kept in two places (C-68):
 
-- **Secrets** go in `.env` (or the environment): `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES` and the `LANGSMITH_*` variables. `.env.example` lists them and nothing else. `./start.sh` writes a `.env` holding only the OpenRouter key, readable by its owner only.
+- **Secrets** go in `.env` (or the environment): `OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES`, `QUIZTONIC_APP_PASSWORD` and the `LANGSMITH_*` variables. `.env.example` lists them and nothing else. `./start.sh` writes a `.env` holding only the OpenRouter key, readable by its owner only.
 - **Settings** all have a working default in `config.py`. Leave them alone, or change the few you need in an optional `quiztonic.toml` ([settings file](#settings-file)).
 
 A setting written in `.env` still works (any `QUIZTONIC_*` variable does), but it hides every later change of that default: a value in `.env` beats the code. `quiztonic config migrate` tidies such a `.env` ([tidying an older .env](#tidying-an-older-env)).
@@ -27,7 +27,7 @@ The first source that sets a value wins:
 
 ## Settings file
 
-`quiztonic.toml`, in the working directory, read when present; absent by default, and ignored by git and Docker. `QUIZTONIC_CONFIG_FILE` (environment, or `.env` when uv loads it) names another path, which must then exist; set empty, no file is read. Top-level settings come first, then one table per group (`[models]`, `[reasoning]`, `[generation]`, `[limits]`, `[ocr]`, `[web]`, `[demo]`, `[memory]`), with the names of the table below in lower case:
+`quiztonic.toml`, in the working directory, read when present; absent by default, and ignored by git and Docker. `QUIZTONIC_CONFIG_FILE` (environment, or `.env` when uv loads it) names another path, which must then exist; set empty, no file is read. Top-level settings come first, then one table per group (`[models]`, `[reasoning]`, `[generation]`, `[limits]`, `[ocr]`, `[web]`, `[app]`, `[memory]`), with the names of the table below in lower case:
 
 ```toml
 log_format = "json"
@@ -38,7 +38,7 @@ deadline_s = 90
 ```
 
 - **Stricter than the environment:** an unknown name stops startup, a misspelled table (`[modles]`) included.
-- **No secrets:** `openrouter_api_key` or `api_key_hashes` in the file stops startup, with a message that names the key and never its value. The file is the one people copy, share and paste into an issue, while `.env` stays private (readable by its owner only); a warning would scroll by in the logs while the key sat in a file meant to be shared.
+- **No secrets:** `openrouter_api_key`, `api_key_hashes` or `app_password` in the file stops startup, with a message that names the key and never its value. The file is the one people copy, share and paste into an issue, while `.env` stays private (readable by its owner only); a warning would scroll by in the logs while the key sat in a file meant to be shared.
 - **Docker:** mount it read-only at `/app/quiztonic.toml`; the lines are in `compose.yaml`, commented ([operations.md](operations.md#in-a-container)).
 
 ## Tidying an older .env
@@ -48,9 +48,10 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 - lines that repeat the current default, which can go;
 - settings of your own, which would better live in `quiztonic.toml`;
 - settings that stay: a value that overrides `quiztonic.toml`, or one TOML cannot hold (an empty reasoning effort, which TOML has no word for);
+- settings under a former name (see [Rules](#rules)), to rename;
 - names no setting has, or values a setting refuses, to fix by hand.
 
-`uv run quiztonic config migrate` shows the same list and, on a yes, removes the first kind and moves the second to a new `quiztonic.toml`, after a backup of `.env` (`.env.backup-<time>`, readable by its owner only). It never rewrites an existing `quiztonic.toml`, which may hold comments: settings to move are then listed for you to copy. Secrets and other tools' variables are never touched. `./start.sh` runs it after installing the dependencies, and asks first.
+`uv run quiztonic config migrate` shows the same list and, on a yes, removes the first kind, moves the second to a new `quiztonic.toml` and renames the former names, after a backup of `.env` (`.env.backup-<time>`, readable by its owner only). It never rewrites an existing `quiztonic.toml`, which may hold comments: settings to move are then listed for you to copy. Secrets and other tools' variables are never touched. `./start.sh` runs it after installing the dependencies, and asks first.
 
 `quiztonic config get memory.path …` prints what a person set for each setting (environment, then `.env`, then the settings file), an empty line for a default; `start.sh` reads the quiz memory's settings this way, so the shell repeats no default.
 
@@ -59,14 +60,16 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 - `pydantic-settings`, prefix `QUIZTONIC_`, nesting by `__`. The standard names of third-party tools are kept.
 - **Unknown names under a known group stop startup**: `QUIZTONIC_MODELS__GENERATON` stops it instead of leaving the default in place. Each settings group refuses unknown keys (`extra="forbid"`, the pydantic-settings mechanism for nested models), in the environment, `.env` and the settings file.
 - **A misspelled group name** in the environment or `.env` (`QUIZTONIC_MODLES__GENERATION`), like any unknown top-level name, matches no field and stays ignored, as pydantic-settings documents; the settings file refuses it.
-- Tests check that the table below lists every setting of `config.py`, and only those, with the code's defaults (`tests/unit/test_configuration_doc.py`), that every setting but the two credentials has a default and that `.env.example` holds only secrets (`tests/unit/test_config_file.py`).
+- **Former names stop startup with their new name:** `QUIZTONIC_DEMO_ENABLED` is now `QUIZTONIC_APP__ENABLED` and `QUIZTONIC_DEMO__REVIEW_DIR` is now `QUIZTONIC_APP__REVIEW_DIR` (`RENAMED_SETTINGS` in `config.py`, C-71); in the settings file, `demo_enabled` and `[demo]` are refused the same way. `quiztonic config migrate` renames them in `.env` (or removes or moves them, as any other line).
+- Tests check that the table below lists every setting of `config.py`, and only those, with the code's defaults (`tests/unit/test_configuration_doc.py`), that every setting but the OpenRouter key has a default and that `.env.example` holds only secrets (`tests/unit/test_config_file.py`).
 
 ## Variables
 
 | Variable (in `quiztonic.toml`: lower case, in the group's table) | Default | Role |
 |---|---|---|
 | `OPENROUTER_API_KEY` | — (required) | OpenRouter key |
-| `QUIZTONIC_API_KEY_HASHES` | — (required) | Hashes of the client keys ([api.md](api.md#authentication)) |
+| `QUIZTONIC_API_KEY_HASHES` | empty | Hashes of the client keys, comma-separated ([api.md](api.md#authentication)); empty, no key works |
+| `QUIZTONIC_APP_PASSWORD` | empty | Instance password: the web app opens a sign-in screen and keeps a 30-day session in a cookie ([api.md](api.md#browser-sessions), C-69); at least 15 characters, else startup stops. Empty, the web app asks for a client key |
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE`, `__BLIND`, `__OCR` | see [models-and-costs.md](models-and-costs.md#routing-per-task) | Routing per task |
 | `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`, `__OCR` | empty | OpenRouter reasoning effort (`none` … `max`), validated against the catalog; empty, the model's own default applies. `low` clearly lowers question acceptance with the current models ([`evals/results/COST.md`](../evals/results/COST.md)): change it only after a measurement |
 | `QUIZTONIC_REASONING__BLIND` | `low` | Reasoning effort of the blind check, the one measured in [`evals/results/UNDETERMINED.md`](../evals/results/UNDETERMINED.md); empty, the model's own default |
@@ -95,8 +98,8 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 | `QUIZTONIC_LIMITS__MAX_ARCHIVE_ENTRIES`, `__MAX_ARCHIVE_MB`, `__MAX_ARCHIVE_RATIO` | `2000`, `100`, `100` | Caps of a ZIP-based file (DOCX, PPTX, ODT, ODP, EPUB): entries, uncompressed megabytes, compression ratio of an entry over 1 MiB ([ingestion.md](ingestion.md#caps), [ingestion.md](ingestion.md#upload-formats)) |
 | `QUIZTONIC_WEB__ENABLED`, `__MAX_MB`, `__TIMEOUT_S`, `__MAX_REDIRECTS` | `true`, `5`, `10`, `3` | Web pages by address (F-6, [ingestion.md](ingestion.md#web-pages)): switch (`false`: 422 `url_not_allowed`), megabytes read after decompression (1 to 20), total time limit in seconds (60 at most), redirects followed (0 to 10) |
 | `QUIZTONIC_CORS_ORIGINS` | empty | CORS (F-12) |
-| `QUIZTONIC_DEMO_ENABLED` | `true` | Test page `GET /demo` (and redirect of `/`) |
-| `QUIZTONIC_DEMO__REVIEW_DIR` | empty | Review mode of the test page (C-49, [api.md](api.md#demo-page-review-mode)): folder where `POST /demo/reviews` saves the reviews; empty, the route does not exist. `./start.sh --review` sets it to `.reviews/` of the main checkout; without `--review`, `start.sh` clears it for its server |
+| `QUIZTONIC_APP__ENABLED` | `true` | The web app at `GET /app` (and the redirect of `/`); off, the server is the API alone |
+| `QUIZTONIC_APP__REVIEW_DIR` | empty | Review mode of the web app (C-49, [api.md](api.md#web-app-review-mode)): folder where `POST /app/reviews` saves the reviews; empty, the route does not exist. `./start.sh --review` sets it to `.reviews/` of the main checkout; without `--review`, `start.sh` clears it for its server |
 | `QUIZTONIC_MEMORY__ENABLED` | `true` | Quiz memory (F-42, C-66, [api.md](api.md#quiz-memory)): every delivered quiz is kept for its client key; `false` keeps nothing, and the memory routes answer 404 `memory_disabled` |
 | `QUIZTONIC_MEMORY__PATH` | `data/quiztonic.sqlite` | The SQLite file, relative to the working directory unless absolute; its folder is created readable by its owner only. `./start.sh` uses `data/` of the main checkout, the Docker image `/app/data/quiztonic.sqlite` in a volume |
 | `QUIZTONIC_MEMORY__SCOPE` | `key` | `key`: each client key sees only its own quizzes; `instance`: every key of the server sees them all, for one user whose key changes at every start (`./start.sh` sets it) |
@@ -109,4 +112,4 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 ## Bounds and loading
 
 - **Bounds checked at startup:** durations and the budget factor > 0, concurrency and caps ≥ 1 (`MEMORY__MAX_QUIZZES` included), `MEMORY__RETENTION_DAYS`, `MAX_REGENERATIONS`, `MIN_ATTEMPT_S`, `MIN_CHARS` and `VERIFICATION_HEDGE_S` ≥ 0, `MIN_CHARS` ≤ `MAX_CHARS`, `OCR__MAX_OUTPUT_TOKENS` ≥ 256; the other ranges (`BATCH_SIZE`, `OCR__SIDE_PX`, `WEB__*`) are given in their rows.
-- **Loading `.env`:** the LangSmith SDK reads only environment variables: outside Docker, `.env` is loaded by `uv run --env-file .env` (targets `make run`, `make demo` and `make quality-*`).
+- **Loading `.env`:** the LangSmith SDK reads only environment variables: outside Docker, `.env` is loaded by `uv run --env-file .env` (targets `make run`, `make start` and `make quality-*`).

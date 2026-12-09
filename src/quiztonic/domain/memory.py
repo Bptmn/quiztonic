@@ -10,19 +10,20 @@ description: changing one changes the OpenAPI contract, so explanations here are
 """
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from quiztonic.domain.base import FrozenModel
-from quiztonic.domain.quiz import Quiz
+from quiztonic.domain.quiz import OPTION_COUNT, Quiz
 from quiztonic.domain.report import QuizResult
 
 SourceKind = Literal["text", "markdown", "url", "file"]
 TITLE_MAX_CHARS = 120
-# A quiz has 20 questions at most (QuizOptions.count) and a question 6 options at most.
+# Bounds on what a client may send: a quiz has 20 questions at most (QuizOptions.count), with
+# slack for a question answered again, and a question exactly OPTION_COUNT options.
 MAX_ANSWERS = 50
-MAX_CHOSEN = 10
+OptionIndex = Annotated[int, Field(ge=0, le=OPTION_COUNT - 1)]
 
 
 class AnswerIn(BaseModel):
@@ -30,7 +31,7 @@ class AnswerIn(BaseModel):
 
     question_id: str = Field(max_length=64)
     # Indices of the options the learner ticked; empty when the answer was only shown.
-    chosen: list[int] = Field(default_factory=list, max_length=MAX_CHOSEN)
+    chosen: list[OptionIndex] = Field(default_factory=list, max_length=OPTION_COUNT)
 
 
 class AttemptIn(BaseModel):

@@ -31,7 +31,7 @@ from lxml import etree
 
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentUnreadable, QuizTonicError
-from quiztonic.ingestion.ooxml import (
+from quiztonic.ingestion.package import (
     check_archive,
     markdown_table,
     office_xml_part,

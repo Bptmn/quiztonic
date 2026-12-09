@@ -133,6 +133,8 @@ async def test_protected_route_requires_bearer(tclient: httpx.AsyncClient) -> No
 # Every domain error of docs/api.md#errors, with its stable code and HTTP status.
 DOMAIN_ERRORS = [
     ("InvalidRequest", "invalid_request", 400),
+    ("CrossOrigin", "cross_origin", 403),
+    ("TooManyAttempts", "too_many_attempts", 429),
     ("PayloadTooLarge", "payload_too_large", 413),
     ("TooManyPages", "too_many_pages", 413),
     ("DocumentTooLong", "document_too_long", 413),
@@ -209,9 +211,9 @@ async def test_well_formed_but_invalid_json_body_stays_422(tclient: httpx.AsyncC
 
 async def test_access_log_has_request_fields(tclient: httpx.AsyncClient) -> None:
     with structlog.testing.capture_logs() as logs:
-        r = await tclient.get("/demo")  # /v1/health is deliberately not access-logged
+        r = await tclient.get("/app")  # /v1/health is deliberately not access-logged
     entry = next(e for e in logs if e["event"] == "request")
-    assert (entry["method"], entry["path"], entry["status"]) == ("GET", "/demo", 200)
+    assert (entry["method"], entry["path"], entry["status"]) == ("GET", "/app", 200)
     assert entry["duration_ms"] >= 0
     assert r.headers["x-request-id"].startswith("req_")
 

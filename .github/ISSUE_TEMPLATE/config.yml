@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/Bptmn/quiztonic/security/advisories/new
     about: Never in a public issue. / Jamais dans une issue publique.
   - name: Tester guide / Guide du testeur
-    url: https://github.com/Bptmn/quiztonic/blob/main/docs/tester-guide.md
+    url: https://github.com/Bptmn/quiztonic/blob/HEAD/docs/tester-guide.md
     about: How to run QuizTonic with your own OpenRouter key. / Lancer QuizTonic avec sa propre clé OpenRouter.

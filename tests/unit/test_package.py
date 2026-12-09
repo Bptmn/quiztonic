@@ -12,7 +12,7 @@ from evals.corpus.ooxml import docx, docx_parts, pptx, write_zip, xlsx, zip_cap
 from quiztonic.config import Limits
 from quiztonic.domain.errors import DocumentUnreadable, PayloadTooLarge, UnsupportedMediaType
 from quiztonic.ingestion.detect import ACCEPTED_FORMATS, detect_file
-from quiztonic.ingestion.ooxml import (
+from quiztonic.ingestion.package import (
     UnreadPackage,
     check_archive,
     markdown_table,

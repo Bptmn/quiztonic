@@ -15,7 +15,7 @@ quiztonic.toml
 .pytest_cache
 .ruff_cache
 .cache
-# The owner's reviews from the demo's review mode hold personal documents (C-49).
+# The owner's reviews from the web app's review mode hold personal documents (C-49).
 .reviews
 # The landing page (C-65) is published by GitHub Pages, not by the API.
 site

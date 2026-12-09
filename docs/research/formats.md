@@ -36,7 +36,7 @@
 |---|---|---|
 | Plain text or Markdown, in a JSON `{source: {type, text}, options}` | `POST /v1/quizzes` | [routes.py](../../src/quiztonic/api/routes.py) (`create_quiz`), [schemas.py](../../src/quiztonic/api/schemas.py) (`TextSourceIn`, `type ∈ {text, markdown}`, unknown fields refused) |
 | PDF in `multipart/form-data` (`file`, `options` as JSON) | `POST /v1/quizzes/from-file` | [routes.py](../../src/quiztonic/api/routes.py) (`create_quiz_from_file`, bounded read `_read_limited`) |
-| Demo page | `GET /demo` | [demo.py](../../src/quiztonic/api/demo.py) served `static/demo.html` (the page of that time, replaced by the web app of C-67). The PDF tab only accepts `application/pdf,.pdf`; the text tab **always** sends `type: "markdown"`. No field lets you load a `.md` or `.txt` file. |
+| Demo page | `GET /demo` | [demo.py](../../src/quiztonic/api/webapp.py) served `static/demo.html` (the page of that time, replaced by the web app of C-67). The PDF tab only accepts `application/pdf,.pdf`; the text tab **always** sends `type: "markdown"`. No field lets you load a `.md` or `.txt` file. |
 
 The domain sources form a sum type `TextSource | PdfSource` ([sources.py](../../src/quiztonic/ingestion/sources.py)). Ingestion runs in a thread (`anyio.to_thread.run_sync`, [service.py](../../src/quiztonic/service.py)) and consumes the same 120 s budget as generation ([architecture.md](../architecture.md#request-flow)).
 
@@ -101,7 +101,7 @@ The PRD requirements are now in [product.md](../product.md); the DESIGN sections
 - **F-36 (P1)**: PNG, JPEG and WebP images, one image counting as one page, with a 422 `no_text_detected` for an image without text.
 - **[product §4.1](../product.md#41-non-goals-of-v1)**: fine extraction of tables, formulas and diagrams is not a v1 goal.
 - **[ingestion](../ingestion.md#pdf) and C-1**: pypdfium2 (BSD-3/Apache-2.0) because it is fast, has no system dependency, and **renders pages as images** for OCR. PyMuPDF is excluded (AGPL), pdfplumber is judged slow and Docling heavy.
-- **[development](../development.md#p1-anchor-points)**: `Page.origin` and `Passage.origin` already exist, and the `ocr` task is planned in the routing.
+- **[development](../development.md#anchor-points-for-features-not-built-yet)**: `Page.origin` and `Passage.origin` already exist, and the `ocr` task is planned in the routing.
 
 **Gaps found.** The report does not give the numbers of skipped pages, whereas F-2 promises a usable warning. The 50-character threshold serves both as a scan detector and as a filter, which throws away short but complete pages. The PRD and DESIGN say nothing about vectorized text, damaged text layers or rotated pages.
 
@@ -292,7 +292,7 @@ Costs per A4 page. Weight: what the option adds to the Docker image (today `pyth
 **Reading.**
 
 - The cost is about $0.0005 per page. OCR'ing the 30 pages of the F-35 cap therefore costs about $0.015, the equivalent of 8 questions delivered at $0.0019. A 10-question quiz on 10 scanned pages goes from about $0.019 to about $0.024 (+25%).
-- The latency is about 3 s per wave of parallel pages. With 10 simultaneous calls, 30 pages make 3 waves, i.e. about 10 s. This is compatible with the 120 s deadline, but generation alone already has a p95 of 84 to 114 s ([development.md](../development.md#early-risks)). **OCR must have its own time budget** (see §6.3).
+- The latency is about 3 s per wave of parallel pages. With 10 simultaneous calls, 30 pages make 3 waves, i.e. about 10 s. This is compatible with the 120 s deadline, but generation alone already has a p95 of 84 to 114 s ([development.md](../history.md#early-risks-and-what-was-found)). **OCR must have its own time budget** (see §6.3).
 - **The fixtures are too clean to rank the models**: the font is sharp and the noise light, so 4 models out of 5 make 0% errors. Only the sideways page separates them. Choosing the model requires annotated real pages (N-2): photos of course notes, copier scans, tables, handwriting.
 - **Haiku 5.5 goes through the maintainer's Anthropic key (BYOK).** OpenRouter then returns `cost: 0`, and the real cost is in `cost_details.upstream_inference_cost`. The script accounts for it since the last run, but the first two result files show $0 for Haiku. Haiku 5.5 does not accept `temperature`: with `require_parameters: true`, sending it gives a 404 "No endpoints found"; the same is true of gpt-5.4-nano.
 - **A vision model can invent text.** This risk is not measurable on clean fixtures. The safeguards are the strict schema with `has_text`, temperature 0 when the model accepts it, the CER on N-2, and the `ocr` origin visible in citations.

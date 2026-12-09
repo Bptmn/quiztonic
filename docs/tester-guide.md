@@ -42,14 +42,15 @@ To give feedback on the questions, start with `./start.sh --review` instead ([Gi
 If you already have [Docker Desktop](https://www.docker.com/products/docker-desktop/):
 
 1. Download QuizTonic (step 1 above), copy `.env.example` to `.env` and paste your OpenRouter key after `OPENROUTER_API_KEY=`.
+   That is the only line to fill in now.
 2. Create a client key:
 
    ```bash
    docker compose run --rm api quiztonic hash-key
    ```
 
-   The command prints a key (`qt_…`) and its hash (64 characters). **Keep the key** for the test page, and paste **the hash** into `.env`, after `QUIZTONIC_API_KEY_HASHES=`.
-3. Start, then open <http://localhost:8000/demo>:
+   The command prints a key (`qt_…`) and its hash (64 characters). **Keep the key** for the web app, and paste **the hash** into `.env`, after `QUIZTONIC_API_KEY_HASHES=` (remove the `#` at the start of that line).
+3. Start, then open <http://localhost:8000/app>:
 
    ```bash
    docker compose up -d --build
@@ -96,12 +97,12 @@ The most useful questions: were the questions right? worth asking? does the quot
 
 | Message | What to do |
 |---|---|
-| `uv not found.` | Redo step 1, then open a new terminal. |
-| `The .env file was not found.` | Run `cp .env.example .env` in the `quiztonic` folder. |
+| `uv not found` or `The installation of uv failed.` | Run the install command the message shows, then `./start.sh` again. |
+| `uv was installed, but cannot be found` | Open a new terminal, then `./start.sh` again. |
 | `Port 8000 is already in use.` | Run `./start.sh --port 8001`, or follow the suggestion shown. |
 | `… the OpenRouter catalog check fails …` | Check your connection. If it is fine, the terminal shows the reason. |
-| The quiz fails with `credit_limit_reached` | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
+| "The OpenRouter credit limit was reached" | Your OpenRouter key's limit is reached: raise it on openrouter.ai. |
 | "This session has ended" | QuizTonic was stopped or restarted since the page opened: run `./start.sh` again, it opens a new page. |
-| The quiz fails with a 401 error (Docker) | The pasted client key is wrong: take the one `uv run quiztonic hash-key` printed. |
+| The quiz fails with a 401 error (Docker) | The pasted client key is wrong: take the one `docker compose run --rm api quiztonic hash-key` printed, and check that its hash is in `.env` without a `#` in front. |
 
 To report a bug, use the [bug report form](https://github.com/Bptmn/quiztonic/issues/new?template=bug_report.yml), without attaching any document. The `request_id` shown under an error helps a lot.

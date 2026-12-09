@@ -18,7 +18,7 @@ Each `Dn` and `C-n` entry gives the date it was decided and, when it changed lat
 
 *2026-12-07.*
 
-The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` becomes the default branch and changes only through a pull request with green CI. There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. Audit and settings: [OPEN_SOURCE.md](OPEN_SOURCE.md).
+The repository goes public with its full history rather than a fresh single commit: an audit found no secret and no personal data in the history worth a rewrite, and rewriting a shared history means a forced push. `main` is the default branch and changes only through a pull request with green CI (branch model: C-70). There is no hosted public instance: testers clone the repository and pay their own model calls with their own OpenRouter key, so no one's documents go through a server run by the project, and no open endpoint has to be defended against abuse. The publication audit is in Git (`git show 6cb72d3:docs/OPEN_SOURCE.md`); what a shared instance would need is in [operations.md](operations.md#deploying-a-shared-instance-not-decided-yet).
 
 ### Everything in English
 
@@ -132,7 +132,7 @@ LangSmith is used for observability and evaluation.
 
 *Decided 2026-10-21; limits deferred 2026-12-07.*
 
-Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([OPEN_SOURCE.md](OPEN_SOURCE.md) §5, [status.md](status.md)).
+Static API keys come from the environment. Per-key rate and concurrency limits (F-23) are part of the decision but **not implemented**: there is no rate limiting, concurrency cap per key or quota today. They are deferred until a shared instance exists; a self-hosted instance used by its owner does not need them ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet), [status.md](status.md)).
 
 **Alternatives set aside:** keys issued by an admin with a dollar budget per key; open sign-up.
 
@@ -1279,7 +1279,7 @@ Review mode on the test page ([api.md](api.md)):
 
 #### C-62 — The client key is checked before the body; a quiz stops when its client leaves
 
-*Decided 2026-12-08 by the maintainer, after the [2026-12-08 review](archive/2026-12-08-review.md#to-decide).*
+*Decided 2026-12-08 by the maintainer, after the 2026-12-08 project review ([history](history.md#project-reviews)).*
 
 - A pure ASGI middleware (`ApiKeyGateMiddleware`) answers the 401 problem to a `POST` on a protected route without a valid key, before the body is read. The `require_api_key` dependency stays: it gives the route the key identifier and declares the scheme in OpenAPI.
 - The quiz routes run the generation beside a watcher of `receive`. When the server reports `http.disconnect` before the answer, the generation is cancelled and the access log records 499.
@@ -1577,7 +1577,7 @@ Indicators of the "easy" definition ([quality-bench.md](quality-bench.md)):
 
 *Decided 2026-12-09.*
 
-The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much as a test bench:
+The `/demo` page ([api.md](api.md#web-app)) is the project's showcase as much as a test bench:
 
 - Four screens in one self-contained HTML file: document and options (tabs for a file, a text or a web page), waiting (elapsed time against about two minutes; Cancel closes the connection, which stops the generation, C-62), the quiz one card at a time (once checked, a **See the quotes** button unfolds the cited passage and the explanation; review mode shows them open), then the results (score by level, each answer with its quote, the report in plain words: cost, coverage, models, warnings).
 - The look ("Carnet": light, flash cards, hard shadows) uses two typefaces under the SIL Open Font License, Bricolage Grotesque and Literata, kept in `api/static/fonts/` (latin subset, about 140 KB) and served by `GET /demo/fonts/{name}` from an allow-list, cached a week.
@@ -1621,7 +1621,7 @@ The `/demo` page ([api.md](api.md#demo-page)) is the project's showcase as much 
 
 *Decided 2026-12-09.*
 
-The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main` or `feat/mvp`; the job is skipped while the repository is private.
+The project's landing page is one static HTML file, `site/index.html`, with its typefaces beside it in `site/fonts/`. `.github/workflows/pages.yml` publishes the folder to GitHub Pages when it changes on `main`, the release branch (C-70); the job is skipped while the repository is private.
 
 - It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
 - It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
@@ -1638,11 +1638,11 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 - One file is enough to edit by hand.
 
 
-#### C-67 — The `/demo` app in React, built once and shipped prebuilt
+#### C-67 — The web app in React, built once and shipped prebuilt
 
 *Decided 2026-12-09 by the maintainer, revisiting D8 and C-63's "no front-end framework".*
 
-The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#demo-page), [development.md](development.md#web-app)):
+The `/demo` page becomes the product's interface, presentable as such, not only a test aid ([api.md](api.md#web-app), [development.md](development.md#web-app)):
 
 - **Stack:** React and TypeScript, built by Vite, in `web/`. Runtime dependencies: `react` and `react-dom` only; no UI kit and no router library (five addresses, a few lines in `web/src/lib/router.ts`). The API types are generated from the OpenAPI snapshot (openapi-typescript), the calls use the browser's `fetch`.
 - **Shipped prebuilt:** the build goes into `src/quiztonic/api/static/app/` and is committed. Users still run `./start.sh` with uv only, and the Docker image has no Node; Node is needed only to change the app. CI rebuilds it and fails if the committed build, or the generated client, differs from the source.
@@ -1688,9 +1688,67 @@ The `/demo` page becomes the product's interface, presentable as such, not only 
 - Rewriting an existing `quiztonic.toml` when migrating: the standard library cannot write TOML and a rewrite would drop the user's comments; `migrate` lists what to copy instead.
 - The defaults repeated in `start.sh` to detect redundant lines: a second copy that drifts; Python reads them from `config.py`.
 
+#### C-69 — A password and a signed cookie for the web app on a server
+
+*Decided 2026-12-09 by the maintainer.*
+
+A server of one's own opens the web app with a password, not a client key to paste in each browser ([api.md](api.md#browser-sessions)):
+
+- **One instance password**, `QUIZTONIC_APP_PASSWORD`, at least 15 characters, a secret like the others (refused by `quiztonic.toml`). Unset, nothing changes: the web app asks for a key, and `./start.sh` hands it one.
+- **A stateless session:** the cookie holds its end date and an HMAC of it. The HMAC key comes from the password through scrypt, once at startup, so a stolen cookie gives no fast way to guess the password; a new password ends every session. No session table, nothing to migrate or purge.
+- **Thirty days, never extended.** `HttpOnly`, `SameSite=Strict`, `Secure` over HTTPS (behind a proxy too). The memory owner of a session is `session`.
+- **Same origin for changes:** `SameSite` stops other sites but not a sibling subdomain, so any change made with the cookie must carry this server's own `Origin`, else 403 `cross_origin`.
+- **Sign-in limited** to 5 attempts a minute per address and 20 in all, in memory.
+- **Keys stay** for integrators: both are accepted on every protected route.
+
+**Alternatives set aside:**
+
+- A key remembered in the browser (`localStorage`): the page's script can read it, so any flaw in the page leaks a key that never expires; and it has to be generated with a command and pasted into each browser.
+- A session table: revoking one session alone is not worth a table for a single user; changing the password revokes them all.
+- A CSRF token: the strict origin check covers the same requests for a same-origin app, with nothing to thread through the page.
+- User accounts: QuizTonic serves one person or one integrator per instance; accounts would bring sign-up, password reset and e-mail for no user who needs them.
+
 **Why:**
 
 - Baptiste found the `.env` too long and complex for users (2026-12-09), and a user should need one line, the key.
 - One source of defaults means a default changed in the code reaches every user who did not choose otherwise.
 
 **Trade-off accepted:** a second place for configuration besides the environment, and a `.env` written by an older version still overrides new defaults until its owner accepts `start.sh`'s offer to tidy it.
+
+#### C-70 — Two long-lived branches: `development` for work, `main` for releases
+
+*Decided 2026-12-09 by the maintainer.*
+
+Pull requests target `development`, the integration branch. `main` is the default branch, the one visitors see and the landing page is published from; it changes only through a `development` → `main` pull request with green CI, merged as a merge commit, so both branches keep one history and no force push is ever needed.
+
+- CI runs on pull requests and on pushes to both branches; Dependabot opens its pull requests against `development`.
+- The landing page (C-65) goes live from `main` only: a change to `site/` reaches the site once `development` is merged into `main`.
+
+**Alternatives set aside:**
+
+- Work straight on `main`: every merged pull request would reach visitors and the site at once, before a set of changes is checked together.
+- An integration branch as the default, with `main` left behind: visitors saw an outdated README and docs, and GitHub lists only the default branch's workflows in the Actions tab.
+- Squash or rebase merges from `development` to `main`: they rewrite the commits, so the two branches drift apart and the next merge conflicts.
+
+**Trade-off accepted:** one more merge step before a change is public.
+
+#### C-71 — The web app is "the app", at `/app`; "demo" is kept for the public instance
+
+*Decided 2026-12-09 by the maintainer.*
+
+The interface served next to the API is the product's app, not a demo ([api.md](api.md#web-app)). "Demo" will mean a separate public instance built from `main`, read-only, whose visitors retake quizzes already in its memory without generating any.
+
+- **Address:** `/app`, its screens at `/app/play`, `/app/results`, `/app/quizzes` and `/app/quizzes/{id}`, its files at `/app/assets/` and `/app/fonts/`, the review route at `POST /app/reviews`. `GET /` still redirects to `/app`.
+- **The former `/demo` addresses answer 404,** with no redirect: the app had no users outside the maintainer's circle, `./start.sh` opens the new address, and a redirect would keep the old word alive in the route table.
+- **Settings:** the group `QUIZTONIC_APP__*` holds `ENABLED` and `REVIEW_DIR` (`[app]` in `quiztonic.toml`); `QUIZTONIC_APP_PASSWORD` stays top-level, as a secret. The former names (`QUIZTONIC_DEMO_ENABLED`, `QUIZTONIC_DEMO__REVIEW_DIR`, and `demo_enabled` or `[demo]` in the settings file) stop startup with their new name, never their value; `quiztonic config migrate` renames them in `.env`.
+- **Commands:** `make start` runs `./start.sh` (it was `make demo`). The quality bench and `quiztonic reviews` keep their names.
+
+**Alternatives set aside:**
+
+- The app at `/` itself: its screens (`/play`, `/quizzes`) would share the root with the API's own pages (`/docs`, `/redoc`, `/openapi.json`) and sit next to `/v1/quizzes` with another meaning; a prefix keeps the app's addresses apart, lets a proxy route it on its own, and leaves `/` free for a landing page later.
+- Accepting the old setting names with a warning: an environment variable the code no longer reads would be ignored without a word (pydantic-settings drops unknown top-level names), and a warning scrolls by in the logs; a clear refusal, plus `migrate` to fix `.env`, costs one command once.
+- Redirecting `/demo` to `/app`: see above; bookmarks are few and the start command opens the right address.
+
+**Why:** the maintainer wants the interface to be presented as the product (2026-12-09), and the word "demo" kept for the public, read-only instance, so the two are never confused.
+
+**Trade-off accepted:** an old bookmark to `/demo` breaks, and an older `.env` that set a demo setting must be migrated before the server starts.

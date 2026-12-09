@@ -30,8 +30,8 @@ from evals.key_rules import (
     needs_blind,
     verdict_from_statuses,
 )
-from evals.replay import VERIFIER_CODES, ReplayItem, ReplayReport, _usd, run_budgeted
-from evals.report import SuiteReport, _pct, _table
+from evals.replay import VERIFIER_CODES, ReplayItem, ReplayReport, run_budgeted, usd
+from evals.report import SuiteReport, md_table, pct
 from evals.runner import tracked
 from quiztonic.domain.document import Document
 from quiztonic.domain.errors import QuizTonicError
@@ -329,22 +329,22 @@ def blind_to_markdown(report: BlindReport) -> str:
         f"- Reasoning: {report.reasoning or 'model default'}",
         f"- Option shuffle seed: {report.seed}",
         f"- Calls: {len(report.outcomes)} (errors or invalid outputs: {errors})",
-        f"- Total cost: {_usd(report.spent_usd)}",
-        f"- Cost per call: {_usd(report.cost_per_call_usd)}",
+        f"- Total cost: {usd(report.spent_usd)}",
+        f"- Cost per call: {usd(report.cost_per_call_usd)}",
         f"- Budget cap: {report.budget_usd:.4f} $ ("
         + ("reached, stopped" if report.stopped_by_budget else "not reached")
         + ")",
         "",
         "A question passes when no option outside the key is defensible.",
         "",
-        *_table(
+        *md_table(
             ["Origin", "Judged", "Accepted", "Key judged defensible"],
             [
                 [
                     f"`{origin}`",
                     str(len(rows)),
                     f"{sum(bool(o.accepted) for o in rows)} "
-                    f"({_pct(sum(bool(o.accepted) for o in rows) / len(rows))})",
+                    f"({pct(sum(bool(o.accepted) for o in rows) / len(rows))})",
                     str(sum(set(o.correct_indices) <= set(o.defensible or []) for o in rows)),
                 ]
                 for origin, rows in sorted(by_origin.items())

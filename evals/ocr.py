@@ -57,7 +57,7 @@ from langchain_core.messages import BaseMessage
 from pydantic import BaseModel
 
 from evals.corpus.manifest import CORPUS_DIR, Entry, load_manifest
-from evals.report import _table
+from evals.report import md_table
 from quiztonic.config import Settings
 from quiztonic.domain.errors import QuizTonicError
 from quiztonic.domain.options import QuizOptions
@@ -681,7 +681,7 @@ def report_to_markdown(report: OcrReport) -> str:
                 _seconds(stats.p95_page_s),
             ]
         )
-    lines += _table(
+    lines += md_table(
         [
             "Group",
             "Pages",
@@ -698,7 +698,7 @@ def report_to_markdown(report: OcrReport) -> str:
         rows,
     )
     lines += ["## By document", ""]
-    lines += _table(
+    lines += md_table(
         ["Document", "Pages", "OCR pages", "Failures", "Rendering", "OCR phase", "Cost", "Error"],
         [
             [
@@ -715,7 +715,7 @@ def report_to_markdown(report: OcrReport) -> str:
         ],
     )
     lines += ["## By page", ""]
-    lines += _table(
+    lines += md_table(
         [
             *("Document", "Page", "Status", "Calls", "CER"),
             *("Characters", "Duration", "Cost", "Categories"),
@@ -903,7 +903,7 @@ def quiz_report_to_markdown(report: QuizCheckReport) -> str:
                 case.error or "",
             ]
         )
-    lines += _table(
+    lines += md_table(
         [
             "Document",
             "Delivered",

@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
 from quiztonic.api.auth import ApiKeyGateMiddleware
-from quiztonic.api.demo import router as demo_router
+from quiztonic.api.docs import router as docs_router
 from quiztonic.api.limits import (
     QUIZ_PATH_PREFIX,
     REVIEW_PATH,
@@ -30,7 +30,10 @@ from quiztonic.api.middleware import RequestContextMiddleware
 from quiztonic.api.problems import install_problem_handlers
 from quiztonic.api.review import router as review_router
 from quiztonic.api.routes import router
+from quiztonic.api.session import router as session_router
+from quiztonic.api.webapp import router as webapp_router
 from quiztonic.config import Settings
+from quiztonic.domain.sessions import derive_session_keys
 from quiztonic.observability.logging import configure_logging
 from quiztonic.service import QuizService
 from quiztonic.storage.quizzes import QuizStore
@@ -68,10 +71,12 @@ def create_app(
     """
     settings = settings or Settings()
     configure_logging(log_format=settings.log_format)
-    if not settings.api_key_hashes:
+    if not settings.api_key_hashes and settings.app_password is None:
         # Fail-closed but silent otherwise: every quiz request would get a 401.
         structlog.get_logger("quiztonic.api").warning(
-            "no_client_keys", hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key)"
+            "no_client_keys",
+            hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key) "
+            "or QUIZTONIC_APP_PASSWORD",
         )
 
     @asynccontextmanager
@@ -86,17 +91,22 @@ def create_app(
         title="QuizTonic",
         version=__version__,
         lifespan=None if service is not None else lifespan,
+        docs_url=None,  # served by api/docs.py with pinned script versions
+        redoc_url=None,
     )
     app.state.settings = settings
     app.state.service = service
     app.state.catalog = catalog
     app.state.store = store
+    # Browser sessions (C-69): derived once, a few tenths of a second; the password is not kept.
+    password = settings.app_password
+    app.state.session_keys = derive_session_keys(password.get_secret_value()) if password else None
     app.add_middleware(
         BodyLimitMiddleware,
         max_file_mb=settings.limits.max_file_mb,
         max_chars=settings.limits.max_chars,
     )
-    review_mode = settings.demo_enabled and settings.demo.review_dir is not None
+    review_mode = settings.app.enabled and settings.app.review_dir is not None
     app.add_middleware(
         ApiKeyGateMiddleware,
         paths={QUIZ_PATH_PREFIX, UPLOAD_PATH, *([REVIEW_PATH] if review_mode else [])},
@@ -114,8 +124,10 @@ def create_app(
     install_problem_handlers(app)
     app.include_router(router, prefix="/v1")
     app.include_router(memory_router, prefix="/v1")
-    if settings.demo_enabled:
-        app.include_router(demo_router)
+    app.include_router(session_router, prefix="/v1")
+    app.include_router(docs_router)
+    if settings.app.enabled:
+        app.include_router(webapp_router)
     if review_mode:  # C-49
         app.include_router(review_router)
     return app

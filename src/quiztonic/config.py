@@ -2,8 +2,9 @@
 
 Sources, first one wins: arguments given in code, ``QUIZTONIC_*`` environment variables, ``.env``,
 the optional ``quiztonic.toml``, then the defaults written here (C-68). Every setting has a
-working default except the two credentials, the OpenRouter key and the client key hashes, which
-the TOML file refuses: it holds settings people copy and share, never secrets. Model families are
+working default except the OpenRouter key. The credentials (the OpenRouter key, the client key
+hashes, the instance password) are refused by the TOML file: it holds settings people copy and
+share, never secrets. Model families are
 checked at startup: a generator and verifier of the same family would share blind spots, which
 defeats the second check (D7).
 """
@@ -33,6 +34,7 @@ from pydantic_settings import (
     TomlConfigSettingsSource,
 )
 
+from quiztonic.domain.sessions import MIN_PASSWORD_CHARS
 from quiztonic.observability.logging import LogFormat
 
 
@@ -243,16 +245,17 @@ class WebSettings(_NestedSettings):
     max_redirects: int = Field(default=3, ge=0, le=10)
 
 
-class DemoSettings(_NestedSettings):
-    """The local demo page (``GET /demo``) and its review mode (C-49).
+class AppSettings(_NestedSettings):
+    """The web app served next to the API (``GET /app``, C-67) and its review mode (C-49).
 
-    ``review_dir`` turns the review mode on: the page then shows a review block under each
-    question and saves the reviewer's judgments, with a copy of the source, in that folder
-    (``POST /demo/reviews``). Unset (the default), the page is the plain test page and the
-    route does not exist. ``start.sh`` sets it to ``.reviews/`` in the main checkout,
-    which git and Docker ignore.
+    ``enabled`` serves the app; off, the server is the API alone. ``review_dir`` turns the review
+    mode on: the app then shows a review block under each question and saves the reviewer's
+    judgments, with a copy of the source, in that folder (``POST /app/reviews``). Unset (the
+    default), the app has no review block and the route does not exist. ``start.sh`` sets it to
+    ``.reviews/`` in the main checkout, which git and Docker ignore.
     """
 
+    enabled: bool = True
     review_dir: Path | None = None
 
     @field_validator("review_dir", mode="before")
@@ -296,7 +299,9 @@ class Settings(BaseSettings):
     openrouter_api_key: SecretStr = Field(
         validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
     )
-    api_key_hashes: Annotated[list[str], NoDecode]
+    api_key_hashes: Annotated[list[str], NoDecode] = Field(default_factory=list)
+    # Browser sessions (C-69, docs/api.md#browser-sessions): unset, the web app asks for a key.
+    app_password: SecretStr | None = None
     models: ModelSettings = Field(default_factory=ModelSettings)
     reasoning: ReasoningSettings = Field(default_factory=ReasoningSettings)
     allow_same_family: bool = False
@@ -307,8 +312,7 @@ class Settings(BaseSettings):
     ocr: OcrSettings = Field(default_factory=OcrSettings)
     web: WebSettings = Field(default_factory=WebSettings)
     cors_origins: Annotated[list[str], NoDecode] = Field(default_factory=list)
-    demo_enabled: bool = True
-    demo: DemoSettings = Field(default_factory=DemoSettings)
+    app: AppSettings = Field(default_factory=AppSettings)
     memory: MemorySettings = Field(default_factory=MemorySettings)
     log_format: LogFormat = "auto"
     # Document text in LangSmith traces (F-31): "masked" keeps the structure, verdicts, codes,
@@ -319,6 +323,23 @@ class Settings(BaseSettings):
     @classmethod
     def _parse_comma_separated(cls, value: object) -> object:
         return _split_commas(value)
+
+    @field_validator("app_password", mode="before")
+    @classmethod
+    def _blank_password_means_unset(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @field_validator("app_password")
+    @classmethod
+    def _check_password_length(cls, password: SecretStr | None) -> SecretStr | None:
+        # Never quote the value: the message names the rule only.
+        if password is not None and len(password.get_secret_value()) < MIN_PASSWORD_CHARS:
+            raise ValueError(
+                f"the instance password needs at least {MIN_PASSWORD_CHARS} characters"
+            )
+        return password
 
     @field_validator("api_key_hashes")
     @classmethod
@@ -351,6 +372,7 @@ class Settings(BaseSettings):
         file_secret_settings: PydanticBaseSettingsSource,
     ) -> tuple[PydanticBaseSettingsSource, ...]:
         """Code arguments, then the environment, then ``.env``, then ``quiztonic.toml`` (C-68)."""
+        refuse_renamed(env_settings, dotenv_settings)
         toml = ConfigFileSource(settings_cls, config_file_path())
         return init_settings, env_settings, dotenv_settings, toml, file_secret_settings
 
@@ -360,7 +382,34 @@ class Settings(BaseSettings):
 CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
 DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
 # The credentials: in the environment or `.env` only, never in the settings file.
-SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes"})
+SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes", "app_password"})
+
+
+# Names the web app had while it was called the demo (C-71): an old name stops startup with its
+# new one instead of being ignored without a word; `quiztonic config migrate` renames it in .env.
+RENAMED_SETTINGS = {
+    "QUIZTONIC_DEMO_ENABLED": "QUIZTONIC_APP__ENABLED",
+    "QUIZTONIC_DEMO__REVIEW_DIR": "QUIZTONIC_APP__REVIEW_DIR",
+}
+RENAMED_FILE_KEYS = {"demo_enabled": "enabled in [app]", "demo": "[app]"}
+
+
+class RenamedSettingError(ValueError):
+    """The environment or ``.env`` sets a setting under a former name; the message names the
+    new one, never a value."""
+
+
+def refuse_renamed(*sources: PydanticBaseSettingsSource) -> None:
+    """Stop on a former setting name in the environment or ``.env`` sources."""
+    found: set[str] = set()
+    for source in sources:
+        names = getattr(source, "env_vars", None) or {}
+        found.update(name.upper() for name in names if name.upper() in RENAMED_SETTINGS)
+    if found:
+        renames = "; ".join(f"{old} is now {RENAMED_SETTINGS[old]}" for old in sorted(found))
+        raise RenamedSettingError(
+            f"{renames}. Rename it, or run `uv run quiztonic config migrate` to fix .env"
+        )
 
 
 class ConfigFileError(ValueError):
@@ -400,6 +449,11 @@ class ConfigFileSource(TomlConfigSettingsSource):
         super().__init__(settings_cls, toml_file=toml_file)
         known = set(settings_cls.model_fields)
         keys = {str(key) for key in self.toml_data}
+        if renamed := sorted(keys & RENAMED_FILE_KEYS.keys()):
+            raise ConfigFileError(
+                f"{toml_file}: "
+                + "; ".join(f"{old} is now {RENAMED_FILE_KEYS[old]}" for old in renamed)
+            )
         if unknown := sorted(keys - known):
             raise ConfigFileError(
                 f"{toml_file}: unknown setting(s) {', '.join(unknown)}; "
@@ -459,6 +513,22 @@ def setting_specs() -> list[SettingSpec]:
     return list(_specs(Settings, "QUIZTONIC_", ()))
 
 
+class _CodeOnlySettings(Settings):
+    """``Settings`` reading its code arguments only: the environment, ``.env`` and the settings
+    file stay out, so a value is checked against the defaults alone."""
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        return (init_settings,)
+
+
 def parse_setting(spec: SettingSpec, raw: object) -> Any:
     """Read ``raw`` (an environment string or a TOML value) as the setting ``spec`` would be.
 
@@ -470,7 +540,7 @@ def parse_setting(spec: SettingSpec, raw: object) -> Any:
     for part in spec.path[:-1]:
         target = target.setdefault(part, {})
     target[spec.path[-1]] = raw
-    value: Any = Settings.model_validate(data)
+    value: Any = _CodeOnlySettings.model_validate(data)
     for part in spec.path:
         value = getattr(value, part)
     if isinstance(value, SecretStr):

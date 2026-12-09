@@ -48,12 +48,12 @@ quiztonic/
 ├── README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md, SECURITY.md, LICENSE (MIT)
 ├── pyproject.toml, uv.lock
 ├── Dockerfile, compose.yaml, .env.example, .dockerignore
-├── Makefile                      # install, lint, typecheck, test, run, demo, web-*, quality-*, reading-*
-├── start.sh                      # ./start.sh or make demo: asks the OpenRouter key once, opens /demo ready to use
+├── Makefile                      # install, lint, typecheck, test, run, start, web-*, quality-*, reading-*
+├── start.sh                      # ./start.sh or make start: asks the OpenRouter key once, opens /app ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
 ├── site/                         # landing page: index.html and its fonts (C-65)
-├── web/                          # the /demo web app's source: React, TypeScript, Vite (C-67)
+├── web/                          # the /app web app's source: React, TypeScript, Vite (C-67)
 ├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/
 │   ├── config.py                 # Settings (pydantic-settings)
@@ -65,17 +65,18 @@ quiztonic/
 │   │   ├── base.py               # FrozenModel, base of immutable values
 │   │   ├── sources.py            # TextSource, FileSource, UrlSource: what the client sends
 │   │   ├── api_keys.py           # client keys: generation, hash, verification
+│   │   ├── sessions.py           # instance password: scrypt-derived key, signed session values (C-69)
 │   │   ├── document.py           # Document, Page, Section, Passage
 │   │   ├── options.py            # QuizOptions, distributions, focus
 │   │   ├── quiz.py               # Question, Citation, Quiz
 │   │   ├── report.py             # GenerationReport, CostBreakdown
-│   │   ├── review.py             # demo review records: ReviewSubmission, ReviewRecord (C-49)
+│   │   ├── review.py             # web-app review records: ReviewSubmission, ReviewRecord (C-49)
 │   │   ├── memory.py             # quiz memory: stored quiz, summary, attempt, scoring (F-42)
 │   │   └── errors.py             # domain exceptions with a stable machine code
 │   ├── ingestion/
 │   │   ├── sources.py            # ingest(): source → Document; ingest_page(): web page → Document
 │   │   ├── detect.py             # format of an upload, read from its content (ingestion.md)
-│   │   ├── ooxml.py              # DOCX, PPTX, ODT, ODP and EPUB archives: format, checks before any parser
+│   │   ├── package.py            # DOCX, PPTX, ODT, ODP and EPUB archives: format, checks before any parser
 │   │   ├── word.py               # DOCX read as Markdown with python-docx (F-39)
 │   │   ├── powerpoint.py         # PPTX read slide by slide with python-pptx (F-39)
 │   │   ├── opendocument.py       # ODT as Markdown, ODP slide by slide, with lxml (F-41)
@@ -109,6 +110,7 @@ quiztonic/
 │   │   ├── schemas.py            # output schemas of the models
 │   │   ├── generator.py          # generation node
 │   │   ├── checks.py             # deterministic prechecks
+│   │   ├── stems.py              # inverted stems (French and English lexicons), a precheck
 │   │   ├── grid.py               # hard-question grid and its precheck (C-53)
 │   │   ├── quotes.py             # quote resolution and optional extension to sentences (C-51)
 │   │   ├── verifier.py           # verification node and aggregation
@@ -122,15 +124,17 @@ quiztonic/
 │   ├── api/
 │   │   ├── app.py                # FastAPI factory, lifespan, opens the quiz memory
 │   │   ├── deps.py               # FastAPI dependencies (settings, service, catalog, quiz memory)
-│   │   ├── demo.py               # web app: GET /demo and its screens, assets, fonts
+│   │   ├── webapp.py             # web app: GET /app and its screens, assets, fonts
+│   │   ├── docs.py               # /docs and /redoc with their scripts at exact versions
 │   │   ├── static/app/           # its committed build (from web/, C-67)
-│   │   ├── static/fonts/         # its typefaces (OFL), served at /demo/fonts/ (C-63)
-│   │   ├── review.py             # demo review mode: POST /demo/reviews (C-49)
+│   │   ├── static/fonts/         # its typefaces (OFL), served at /app/fonts/ (C-63)
+│   │   ├── review.py             # web app review mode: POST /app/reviews (C-49)
 │   │   ├── limits.py             # BodyLimitMiddleware (request body cap)
 │   │   ├── routes.py             # /v1/quizzes, /v1/quizzes/from-file, health, ready; stores each quiz
 │   │   ├── memory.py             # quiz memory routes: list, read, delete, attempts (F-42)
 │   │   ├── schemas.py            # API DTOs of the requests; the response is the domain QuizResult plus its id
-│   │   ├── auth.py               # client key: gate before the body, and the route dependency
+│   │   ├── auth.py               # client key or session cookie: gate before the body, route dependency, same-origin check
+│   │   ├── session.py            # browser sessions: GET/POST/DELETE /v1/session, sign-in limit (C-69)
 │   │   ├── disconnect.py         # cancels a quiz whose client disconnected
 │   │   ├── problems.py           # RFC 9457 errors
 │   │   └── middleware.py         # request_id, access logs, 500 response
@@ -158,7 +162,8 @@ quiztonic/
 │   └── results/                  # versioned reports
 └── tests/
     ├── unit/, graph/, api/
-    ├── support/                  # fakes.py, service.py, cli.py, tracing.py, office.py, open_formats.py, timing.py
+    ├── support/                  # shared test doubles and helpers: fakes.py (scripted models,
+    │                             # embeddings), service.py (a QuizService from them), cli.py, and builders per area
     └── fixtures/                 # small royalty-free PDFs and texts
 ```
 

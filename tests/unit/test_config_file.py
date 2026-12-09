@@ -98,7 +98,7 @@ def test_an_unknown_name_in_a_table_stops_startup(
     assert "secret-value-7f3a" not in str(info.value)
 
 
-@pytest.mark.parametrize("name", ["openrouter_api_key", "api_key_hashes"])
+@pytest.mark.parametrize("name", ["openrouter_api_key", "api_key_hashes", "app_password"])
 def test_a_credential_in_the_settings_file_stops_startup_without_echoing_it(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str
 ) -> None:
@@ -145,18 +145,21 @@ def test_an_empty_variable_reads_no_settings_file(
     assert _settings().generation.deadline_s == 120
 
 
-def test_every_setting_but_the_credentials_has_a_default() -> None:
+def test_every_setting_but_the_openrouter_key_has_a_default() -> None:
     specs = setting_specs()
-    assert {spec.env_name for spec in specs if spec.required} == {
+    assert [spec.env_name for spec in specs if spec.required] == ["OPENROUTER_API_KEY"]
+    assert {spec.env_name for spec in specs if spec.secret} == {
         "OPENROUTER_API_KEY",
         "QUIZTONIC_API_KEY_HASHES",
+        "QUIZTONIC_APP_PASSWORD",
     }
-    assert all(spec.secret == spec.required for spec in specs)
 
 
 def test_env_example_holds_only_the_secrets() -> None:
     # .env.example lists the credentials (commented or not); settings belong in quiztonic.toml.
-    names = set(re.findall(r"^#?\s*([A-Z][A-Z0-9_]*)=", (ROOT / ".env.example").read_text(), re.M))
+    names = set(
+        re.findall(r"^#?\s*([A-Z][A-Z0-9_]*)=", (ROOT / ".env.example").read_text(), re.MULTILINE)
+    )
     secrets = {spec.env_name for spec in setting_specs() if spec.secret}
     langsmith = {
         "LANGSMITH_TRACING",

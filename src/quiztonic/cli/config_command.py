@@ -4,8 +4,9 @@
 ``quiztonic.toml`` (docs/configuration.md#settings-file). A ``.env`` made from the former
 ``.env.example`` copied every default, which freezes them: a value in ``.env`` beats a code
 default, so a new default never reached it. ``check`` lists its lines that repeat a default, and
-those that would better live in the settings file; ``migrate`` removes or moves them on the
-user's yes, after a backup. ``start.sh`` runs ``migrate`` and ``get``, so the shell never repeats
+those that would better live in the settings file, and the settings still under a former name
+(``RENAMED_SETTINGS``); ``migrate`` removes, moves or renames them on the user's yes, after a
+backup. ``start.sh`` runs ``migrate`` and ``get``, so the shell never repeats
 the defaults.
 
 No command prints a value read from ``.env``: only names, and where a setting would go.
@@ -14,6 +15,7 @@ No command prints a value read from ``.env``: only names, and where a setting wo
 import io
 import json
 import os
+import re
 import tempfile
 import textwrap
 import tomllib
@@ -29,6 +31,7 @@ from pydantic import ValidationError
 
 from quiztonic.config import (
     CONFIG_FILE_VARIABLE,
+    RENAMED_SETTINGS,
     ConfigFileError,
     SettingSpec,
     config_file_path,
@@ -48,6 +51,7 @@ class Verdict(StrEnum):
     DEFAULT = "default"  # repeats the code default: removed
     MOVE = "move"  # a setting of its own: moved to the settings file
     KEEP = "keep"  # stays in .env, for the reason given
+    RENAME = "rename"  # a former name (RENAMED_SETTINGS): rewritten under its new name
     UNKNOWN = "unknown"  # a QUIZTONIC_ name no setting has, or a value a setting refuses
 
 
@@ -129,6 +133,9 @@ def classify(lines: list[_Line], toml: dict[str, Any], can_move: bool) -> list[F
             last[line.key] = line
     findings: list[Finding] = []
     for name, line in last.items():
+        if name in RENAMED_SETTINGS:
+            findings.append(_renamed(name, line, specs[RENAMED_SETTINGS[name]], can_move))
+            continue
         spec = specs.get(name)
         if name == CONFIG_FILE_VARIABLE or (spec is not None and spec.secret):
             continue
@@ -157,6 +164,21 @@ def classify(lines: list[_Line], toml: dict[str, Any], can_move: bool) -> list[F
         else:
             findings.append(Finding(name, Verdict.MOVE, spec, value))
     return findings
+
+
+def _renamed(name: str, line: _Line, spec: SettingSpec, can_move: bool) -> Finding:
+    """A line under a former name: removed when it repeats the default, moved to a settings file
+    not yet written, else rewritten under the new name (an invalid value too: startup then names
+    the problem)."""
+    try:
+        value = parse_setting(spec, line.value or "")
+    except ValidationError:
+        return Finding(name, Verdict.RENAME, spec)
+    if value == spec.default:
+        return Finding(name, Verdict.DEFAULT, spec)
+    if can_move and _toml_literal(value) is not None:
+        return Finding(name, Verdict.MOVE, spec, value)
+    return Finding(name, Verdict.RENAME, spec)
 
 
 def _location(spec: SettingSpec) -> str:
@@ -189,8 +211,9 @@ def render_toml(findings: list[Finding]) -> str:
     return "\n".join(parts)
 
 
-def tidy_env(lines: list[_Line], removed: set[str]) -> str:
-    """``.env`` without the ``removed`` names. A paragraph (lines between blank lines) left with
+def tidy_env(lines: list[_Line], removed: set[str], renamed: dict[str, str] | None = None) -> str:
+    """``.env`` without the ``removed`` names, and the ``renamed`` ones under their new name. A
+    paragraph (lines between blank lines) left with
     no setting goes whole, its comments with it, and so does one made only of commented-out
     settings, as the former ``.env.example`` had; any other line stays as it was."""
     paragraphs: list[list[_Line]] = [[]]
@@ -211,22 +234,34 @@ def tidy_env(lines: list[_Line], removed: set[str]) -> str:
         ) and any(line.commented_key is not None for line in paragraph)
         if (settings and len(dropped) == len(settings)) or (not settings and templates):
             continue
-        body = "".join(line.text for line in paragraph if line.key not in removed or not line.key)
+        body = "".join(
+            _rename(line, renamed or {})
+            for line in paragraph
+            if line.key not in removed or not line.key
+        )
         kept_paragraphs.append(body if body.endswith("\n") else body + "\n")
     return "\n".join(kept_paragraphs)
+
+
+def _rename(line: _Line, renamed: dict[str, str]) -> str:
+    if line.key is None or line.key not in renamed:
+        return line.text
+    pattern = re.compile(rf"\b{re.escape(line.key)}\b", re.IGNORECASE)
+    return pattern.sub(renamed[line.key], line.text, count=1)
 
 
 def _write_private(path: Path, text: str) -> None:
     """Write ``path`` readable by its owner only, through a file beside it moved over the old
     one, so a failure halfway leaves the old file whole."""
-    descriptor, temporary = tempfile.mkstemp(prefix=f"{path.name}.", dir=path.parent)
+    descriptor, name = tempfile.mkstemp(prefix=f"{path.name}.", dir=path.parent)
+    temporary = Path(name)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8") as file:
             file.write(text)
-        os.chmod(temporary, 0o600)
-        os.replace(temporary, path)
+        temporary.chmod(0o600)
+        temporary.replace(path)
     except BaseException:
-        Path(temporary).unlink(missing_ok=True)
+        temporary.unlink(missing_ok=True)
         raise
 
 
@@ -242,7 +277,7 @@ class Plan:
 
     @property
     def actionable(self) -> bool:
-        return bool(self.of(Verdict.DEFAULT) or self.of(Verdict.MOVE))
+        return bool(self.of(Verdict.DEFAULT) or self.of(Verdict.MOVE) or self.of(Verdict.RENAME))
 
 
 def _toml_path(lines: list[_Line]) -> Path | None:
@@ -276,6 +311,9 @@ def report(current: Plan) -> list[str]:
     if moves := current.of(Verdict.MOVE):
         out.append(f"{len(moves)} setting(s) would better live in {toml_name}:")
         out.extend(f"  - {f.name} -> {_location(f.spec)}" for f in moves if f.spec)
+    if renames := current.of(Verdict.RENAME):
+        out.append(f"{len(renames)} setting(s) to rename in {current.env_file}:")
+        out.extend(f"  - {f.name} -> {f.spec.env_name}" for f in renames if f.spec)
     if keeps := current.of(Verdict.KEEP):
         out.append(f"{len(keeps)} setting(s) stay in {current.env_file}:")
         out.extend(f"  - {f.name} ({f.reason})" for f in keeps)
@@ -286,7 +324,8 @@ def report(current: Plan) -> list[str]:
 
 
 def apply(current: Plan, now: datetime | None = None) -> Path:
-    """Remove the default lines, move the others to a new settings file; return the backup."""
+    """Remove the default lines, move the others to a new settings file, rename the former names;
+    return the backup."""
     stamp = (now or datetime.now(UTC)).strftime("%Y%m%d-%H%M%S")
     backup = current.env_file.with_name(f"{current.env_file.name}.backup-{stamp}")
     _write_private(backup, "".join(line.text for line in current.lines))
@@ -296,7 +335,8 @@ def apply(current: Plan, now: datetime | None = None) -> Path:
             raise RuntimeError("settings can be moved only to a settings file not yet written")
         current.toml_file.write_text(render_toml(moves), encoding="utf-8")
     removed = {f.name for f in current.findings if f.verdict in (Verdict.DEFAULT, Verdict.MOVE)}
-    _write_private(current.env_file, tidy_env(current.lines, removed))
+    renamed = {f.name: f.spec.env_name for f in current.of(Verdict.RENAME) if f.spec}
+    _write_private(current.env_file, tidy_env(current.lines, removed, renamed))
     return backup
 
 
@@ -323,8 +363,8 @@ def migrate(
     yes: Annotated[bool, typer.Option("--yes", help="Apply without asking.")] = False,
     indent: Annotated[str, typer.Option(hidden=True)] = "",
 ) -> None:
-    """Remove the lines of .env that repeat a default and move the other settings to
-    quiztonic.toml, after a backup of .env; asks first unless --yes."""
+    """Remove the lines of .env that repeat a default, move the other settings to
+    quiztonic.toml and rename former names, after a backup of .env; asks first unless --yes."""
     current = _plan_or_exit(env_file)
     if not current.actionable:
         return

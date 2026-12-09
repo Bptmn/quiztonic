@@ -14,7 +14,7 @@ import yaml
 
 from evals.replay import recorded_documents
 from evals.report import DocumentReading, DocumentReport, SuiteReport, build_report, text_sha256
-from evals.runner import _Evaluator, load_manifest
+from evals.runner import Evaluator, load_manifest
 from quiztonic.config import Limits, Settings
 from quiztonic.domain.document import Document, OcrTranscripts
 from quiztonic.domain.options import QuizOptions
@@ -126,7 +126,7 @@ async def test_the_reading_survives_the_run_json(settings: Settings) -> None:
 async def test_a_run_records_the_reading_and_measures_the_ocr_text(
     settings: Settings, drawn_suite: Path
 ) -> None:
-    evaluate = _Evaluator(
+    evaluate = Evaluator(
         service=_service(settings),
         judge=None,
         settings=settings,

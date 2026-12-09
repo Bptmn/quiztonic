@@ -60,7 +60,15 @@ target-version = "py314"
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "FAST", "TID"]
+select = [
+    "E", "F", "I", "B", "UP", "SIM", "RUF", "ASYNC", "S", "FAST", "TID",
+    # comprehensions, small idioms, pathlib, returns, performance, modern Python, pylint errors
+    # and warnings, pytest style
+    "C4", "PIE", "PTH", "RET", "PERF", "FURB", "PLE", "PLW", "PT",
+]
+# One assert per condition (PT018) would split hundreds of readable compound asserts in tests.
+# PERF401 and PLW2901 flag readable loops and the strip-then-use idiom; not worth the churn.
+ignore = ["PT018", "PERF401", "PLW2901"]
 
 # Absolute imports only: tests/unit/test_layers.py reads the layering rule from them.
 [tool.ruff.lint.flake8-tidy-imports]
@@ -68,11 +76,15 @@ ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+# One-off research scripts kept as run, read against a checkout.
+"docs/research/scripts/**" = ["PTH"]
 
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src:."
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool", "possibly-undefined"]
 
 [[tool.mypy.overrides]]
 module = ["lxml.*", "py3langid.*", "pypdfium2.*", "reportlab.*"]
@@ -87,5 +99,10 @@ filterwarnings = [
     "ignore:.asyncio.iscoroutinefunction. is deprecated:DeprecationWarning:langsmith",
     # As in production (quiztonic/ingestion/image.py): Pillow's decompression-bomb guard fails.
     "error::PIL.Image.DecompressionBombWarning",
+    # A file, socket or database a test leaves open fails the test that leaked it.
+    "error::ResourceWarning",
+    "error::pytest.PytestUnraisableExceptionWarning",
 ]
+# A test stuck for a minute prints every thread's stack, instead of only hitting CI's job timeout.
+faulthandler_timeout = 60
 testpaths = ["tests"]

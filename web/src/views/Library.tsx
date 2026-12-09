@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ApiError, deleteAllQuizzes, deleteQuiz, listQuizzes } from "../api/client";
 import type { QuizSummary } from "../api/types";
 import { ProblemBox, type ProblemInfo } from "../components/ProblemBox";
@@ -8,6 +8,8 @@ import { dateText, plural } from "../lib/format";
 // under the client key (docs/api.md, "Quiz memory").
 interface Props {
   apiKey: string;
+  /** Signed in with the instance password: the calls go with the session cookie. */
+  signedIn: boolean;
   onNew: () => void;
   onReview: (id: string) => void;
   onRetake: (id: string) => void;
@@ -26,13 +28,14 @@ function privacyText(days: number | null): string {
   return `Your quizzes are kept on this QuizTonic server ${kept}: the questions, the answers, the quotes from your document and your scores. The document itself is never kept.`;
 }
 
-export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
+export function Library({ apiKey, signedIn, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
   const [items, setItems] = useState<QuizSummary[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [retention, setRetention] = useState<number | null | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [problem, setProblem] = useState<ProblemInfo | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const authed = Boolean(apiKey) || signedIn;
 
   async function loadOlder(from: string) {
     setLoading(true);
@@ -52,9 +55,13 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
     heading.current?.focus({ preventScroll: true });
   }, []);
 
+  // An effect event, so that a new callback from a re-render of App does not fetch page 1 again
+  // and drop the pages already loaded.
+  const memoryDisabled = useEffectEvent(() => onMemoryDisabled());
+
   // The first page, on arrival (state set only once the server answered).
   useEffect(() => {
-    if (!apiKey) return;
+    if (!authed) return;
     let cancelled = false;
     listQuizzes(apiKey, null).then(
       (page) => {
@@ -66,7 +73,7 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
       },
       (error: unknown) => {
         if (cancelled) return;
-        if (error instanceof ApiError && error.code === "memory_disabled") onMemoryDisabled();
+        if (error instanceof ApiError && error.code === "memory_disabled") memoryDisabled();
         setProblem(problemOf(error));
         setLoading(false);
       },
@@ -74,7 +81,7 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
     return () => {
       cancelled = true;
     };
-  }, [apiKey, onMemoryDisabled]);
+  }, [apiKey, authed]);
 
   async function remove(item: QuizSummary) {
     if (!window.confirm(`Delete "${item.title}" and its scores? This cannot be undone.`)) return;
@@ -99,11 +106,11 @@ export function Library({ apiKey, onNew, onReview, onRetake, onDeleted, onMemory
     }
   }
 
-  const missingKey: ProblemInfo | null = apiKey
+  const missingKey: ProblemInfo | null = authed
     ? null
     : { title: "The client key is missing", detail: "Enter it on the New quiz page, under the options, then come back." };
   const shown = outside ?? missingKey ?? problem;
-  const empty = !loading && !problem && apiKey && items.length === 0;
+  const empty = !loading && !problem && authed && items.length === 0;
 
   return (
     <div className="library">

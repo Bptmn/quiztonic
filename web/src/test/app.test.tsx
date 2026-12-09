@@ -12,7 +12,7 @@ function openAt(path: string) {
 }
 
 /** start.sh opens the page with its key in the fragment. */
-function openWithKey(path = "/demo") {
+function openWithKey(path = "/app") {
   return openAt(`${path}#key=${KEY}`);
 }
 
@@ -37,6 +37,64 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+describe("the instance password", () => {
+  function passwordServer(signedIn = false) {
+    let open = signedIn;
+    const calls = mockFetch(async (call) => {
+      if (call.url === "/v1/session" && call.method === "GET") return { body: { password_login: true, signed_in: open } };
+      if (call.url === "/v1/session" && call.method === "POST") {
+        const { password } = JSON.parse(String(call.body)) as { password: string };
+        if (password !== "the right password") return { status: 401, body: { title: "Unauthorized", status: 401, code: "unauthorized" } };
+        open = true;
+        return { status: 204 };
+      }
+      if (call.url === "/v1/session" && call.method === "DELETE") {
+        open = false;
+        return { status: 204 };
+      }
+      if (!open) return { status: 401, body: { title: "Unauthorized", status: 401, code: "unauthorized" } };
+      return { body: quizResponse() };
+    });
+    return { calls, end: () => (open = false) };
+  }
+
+  it("opens a sign-in screen, then the app without any key", async () => {
+    const user = userEvent.setup();
+    const { calls } = passwordServer();
+    openAt("/app");
+    const field = await screen.findByLabelText("Password");
+    expect(screen.queryByRole("navigation", { name: "Main" })).toBeNull();
+    await user.type(field, "a wrong password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Wrong password");
+    await user.clear(field);
+    await user.type(field, "the right password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("button", { name: "Make my quiz" });
+    expect(screen.queryByLabelText("Client API key")).toBeNull();
+    await makeQuizFromText(user);
+    const [generated] = generateAndPlay(calls);
+    expect(generated!.headers).not.toHaveProperty("Authorization");
+  });
+
+  it("signs out, and returns to the sign-in screen when the session ends", async () => {
+    const user = userEvent.setup();
+    const server = passwordServer(true);
+    openAt("/app");
+    await user.click(await screen.findByRole("button", { name: "Sign out" }));
+    expect(server.calls.some((c) => c.url === "/v1/session" && c.method === "DELETE")).toBe(true);
+    const field = await screen.findByLabelText("Password");
+    await user.type(field, "the right password");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByRole("button", { name: "Make my quiz" });
+    server.end();
+    await user.click(screen.getByRole("radio", { name: /Some text/ }));
+    await user.type(screen.getByLabelText(/Paste your notes/), "Some text.");
+    await user.click(screen.getByRole("button", { name: "Make my quiz" }));
+    expect(await screen.findByLabelText("Password")).toBeTruthy();
+  });
+});
+
 describe("the key", () => {
   it("comes from start.sh's fragment, leaves the address and hides the key box", () => {
     openWithKey();
@@ -47,8 +105,8 @@ describe("the key", () => {
 
   it("is asked for when there is none", async () => {
     const user = userEvent.setup();
-    openAt("/demo");
-    expect(screen.getByLabelText("Client API key")).toBeTruthy();
+    openAt("/app");
+    expect(await screen.findByLabelText("Client API key")).toBeTruthy();
     await user.click(screen.getByRole("radio", { name: /Some text/ }));
     await user.type(screen.getByLabelText(/Paste your notes/), "Some text.");
     await user.click(screen.getByRole("button", { name: "Make my quiz" }));
@@ -83,7 +141,7 @@ describe("a quiz", () => {
       source: { type: "markdown", text: "Plants turn sunlight into sugar." },
       options: { count: 10, types: { single: 7, multiple: 3 } },
     });
-    expect(window.location.pathname).toBe("/demo/play");
+    expect(window.location.pathname).toBe("/app/play");
 
     await user.click(screen.getByRole("radio", { name: /Sugar/ }));
     await user.click(screen.getByRole("button", { name: "Check" }));
@@ -98,7 +156,7 @@ describe("a quiz", () => {
     await user.click(screen.getByRole("button", { name: "Check" }));
     await user.click(screen.getByRole("button", { name: "See my results" }));
 
-    expect(window.location.pathname).toBe("/demo/results");
+    expect(window.location.pathname).toBe("/app/results");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Perfect round!");
     await screen.findByText("Kept in My quizzes, with this score (2 out of 2).");
     const attempt = calls.find((c) => c.url.endsWith("/attempts"))!;
@@ -160,15 +218,15 @@ describe("a quiz", () => {
   });
 
   it("screens without a quiz go back to the start", () => {
-    openWithKey("/demo/results");
-    expect(window.location.pathname).toBe("/demo");
+    openWithKey("/app/results");
+    expect(window.location.pathname).toBe("/app");
   });
 });
 
 describe("my quizzes", () => {
   it("invites to make a first quiz when none is kept", async () => {
     mockFetch(() => ({ body: { items: [], next_cursor: null, retention_days: 90 } }));
-    openWithKey("/demo/quizzes");
+    openWithKey("/app/quizzes");
     expect(await screen.findByText("No quiz kept yet")).toBeTruthy();
     expect(screen.getByText(/kept on this QuizTonic server for 90 days/)).toBeTruthy();
   });
@@ -182,7 +240,7 @@ describe("my quizzes", () => {
       if (call.url === "/v1/quizzes/q1") return { body: storedQuiz("q1") };
       return { status: 404 };
     });
-    openWithKey("/demo/quizzes");
+    openWithKey("/app/quizzes");
     const item = (await screen.findByText("Volcanoes")).closest("li")!;
     expect(within(item).getByText("Not taken yet")).toBeTruthy();
     await user.click(within(item).getByRole("button", { name: "Delete Volcanoes" }));
@@ -190,14 +248,14 @@ describe("my quizzes", () => {
     expect(calls.some((c) => c.method === "DELETE" && c.url === "/v1/quizzes/q2")).toBe(true);
 
     await user.click(screen.getByRole("button", { name: "Review Plants and planets" }));
-    expect(window.location.pathname).toBe("/demo/quizzes/q1");
+    expect(window.location.pathname).toBe("/app/quizzes/q1");
     expect(await screen.findByText(/Your last round/)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("1 out of 2");
   });
 
   it("reopens a kept quiz from its address", async () => {
     mockFetch((call) => (call.url === "/v1/quizzes/q1" ? { body: storedQuiz("q1") } : { status: 404 }));
-    openWithKey("/demo/quizzes/q1");
+    openWithKey("/app/quizzes/q1");
     expect(await screen.findByText(/Your last round/)).toBeTruthy();
   });
 });
@@ -211,7 +269,7 @@ describe("review mode", () => {
     const user = userEvent.setup();
     const calls = mockFetch((call) => {
       if (call.url === "/v1/quizzes") return { body: quizResponse() };
-      if (call.url === "/demo/reviews") return { body: { review_id: "2026-12-09T10-00-00_abcd1234" } };
+      if (call.url === "/app/reviews") return { body: { review_id: "2026-12-09T10-00-00_abcd1234" } };
       return { body: { id: "a1", created_at: "", score: 0, total: 2, answers: [] } };
     });
     openWithKey();
@@ -236,7 +294,7 @@ describe("review mode", () => {
     expect(await screen.findByText(/Saved as 2026-12-09T10-00-00_abcd1234/)).toBeTruthy();
     expect(localStorage.getItem("quiztonic.reviewDraft")).toBeNull();
 
-    const saved = calls.find((c) => c.url === "/demo/reviews")!;
+    const saved = calls.find((c) => c.url === "/app/reviews")!;
     const form = saved.body as FormData;
     const record = JSON.parse(await (form.get("record") as Blob).text());
     expect(record.source_kind).toBe("markdown");
@@ -266,7 +324,7 @@ describe("review mode", () => {
     await act(async () => {
       openWithKey();
     });
-    expect(window.location.pathname).toBe("/demo/results");
+    expect(window.location.pathname).toBe("/app/results");
     expect(screen.getByText("Review in progress restored from this browser.")).toBeTruthy();
     expect(screen.getByText(/choose it again to save it with the review/)).toBeTruthy();
     expect(screen.getByText(/1 not counted/)).toBeTruthy();

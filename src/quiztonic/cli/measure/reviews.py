@@ -1,6 +1,6 @@
-"""``quiztonic reviews``: what the owner's reviews from the demo's review mode say (C-49).
+"""``quiztonic reviews``: what the owner's reviews from the web app's review mode say (C-49).
 
-The demo saves each review under ``.reviews/`` in the main checkout (``start.sh``). The
+The web app saves each review under ``.reviews/`` in the main checkout (``start.sh``). The
 reviews hold the owner's own documents: ``reviews summary`` is free and offline, reads them in
 place and prints to the terminal only. Nothing it prints goes into ``evals/results/`` or any
 other versioned file.
@@ -21,7 +21,7 @@ import typer
 from pydantic import ValidationError
 
 from quiztonic.cli.measure.costs import main_checkout
-from quiztonic.domain.options import Difficulty
+from quiztonic.domain.options import DIFFICULTIES
 from quiztonic.domain.quiz import Question
 from quiztonic.domain.review import (
     QUESTION_TAGS,
@@ -34,17 +34,17 @@ from quiztonic.domain.review import (
 
 REVIEWS_FOLDER = ".reviews"
 RECORD_FILE = "review.json"  # api/review.py writes it; the CLI does not import the API
-LEVELS: tuple[Difficulty, ...] = ("easy", "medium", "hard")
+LEVELS = DIFFICULTIES
 UNSET = "unset"
 
 reviews_app = typer.Typer(
-    help="The owner's reviews saved by the demo's review mode (local, never versioned).",
+    help="The owner's reviews saved by the web app's review mode (local, never versioned).",
     no_args_is_help=True,
 )
 
 
 def default_reviews_dir() -> Path:
-    """``.reviews/`` in the main checkout, where ``start.sh`` points the demo."""
+    """``.reviews/`` in the main checkout, where ``start.sh`` points the web app."""
     return main_checkout() / REVIEWS_FOLDER
 
 
@@ -282,7 +282,9 @@ def summary_command(
     """Aggregate the saved reviews: agreement, levels, tags (free, offline, terminal only)."""
     folder = directory or default_reviews_dir()
     if not folder.is_dir():
-        typer.echo(f"No review folder at {folder}: run `make demo` and save a review first.")
+        typer.echo(
+            f"No review folder at {folder}: run `make start ARGS=--review` and save a review first."
+        )
         raise typer.Exit(code=1)
     records, unreadable = load_records(folder)
     if share:

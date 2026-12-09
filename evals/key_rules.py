@@ -49,7 +49,7 @@ from evals.replay import (
     recorded_documents,
     run_profiles,
 )
-from evals.report import AttemptRow, SlotRecord, SuiteReport, _pct, _table
+from evals.report import AttemptRow, SlotRecord, SuiteReport, md_table, pct
 from quiztonic.config import Settings
 from quiztonic.domain.document import Document
 from quiztonic.generation.schemas import CandidateQuestion
@@ -732,7 +732,7 @@ def write_key_rules(report: KeyRulesReport, out_dir: Path) -> Path:
 
 
 def _ratio(part: int, whole: int) -> str:
-    return "n/a" if not whole else f"{part} / {whole} ({_pct(part / whole)})"
+    return "n/a" if not whole else f"{part} / {whole} ({pct(part / whole)})"
 
 
 def key_rules_to_markdown(report: KeyRulesReport) -> str:
@@ -795,7 +795,7 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
             rows.append(row)
         if escalating:
             header.append("Re-verifications")
-        lines += ["", *_table([*header, "Cost / delivered question"], rows)]
+        lines += ["", *md_table([*header, "Cost / delivered question"], rows)]
     if report.replays:
         lines += ["## Replays", ""]
     for replay in report.replays:
@@ -815,7 +815,7 @@ def key_rules_to_markdown(report: KeyRulesReport) -> str:
             )
             + ".",
             "",
-            *_table(
+            *md_table(
                 ["Group", "Judged", *[RULE_LABELS[r] for r in rules]],
                 [
                     [f"`{group}`", str(row.judged), *[str(row.accepted[r]) for r in rules]]
@@ -842,7 +842,7 @@ def _escalation_markdown(replay: ReplayRules) -> list[str]:
         + (f" (of which {missing} without verdict)" if missing else "")
         + ".",
         "",
-        *_table(
+        *md_table(
             [
                 "Strategy",
                 *[f"`{group}` ({replay.groups[group].judged})" for group in groups],

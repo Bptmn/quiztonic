@@ -15,6 +15,7 @@ export type StoredQuiz = Schemas["StoredQuiz"];
 export type Attempt = Schemas["Attempt"];
 export type AnswerIn = Schemas["AnswerIn"];
 export type Problem = Schemas["Problem"];
+export type SessionState = Schemas["SessionState"];
 // What the page sends: the server fills in every option left out.
 export type QuizOptionsIn = Partial<Schemas["QuizOptions"]>;
 export type Difficulty = "easy" | "medium" | "hard";

@@ -150,3 +150,18 @@ class MemoryDisabled(QuizTonicError):
 
     code = "memory_disabled"
     status = 404
+
+
+class CrossOrigin(QuizTonicError):
+    """A change (anything but reading) made with the browser session from a page that is not
+    this server's own (docs/api.md#browser-sessions)."""
+
+    code = "cross_origin"
+    status = 403
+
+
+class TooManyAttempts(QuizTonicError):
+    """Too many sign-in attempts in the last minute (docs/api.md#browser-sessions)."""
+
+    code = "too_many_attempts"
+    status = 429

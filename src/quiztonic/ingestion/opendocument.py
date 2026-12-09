@@ -5,7 +5,7 @@ An ODT or ODP file is a ZIP package whose ``content.xml`` holds the body and who
 (``OPEN_DOCUMENT_RULES``), the reader refuses a password-protected file (an
 ``encryption-data`` entry in ``META-INF/manifest.xml``: its parts are encrypted), then parses
 ``content.xml`` and ``styles.xml`` without entities nor network. Macros are refused before, by
-the detector (``ooxml.package_format``).
+the detector (``package.package_format``).
 
 A text document becomes Markdown, as a Word file does (``word.py``):
 
@@ -36,7 +36,7 @@ row are dropped, list levels and start values are capped, and everything written
 (text, list markers and indentation, table separators and padding), so that a small file cannot
 expand into a huge one (413 ``document_too_long`` past twice ``limits.max_chars``). Style
 inheritance is resolved once per style, whatever the length of its chain. ``content.xml`` and
-``styles.xml`` may hold ``ooxml.MARKUP_MAX_BYTES`` each and ``ooxml.MARKUP_MAX_NODES``
+``styles.xml`` may hold ``package.MARKUP_MAX_BYTES`` each and ``package.MARKUP_MAX_NODES``
 together, counted before they are parsed (413 ``payload_too_large``).
 """
 
@@ -52,7 +52,7 @@ from quiztonic.domain.errors import (
     QuizTonicError,
     TooManyPages,
 )
-from quiztonic.ingestion.ooxml import (
+from quiztonic.ingestion.package import (
     MARKUP_MAX_BYTES,
     OPEN_DOCUMENT_RULES,
     check_archive,

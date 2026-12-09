@@ -18,7 +18,7 @@
 
 - Reading: [Ingestion](#ingestion) · [Index and plan](#index-and-plan)
 - Writing and checking: [Generation](#generation) · [Verification](#verification)
-- Around the graph: [Models and costs](#models-and-costs) · [API and demo page](#api-and-demo-page) · [Configuration](#configuration) · [Running it](#running-it)
+- Around the graph: [Models and costs](#models-and-costs) · [API and web app](#api-and-web-app) · [Configuration](#configuration) · [Running it](#running-it)
 
 **Measuring quality**
 
@@ -39,7 +39,7 @@ You give QuizTonic a document; it gives back a multiple-choice quiz where:
 - 🗺️ the questions **cover the whole document**, not just its first pages;
 - 💸 the response says **what the quiz cost**, task by task.
 
-It is an API, not an app: a client (a learning platform, a script, the bundled `/demo` page) sends a document and options, and receives JSON. The document is never kept; the quiz is, so that its owner can review or retake it ([quiz memory](api.md#quiz-memory)).
+At its core it is an API: a client (a learning platform, a script, the bundled web app at `/app`) sends a document and options, and receives JSON. The document is never kept; the quiz is, so that its owner can review or retake it ([quiz memory](api.md#quiz-memory)).
 
 ### A quiz in numbers
 
@@ -72,8 +72,8 @@ flowchart LR
     R --> Q[Quiz +<br/>report]
 ```
 
-- **Layers:** `domain` (shared models, no dependency) → `ingestion`, `retrieval`, `llm` → `generation` → `service` → `api`. A test enforces it.
-- **One process, no database:** everything a request needs lives for that request.
+- **Layers:** `domain` (shared models, no dependency) → `ingestion`, `retrieval`, `llm` → `generation` → `service` → `api`, with `storage` (the quiz memory) and `wiring` (the real dependencies) beside them. A test enforces it.
+- **One process, one small state:** everything a request needs lives for that request; the only thing kept is the quiz memory, one SQLite file, never the document.
 - **Measurements live apart** in `evals/`, which the Docker image leaves out.
 
 → Reference: [architecture](architecture.md)
@@ -134,13 +134,13 @@ flowchart LR
 
 → Reference: [models and costs](models-and-costs.md) · default models in its [routing table](models-and-costs.md#routing-per-task)
 
-## API and demo page
+## API and web app
 
 - **Endpoints:** a JSON route for text and web addresses, a multipart route for files, plus health and readiness.
 - **Client keys:** only their SHA-256 hashes are configured; `quiztonic hash-key` makes one.
 - **Errors:** a standard error format (RFC 9457) with stable machine codes.
 - **Quiz memory:** every quiz is kept in a local SQLite file for the key that made it, 90 days by default, with routes to list, read, retake and delete it; never the document.
-- **`/demo`:** the web app `./start.sh` (or `make demo`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
+- **`/app`:** the web app `./start.sh` (or `make start`) opens, ready to use (a React app, shipped prebuilt: no Node needed to run it), with a "My quizzes" view to review or retake past quizzes; with `./start.sh --review`, a review mode lets you judge each question, saved on your machine only (with tracing on, only the review's figures go to the quiz's trace).
 
 → Reference: [API](api.md) · the live contract at `/docs`
 
@@ -155,7 +155,7 @@ flowchart LR
 
 ## Running it
 
-- **Locally:** `./start.sh` (or `make demo`) or `make run`; **in a container:** `docker compose up -d --build`.
+- **Locally:** `./start.sh` (or `make start`) or `make run`; **in a container:** `docker compose up -d --build`.
 - **Spend:** capped by your OpenRouter key's credit limit.
 - **Logs:** JSON or readable console lines, each with a request and trace id, never document text.
 - **Traces:** one LangSmith trace per quiz when `LANGSMITH_TRACING=true`, without document text by default (each text becomes its length).
@@ -197,7 +197,7 @@ Each lasting choice with its reason and the alternatives set aside: product deci
 ## Development
 
 - `make install`, then `make lint typecheck test` before any push: about 2,000 tests, all offline (scripted models, fake embeddings, mocked HTTP).
-- CI adds gitleaks and a Docker build; it runs on pull requests and on the default branch.
+- CI adds gitleaks and a Docker build; it runs on pull requests and on the `development` and `main` branches.
 - Dependencies: permissive licences only.
 
 → [CONTRIBUTING.md](../CONTRIBUTING.md) · reference: [development](development.md#tests)

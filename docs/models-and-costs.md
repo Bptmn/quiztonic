@@ -52,7 +52,7 @@ The coverage plan being deterministic (C-5), it has no model.
 - the generator and the verifier have different provider prefixes, and the blind solver (`blind`) a prefix different from both, unless `QUIZTONIC_ALLOW_SAME_FAMILY=true`;
 - the requested reasoning effort (`QUIZTONIC_REASONING__<TASK>`) is among those the model announces.
 
-If OpenRouter is unreachable at startup, the application starts but `/v1/ready` returns 503 until validation succeeds. This route is public: its answer only says that the check fails, and the reasons (model ids, provider error) go to the server log (`catalog_check_failed`), which `make demo` shows on failure.
+If OpenRouter is unreachable at startup, the application starts but `/v1/ready` returns 503 until validation succeeds. This route is public: its answer only says that the check fails, and the reasons (model ids, provider error) go to the server log (`catalog_check_failed`), which `make start` shows on failure.
 
 ## Data policy
 
@@ -79,8 +79,8 @@ F-26.
 | Verification | 65,000 / 8,000 | $0.011 |
 | **Total** | | **≈ $0.02** |
 
-- With a mid-range model ($2 / $10 per million tokens) for generation and verification, the same quiz would cost about $0.44. Only light models are therefore an option. This is a central argument for the README.
-- The product requirements (PRD 0.8) no longer set a numeric cost target: the default configuration is the best price/quality ratio measured by the benchmark (F-38), with faithfulness and exact key as hard limits.
+- With a mid-range model ($2 / $10 per million tokens) for generation and verification, the same quiz would cost about $0.44. Only light models are therefore an option.
+- There is no numeric cost target ([product.md](product.md#103-v1-targets-revisable-after-the-benchmark-end-of-iteration-1)): the default configuration is the best price/quality ratio measured by the benchmark (F-38), with faithfulness and exact key as hard limits.
 - The measured cost per question of the current defaults is in [status.md](status.md) and [`evals/results/COST.md`](../evals/results/COST.md).
 
 ## Latency

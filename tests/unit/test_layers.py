@@ -19,7 +19,7 @@ ALLOWED: dict[str, frozenset[str]] = {
     "png": frozenset(),
     "observability": frozenset(),  # the package's empty __init__
     "observability.logging": frozenset(),
-    "config": frozenset({"observability.logging"}),
+    "config": frozenset({"domain", "observability.logging"}),
     "ingestion": BASE,
     "llm": BASE,
     # The embeddings adapter is a model call: it shares the cost tracker, the response cache
