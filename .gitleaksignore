@@ -1,6 +1,8 @@
 # Exact findings gitleaks may skip, one fingerprint each (commit:file:rule:line). Kept as narrow
 # as .gitleaks.toml: only past commits whose text is not a credential, never a pattern.
-# A test marker ("LANGSMITH_API_KEY=lsv2-SECRETMARKER", no key) in a commit of the settings-file
-# change (C-68); the next commit replaced it, and history is never rewritten.
+# Test markers of the settings-file change (C-68), not keys; later commits replaced them, and
+# history is never rewritten. The third one is an earlier version of this comment, which quoted
+# a marker.
 49aadad172c6d5586b24201a876d5de99a78d0f8:tests/unit/test_config_command.py:generic-api-key:45
 49aadad172c6d5586b24201a876d5de99a78d0f8:tests/unit/test_config_command.py:generic-api-key:119
+d6bf06375a71d42601fec1bea29fcd4ffbd2ba08:.gitleaksignore:generic-api-key:3
