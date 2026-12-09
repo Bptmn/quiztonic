@@ -111,6 +111,22 @@ async def test_an_answer_to_an_unknown_question_is_a_422(client: httpx.AsyncClie
     assert r.status_code == 422 and r.json()["code"] == "validation_error"
 
 
+@pytest.mark.parametrize(
+    "chosen", [[4], [-1], [0, 1, 2, 3, 0]], ids=["index-4", "negative", "five"]
+)
+async def test_an_answer_outside_the_four_options_is_a_422(
+    client: httpx.AsyncClient, chosen: list[int]
+) -> None:
+    delivered = await _generate(client)
+    question = delivered["quiz"]["questions"][0]["id"]
+    r = await client.post(
+        f"/v1/quizzes/{delivered['id']}/attempts",
+        json={"answers": [{"question_id": question, "chosen": chosen}]},
+        headers=AUTH,
+    )
+    assert r.status_code == 422 and r.json()["code"] == "validation_error"
+
+
 async def test_another_key_sees_nothing(client: httpx.AsyncClient) -> None:
     delivered = await _generate(client)
     quiz = f"/v1/quizzes/{delivered['id']}"
