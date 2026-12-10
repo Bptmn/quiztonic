@@ -52,7 +52,7 @@ quiztonic/
 ├── start.sh                      # ./start.sh or make start: asks the OpenRouter key once, opens /app ready to use
 ├── .pre-commit-config.yaml       # ruff, gitleaks
 ├── .github/workflows/ci.yml, pages.yml   # checks; landing page published to GitHub Pages
-├── site/                         # landing page: index.html and its fonts (C-65)
+├── site/                         # landing page: index.html, its fonts and og.png, the link-preview image (C-65)
 ├── web/                          # the /app web app's source: React, TypeScript, Vite (C-67)
 ├── docs/                         # this documentation (index.md is the map)
 ├── src/quiztonic/

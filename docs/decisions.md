@@ -1647,6 +1647,7 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 - It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
 - It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
 - No script and nothing loaded from another site; the figures are those of the README and its reports.
+- Links to it show a large preview image, `site/og.png` (Open Graph and X card tags), rendered from `scripts/og-image.html` by `scripts/render_og_image.sh` with a local headless Chrome.
 
 **Alternatives set aside:**
 
