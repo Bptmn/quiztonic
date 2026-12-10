@@ -48,6 +48,7 @@ One row per run, the most recent at the bottom; generated from `history.jsonl` b
 | 2026-12-08 | `2026-12-08_dev-screen_e2b09609_nojudge` | 1.2.1 | dev (screen) | mixed | `e2b09609` | `e794a8b2`* | 82.4% | 42.1% | 88.1% | - | 0.0100 | 98 | 0% |  |
 | 2026-12-08 | `2026-12-08_dev-screen-hard-single_f529e94b_nojudge` | 1.2.1 | dev (screen) | hard-single | `f529e94b` | `e794a8b2`* | 100.0% | 25.4% | 94.6% | - | 0.0037 | 107 | 99% |  |
 | 2026-12-08 | `2026-12-08_dev-screen-hard-single_e2b09609_nojudge` | 1.2.1 | dev (screen) | hard-single | `e2b09609` | `e794a8b2`* | 63.2% | 71.8% | 96.2% | - | 0.0163 | 101 | 15% |  |
+| 2026-12-10 | `2026-12-10_dev-screen_f529e94b_nojudge` | 1.2.1 | dev (screen) | mixed | `f529e94b` | `69e23526` | 100.0% | 8.5% | 94.6% | - | 0.0023 | 56 | 67% |  |
 
 \* uncommitted changes at the time of the run.
 

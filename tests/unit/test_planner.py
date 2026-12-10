@@ -12,6 +12,7 @@ from quiztonic.generation.planner import (
     coverage_at_n,
     distinct_passage_count,
     focus_passages,
+    multiple_counts,
     overlapping_neighbours,
     passages_overlap,
     pick_replacement_zone,
@@ -149,6 +150,42 @@ def test_plan_respects_counts_and_is_seeded():
     assert Counter(s.type for s in a) == {"single": 7, "multiple": 3}
     assert [s.zone_id for s in a] == [i % 4 for i in range(10)]
     assert all(s.replacement_of is None for s in a)
+
+
+def test_plan_gives_no_multiple_to_easy_and_most_to_hard():
+    zones = make_zones(4)
+    for seed in range(20):
+        slots = plan_slots(
+            zones, {"easy": 3, "medium": 5, "hard": 2}, {"single": 7, "multiple": 3}, make_rng(seed)
+        )
+        multiple = Counter(s.difficulty for s in slots if s.type == "multiple")
+        assert multiple == {"hard": 1, "medium": 2}
+
+
+@pytest.mark.parametrize(
+    ("counts", "multiple", "expected"),
+    [
+        # The web app's default: 10 questions, a third multiple.
+        ({"easy": 3, "medium": 5, "hard": 2}, 3, {"easy": 0, "medium": 2, "hard": 1}),
+        # A hard preset asks half multiple, a medium preset a third.
+        ({"easy": 0, "medium": 0, "hard": 10}, 5, {"easy": 0, "medium": 0, "hard": 5}),
+        ({"easy": 0, "medium": 9, "hard": 0}, 3, {"easy": 0, "medium": 3, "hard": 0}),
+        # A tie goes to hard; above the targets the surplus keeps the same proportions.
+        ({"easy": 2, "medium": 3, "hard": 2}, 1, {"easy": 0, "medium": 0, "hard": 1}),
+        ({"easy": 2, "medium": 6, "hard": 4}, 7, {"easy": 0, "medium": 3, "hard": 4}),
+        # Easy only when every medium and hard slot is already multiple.
+        ({"easy": 3, "medium": 2, "hard": 1}, 4, {"easy": 1, "medium": 2, "hard": 1}),
+        ({"easy": 4, "medium": 0, "hard": 0}, 4, {"easy": 4, "medium": 0, "hard": 0}),
+        ({"easy": 3, "medium": 5, "hard": 2}, 0, {"easy": 0, "medium": 0, "hard": 0}),
+    ],
+)
+def test_multiple_counts(counts, multiple, expected):
+    assert multiple_counts(counts, multiple) == expected
+
+
+def test_multiple_counts_rejects_more_than_slots():
+    with pytest.raises(ValueError, match="between 0"):
+        multiple_counts({"easy": 1, "medium": 1, "hard": 0}, 3)
 
 
 def test_plan_rejects_unequal_counts():
