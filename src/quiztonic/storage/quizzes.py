@@ -166,7 +166,8 @@ class QuizStore:
         creating, migrating or purging anything, so a real memory is left untouched."""
         if not self.path.exists():
             return False, False
-        conn = sqlite3.connect(f"{self.path.as_uri()}?mode=ro", uri=True, timeout=5.0)
+        # A file URI needs an absolute path; the memory path may be relative to the working folder.
+        conn = sqlite3.connect(f"{self.path.resolve().as_uri()}?mode=ro", uri=True, timeout=5.0)
         with contextlib.closing(conn):
             marked = conn.execute("PRAGMA application_id").fetchone()[0] == DEMO_APPLICATION_ID
             tables = conn.execute(

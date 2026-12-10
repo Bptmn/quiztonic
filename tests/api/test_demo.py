@@ -239,6 +239,16 @@ async def test_a_demo_marks_its_memory_before_writing(
         assert conn.execute("PRAGMA application_id").fetchone()[0] == DEMO_APPLICATION_ID
 
 
+async def test_a_demo_restarts_on_its_memory_given_a_relative_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    for _ in range(2):
+        app = create_app(demo_settings(Path("data") / "quiztonic.sqlite"))
+        async with app.router.lifespan_context(app):
+            assert len((await app.state.store.page(owner="demo")).items) == len(load_demo_quizzes())
+
+
 def test_the_reset_runs_at_three_in_the_morning_utc() -> None:
     assert seconds_until_reset(datetime(2026, 12, 9, 2, 0, tzinfo=UTC)) == 3600
     assert seconds_until_reset(datetime(2026, 12, 9, 3, 0, tzinfo=UTC)) == 24 * 3600
