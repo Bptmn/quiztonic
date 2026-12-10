@@ -167,6 +167,15 @@ def test_unknown_names_and_bad_values_are_reported_and_kept(folder: Path) -> Non
     assert "QUIZTONIC_GENERATION__DEADLINE_S (invalid value)" in text
 
 
+def test_the_compose_address_is_left_alone(folder: Path) -> None:
+    """compose.yaml reads QUIZTONIC_ADDRESS from .env; it is no setting of the app."""
+    (folder / ".env").write_text("QUIZTONIC_ADDRESS=127.0.0.1:\n")
+    code, output = _run("check")
+    assert code == 0
+    assert "QUIZTONIC_ADDRESS" not in plain(output)
+    assert (folder / ".env").read_text() == "QUIZTONIC_ADDRESS=127.0.0.1:\n"
+
+
 def test_former_demo_names_are_renamed_removed_or_moved(folder: Path) -> None:
     (folder / ".env").write_text(
         f"OPENROUTER_API_KEY={OPENROUTER_VALUE}\n"

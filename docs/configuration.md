@@ -107,6 +107,7 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 | `QUIZTONIC_MEMORY__RETENTION_DAYS`, `__MAX_QUIZZES` | `90`, `500` | Days a quiz is kept (0: until deleted); quizzes kept per scope (one key, or the whole server), the oldest deleted first |
 | `QUIZTONIC_LOG_FORMAT` | `auto` | Log rendering: `auto` (readable lines if stdout is a terminal, JSON otherwise), `console` or `json` ([operations.md](operations.md)) |
 | `QUIZTONIC_TRACE_CONTENT` | `masked` | Document text in LangSmith traces: `masked` (structure, verdicts, codes, numbers and costs only) or `full` (F-31, [operations.md](operations.md)) |
+| `QUIZTONIC_ADDRESS` | `127.0.0.1:8000` | Read by `compose.yaml`, not by the app: the address of the machine that leads to the container's port 8000. `127.0.0.1:` lets Docker pick a free port, for several instances on one server behind its proxy ([deployment.md](deployment.md#with-dokploy)); never `0.0.0.0`, which would open the API to the network without HTTPS. `.env` only |
 | `QUIZTONIC_CONFIG_FILE` | `quiztonic.toml` | Path of the [settings file](#settings-file); empty, no file is read. Environment or `.env` only |
 | `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT`, `LANGSMITH_ENDPOINT` | — | Tracing (EU region possible; the key must belong to the endpoint's region). Read by the LangSmith SDK from the environment only: `.env`, never the settings file |
 

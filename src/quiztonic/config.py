@@ -441,6 +441,9 @@ class Settings(BaseSettings):
 # ── The optional settings file (C-68, docs/configuration.md#settings-file) ───────────────────
 
 CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
+# Read by compose.yaml, not by the app: the machine's address for the container's port
+# (docs/configuration.md#variables).
+ADDRESS_VARIABLE = "QUIZTONIC_ADDRESS"
 DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
 # The credentials: in the environment or `.env` only, never in the settings file.
 SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes", "app_password"})

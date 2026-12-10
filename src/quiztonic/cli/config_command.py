@@ -30,6 +30,7 @@ from dotenv.parser import parse_stream
 from pydantic import ValidationError
 
 from quiztonic.config import (
+    ADDRESS_VARIABLE,
     CONFIG_FILE_VARIABLE,
     RENAMED_SETTINGS,
     ConfigFileError,
@@ -137,7 +138,7 @@ def classify(lines: list[_Line], toml: dict[str, Any], can_move: bool) -> list[F
             findings.append(_renamed(name, line, specs[RENAMED_SETTINGS[name]], can_move))
             continue
         spec = specs.get(name)
-        if name == CONFIG_FILE_VARIABLE or (spec is not None and spec.secret):
+        if name in (CONFIG_FILE_VARIABLE, ADDRESS_VARIABLE) or (spec is not None and spec.secret):
             continue
         if spec is None:
             if name.startswith("QUIZTONIC_"):
