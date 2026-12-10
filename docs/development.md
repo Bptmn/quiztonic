@@ -53,6 +53,7 @@ make web-build     # rebuild the committed app; commit src/quiztonic/api/static/
 - **Tests:** `src/test/` with Vitest, jsdom and Testing Library; `fetch` is replaced by a scripted handler (`mockFetch`), so the tests need no server. What the server does with the page (addresses, assets, CSP, review-mode signal) is tested in `tests/api/test_webapp.py`.
 - **Style:** the "Carnet" look (C-63) in `src/styles.css`, with the same palette and typefaces as the landing page in `site/` (`tests/unit/test_site.py`).
 - **Committed build:** CI rebuilds it and fails when it differs from the committed one, so every change to `web/` (dependency bumps included) comes with its rebuilt app. The same source and lockfile give the same files, byte for byte, and each asset's name carries a hash of its content, so a stale build shows up as a diff.
+- **Demo GIF:** `site/demo.gif`, shown in `README.md` and on the landing page, is a slideshow of nine still frames recorded by `uv run scripts/record_demo.py` (Google Chrome on the machine, the OpenRouter key of `.env`). It runs the app on a temporary memory filled with the demo quizzes, makes one real 5-question quiz from a CC0 bench document (about $0.02, untraced) and plays it; re-record it after a visible change to these screens. Playwright and Pillow are declared in the script itself for `uv run`, outside the project's dependencies.
 
 ## Dependencies
 

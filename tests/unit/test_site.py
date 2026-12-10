@@ -33,3 +33,13 @@ def test_landing_page_fonts_match_the_web_app() -> None:
         copy = SITE / "fonts" / font.name
         assert copy.is_file(), font.name
         assert copy.read_bytes() == font.read_bytes(), font.name
+
+
+def test_landing_page_images_are_next_to_it() -> None:
+    # The demo GIF (scripts/record_demo.py) and any other image: in site/, served with the page.
+    page = PAGE.read_text(encoding="utf-8")
+    images = re.findall(r'<img [^>]*src="([^"]+)"', page)
+    assert "demo.gif" in images
+    for image in images:
+        assert not image.startswith(("http:", "https:", "//")), image
+        assert (SITE / image).is_file(), image

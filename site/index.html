@@ -184,6 +184,15 @@ thead .qt { background: var(--marker); }
 .author-avatar { flex: 0 0 104px; width: 104px; height: 104px; border-radius: 50%; background: var(--marker); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
 .author-text { flex: 1 1 0; display: flex; flex-direction: column; gap: 2px; }
 .eyebrow { margin-bottom: 6px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* The interface: the demo GIF (scripts/record_demo.py) beside three numbered points */
+.showcase { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 48px); align-items: center; padding-block: clamp(56px, 8vw, 96px) 0; }
+.showcase-steps { list-style: none; padding: 0; margin-top: 26px; display: flex; flex-direction: column; gap: 16px; }
+.showcase-steps li { display: flex; align-items: flex-start; gap: 14px; color: var(--soft); }
+.showcase-steps .num { flex: none; width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--ink); }
+.showcase-note { margin-top: 22px; font-family: var(--serif); font-size: 15px; }
+.showcase-image { margin: 0; border-radius: 18px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.showcase-image img { display: block; width: 100%; height: auto; }
 .author-name { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
 .author-title { font-weight: 700; color: var(--green); }
 .author-pitch { margin-top: 8px; font-family: var(--serif); font-size: 16px; color: var(--muted); }
@@ -194,7 +203,7 @@ thead .qt { background: var(--marker); }
 .foot nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
-  .hero, .workflow, .duo, .cost, .split, .cta { grid-template-columns: minmax(0, 1fr); }
+  .hero, .workflow, .duo, .cost, .split, .cta, .showcase { grid-template-columns: minmax(0, 1fr); }
   .split { align-items: start; }
   .workflow-intro { position: static; }
   .author { flex-direction: column; padding: 32px 20px; text-align: center; }
@@ -284,6 +293,22 @@ thead .qt { background: var(--marker); }
         <li class="chip-format"><span class="chip-icon" style="background: #3D4A63" aria-hidden="true">M↓</span>Markdown</li>
         <li class="chip-format"><span class="chip-icon" style="background: #1D74B8" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>Web pages</li>
     </ul>
+  </section>
+
+  <section id="interface" class="wrap showcase" aria-labelledby="interface-title">
+    <div class="showcase-text">
+      <p class="eyebrow">The interface</p>
+      <h2 id="interface-title" class="h2">Bring a document, play the cards</h2>
+      <ol class="showcase-steps">
+        <li><span class="num" aria-hidden="true">1</span><span><b>A document and a few choices</b>: how many questions, how hard, in which language.</span></li>
+        <li><span class="num" aria-hidden="true">2</span><span><b>One card at a time</b>, right or wrong, with the quote from your document that proves the answer.</span></li>
+        <li><span class="num" aria-hidden="true">3</span><span><b>Your quizzes kept</b> with their scores, to review or retake, in a light or dark theme.</span></li>
+      </ol>
+      <p class="showcase-note muted">A real quiz, made from an openly licensed article on plate tectonics.</p>
+    </div>
+    <figure class="showcase-image">
+      <img src="demo.gif" alt="The web app on a real quiz: a document and its options, the quiz being made, a card answered right with the quote that proves it, one answered wrong, the score, My quizzes and the dark theme" width="1024" height="640" loading="lazy">
+    </figure>
   </section>
 
   <!-- 2. Features -->
