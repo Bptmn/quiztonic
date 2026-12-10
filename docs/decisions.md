@@ -678,7 +678,7 @@ The coverage plan is deterministic: the document is split into equal zones.
 - Coverage is guaranteed, at no cost, and aligned with the coverage metric.
 - Salience remains a measurable possible follow-up.
 
-#### C-new — Multiple-answer questions go to hard questions first, then medium, never easy
+#### C-73 — Multiple-answer questions go to hard questions first, then medium, never easy
 
 *Decided 2026-12-10 with the maintainer.*
 

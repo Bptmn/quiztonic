@@ -17,7 +17,7 @@ from quiztonic.domain.options import DIFFICULTIES, Difficulty, Focus, QuestionTy
 
 # docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
 ZONE_CONTEXT_MAX_CHARS = 24_000
-# C-new: the share of multiple-answer questions each level aims at. A multiple question is
+# C-73: the share of multiple-answer questions each level aims at. A multiple question is
 # scored all or nothing and is much harder to guess, so it goes to hard questions first, then to
 # medium ones, and to easy ones only when the request leaves no other slot.
 MULTIPLE_TARGETS: dict[Difficulty, float] = {"easy": 0.0, "medium": 1 / 3, "hard": 1 / 2}
@@ -133,7 +133,7 @@ def build_zones(passages: Sequence[Passage], n: int) -> list[Zone]:
 def multiple_counts(
     difficulty_counts: Mapping[Difficulty, int], multiple: int
 ) -> dict[Difficulty, int]:
-    """How many of each level's slots get the ``multiple`` type (C-new).
+    """How many of each level's slots get the ``multiple`` type (C-73).
 
     The total is the requested one; only its spread over the levels is chosen here. Each
     multiple goes to the level furthest below its target share (``MULTIPLE_TARGETS``), hard

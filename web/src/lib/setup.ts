@@ -34,7 +34,7 @@ export const ACCEPT =
   "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt";
 
 /**
- * Share of multiple-answer questions per preset (C-new). The server gives them to hard questions
+ * Share of multiple-answer questions per preset (C-73). The server gives them to hard questions
  * first, then medium, never easy: a mix of ten asks three, which land on one hard and two medium.
  */
 const MULTIPLE_SHARE: Record<SetupState["difficulty"], number> = { mixed: 1 / 3, easy: 0, medium: 1 / 3, hard: 1 / 2 };
