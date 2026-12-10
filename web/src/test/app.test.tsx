@@ -302,6 +302,24 @@ describe("settings", () => {
   });
 });
 
+describe("help", () => {
+  it("opens from the bar, with the questions, the keys and a link to report a problem", async () => {
+    const user = userEvent.setup();
+    mockFetch(() => ({ body: { items: [], next_cursor: null, retention_days: null } }));
+    openWithKey("/app");
+    await user.click(screen.getByRole("link", { name: "Help" }));
+    expect(window.location.pathname).toBe("/app/help");
+    expect(screen.getByRole("heading", { level: 1, name: "Help" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Help" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByText("Is my document kept?")).toBeTruthy();
+    expect(screen.getByText(/The quiz and your scores are kept on this server/)).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Keys, during a quiz" }).textContent).toContain("Enter");
+    const report = screen.getByRole("link", { name: "Report a problem on GitHub" });
+    expect(report.getAttribute("href")).toContain("/issues/new");
+    expect(report.getAttribute("rel")).toContain("noopener");
+  });
+});
+
 describe("new quiz defaults", () => {
   it("set in Settings, open the New quiz page and go in the request", async () => {
     const user = userEvent.setup();
@@ -351,6 +369,12 @@ describe("the public demo", () => {
     expect(screen.getByRole("link", { name: "Install it yourself" })).toBeTruthy();
     expect(screen.queryByText(/kept on this QuizTonic server/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+  });
+
+  it("says in Help that the demo makes no quiz", async () => {
+    demoServer();
+    openAt("/app/help");
+    expect(await screen.findByText(/This public demo makes no quiz/)).toBeTruthy();
   });
 
   it("offers the theme in Settings, but no New quiz choices", async () => {
