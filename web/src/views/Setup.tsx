@@ -246,9 +246,9 @@ export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpe
               value={state.difficulty}
               choices={[
                 ["mixed", "A mix"],
-                ["easy", "Warm-up"],
-                ["medium", "Solid"],
-                ["hard", "Tough"],
+                ["easy", "Easy"],
+                ["medium", "Medium"],
+                ["hard", "Hard"],
               ]}
               onChange={(difficulty) => onChange({ difficulty })}
             />
@@ -256,8 +256,13 @@ export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpe
           <fieldset>
             <legend>Questions with several right answers</legend>
             <label className="check">
-              <input type="checkbox" checked={state.multiple} onChange={(event) => onChange({ multiple: event.target.checked })} />
-              Include some (about a third)
+              <input
+                type="checkbox"
+                checked={state.multiple && state.difficulty !== "easy"}
+                disabled={state.difficulty === "easy"}
+                onChange={(event) => onChange({ multiple: event.target.checked })}
+              />
+              {state.difficulty === "easy" ? "None in easy questions" : "Include some (mostly in hard questions, never in easy ones)"}
             </label>
           </fieldset>
           <fieldset>

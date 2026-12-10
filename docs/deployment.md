@@ -72,7 +72,7 @@ The review mode (below) only exists on the `./start.sh --review` path. With Dock
 The quiz follows the language of your document (French or English).
 
 1. Pick a document under **A file**: PDF, Word, PowerPoint, OpenDocument, EPUB, subtitles, image of text, Markdown or text. The **Some text** tab takes a pasted text (500 characters at least), **A web page** an address.
-2. Choose the number of questions, the level (**A mix**, **Warm-up**, **Solid** or **Tough**) and the language.
+2. Choose the number of questions, the level (**A mix**, **Easy**, **Medium** or **Hard**) and the language.
 3. Click **Make my quiz**. (With `./start.sh` there is no key to paste; with Docker, paste yours under **Client key**, a box that opens by itself while it is empty.) It takes 30 seconds to 2 minutes; **Cancel** stops the generation and its cost.
 4. The quiz comes one card at a time. Answer, then click **Check**: the card shows the right answers; **See the quotes** opens the passage of the document that proves them, and the explanation. At the end, the results page gives the score by level, your answers with their quotes, and what the quiz cost.
 

@@ -210,7 +210,7 @@ C-69. For a server of your own, so the web app opens with a password instead of 
 
 - **Activation:** `QUIZTONIC_APP__REVIEW_DIR` ([configuration.md](configuration.md)), set by `./start.sh --review` to `.reviews/` of the main checkout (without `--review`, the script clears it for its server), shared by its worktrees; ignored by `.gitignore` and `.dockerignore`. Without this setting, or without `QUIZTONIC_APP__ENABLED`, the route does not exist (404) and the app has no review controls. With it, the page, on each of its addresses, gets `<body data-review-mode="on">`.
 - **Page:**
-  - A level choice (A mix, or all Warm-up, Solid or Tough, that is easy, medium or hard) joins the options, in review mode or not; it fills `options.difficulty`.
+  - A level choice (A mix, or all Easy, Medium or Hard) joins the options, in review mode or not; it fills `options.difficulty`.
   - In review mode, a card's level stays hidden until it is checked, so as not to colour the feeling.
   - On each card, once checked: a verdict per option (true, false, undeterminable) pre-filled with the claimed answer, changed options marked; the felt difficulty, not pre-filled; eight defect tags and a comment; a "Do not count this question" box.
   - One block per quiz, on the results page: four overall tags, a comment and the save button.

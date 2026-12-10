@@ -9,6 +9,12 @@ describe("options", () => {
     expect(buildOptions(INITIAL_SETUP)).toEqual({ count: 10, types: { single: 7, multiple: 3 } });
   });
 
+  it("asks half multiple for a hard preset, a third for medium, none for easy", () => {
+    expect(buildOptions({ ...INITIAL_SETUP, difficulty: "hard" }).types).toEqual({ single: 5, multiple: 5 });
+    expect(buildOptions({ ...INITIAL_SETUP, count: "15", difficulty: "medium" }).types).toEqual({ single: 10, multiple: 5 });
+    expect(buildOptions({ ...INITIAL_SETUP, difficulty: "easy" }).types).toEqual({ single: 10 });
+  });
+
   it("sends a level preset and a language only when chosen", () => {
     const options = buildOptions({ ...INITIAL_SETUP, count: "other", countOther: "4", multiple: false, difficulty: "hard", language: "fr" });
     expect(options).toEqual({ count: 4, types: { single: 4 }, difficulty: { hard: 1 }, language: "fr" });

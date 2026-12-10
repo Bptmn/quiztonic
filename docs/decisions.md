@@ -678,6 +678,25 @@ The coverage plan is deterministic: the document is split into equal zones.
 - Coverage is guaranteed, at no cost, and aligned with the coverage metric.
 - Salience remains a measurable possible follow-up.
 
+#### C-new — Multiple-answer questions go to hard questions first, then medium, never easy
+
+*Decided 2026-12-10 with the maintainer.*
+
+The plan no longer pairs types with levels at random. The request still sets how many `multiple` questions a quiz has (F-37); `multiple_counts` (`generation/planner.py`) only chooses which levels receive them, aiming at no multiple in easy, a third in medium and half in hard (`MULTIPLE_TARGETS`, [retrieval.md](retrieval.md#coverage-plan)). The web app asks for a share that matches its level choice: a third for a mix or medium, half for hard, none for easy, whose box is then disabled. Its level names are those of the API: Easy, Medium, Hard.
+
+**Why:**
+- The maintainer found, testing the app, that multiple-answer questions are harder to answer, and that easy questions were not always easier than hard ones. Both have a reason: the app scores a multiple question all or nothing, and a model without the document guesses 66% of multiple questions against 85% of single ones on real documents ([research/guessability.md](research/guessability.md)). With a random pairing, an easy question was as likely to be multiple as a hard one.
+- The level rubric (F-10, C-48) measures the reasoning needed to establish each correct option, not the format: on the mixed reference, multiple and single medium questions are confirmed medium equally often (12 of 22, 37 of 67, [levels reference](../evals/results/bench-v1/components/levels-reference/README.md)). Placing the format by level adds answering difficulty where the level promises it, without touching the rubric the verifier reads.
+
+**Alternatives set aside:**
+- Relabelling a multiple easy question as medium: the label would change, not the question, and the verifier would still check the easy definition.
+- Never letting the API ask for an easy multiple question: the request is the integrator's; when every medium and hard slot is already multiple, the surplus goes to easy, with the one-fact-per-correct-option note (F-37).
+- A fixed share of multiple per level set by the server: it would change the contract (the request gives the number of each type) for what is a spread, not a count.
+
+**Limits accepted:**
+- Hard questions get harder to answer, not deeper to reason: the share of genuinely multi-step hard questions (8%, [research/difficulty-levels.md](research/difficulty-levels.md)) does not move.
+- In the default mix of ten, one of the two hard questions and two of the five medium ones are multiple; a quiz of only easy questions has none unless the request insists.
+
 ### Graph and runtime
 
 #### C-6 — A `StructuredModel` port between the graph and LangChain
