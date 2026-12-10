@@ -127,8 +127,8 @@ def test_the_curated_demo_quizzes_keep_their_report_and_order_consistent() -> No
         report = record["result"]["report"]
         ids = [question["id"] for question in questions]
         assert ids == [f"q-{n:02d}" for n in range(1, len(ids) + 1)], path.name
-        assert 6 <= len(questions) <= report["requested"], path.name
-        assert report["delivered"] == len(questions), path.name
+        # A curated quiz reports its kept questions ("8 of 8"); curation keeps the original count.
+        assert 6 <= len(questions) == report["delivered"] == report["requested"], path.name
         assert report["by_difficulty"] == {
             level: sum(q["difficulty"] == level for q in questions)
             for level in report["by_difficulty"]
@@ -139,7 +139,7 @@ def test_the_curated_demo_quizzes_keep_their_report_and_order_consistent() -> No
         curation = record["curation"]
         assert list(curation["generated_as"]) == ids, path.name
         generated = set(curation["generated_as"].values()) | {r["id"] for r in curation["removed"]}
-        assert len(generated) == report["requested"], path.name
+        assert len(generated) == curation["requested_at_generation"] > len(ids), path.name
         assert {e["id"] for e in curation["edited"]} <= set(ids), path.name
 
 

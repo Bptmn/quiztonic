@@ -333,7 +333,7 @@
    ]
   },
   "report": {
-   "requested": 10,
+   "requested": 9,
    "delivered": 9,
    "by_type": {
     "single": 9,
@@ -415,7 +415,8 @@
  },
  "curation": {
   "date": "2026-12-11",
-  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. The rest of the report (requested, coverage, cost, attempts) describes the generation.",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
   "generated_as": {
    "q-01": "q-05",
    "q-02": "q-01",
