@@ -1,0 +1,411 @@
+{
+ "title": "La Révolution française",
+ "source_kind": "url",
+ "source": {
+  "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+  "site": "fr.wikipedia.org",
+  "revision": 240610460,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "fr",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Pourquoi la vente des biens nationaux du clergé profite-t-elle surtout à la bourgeoisie ?",
+     "options": [
+      "Parce que la dîme a été supprimée, et que la Déclaration de 1789 garantit l'accès aux emplois publics",
+      "Parce que la bourgeoisie a des fonds pour acheter vite, et que la Déclaration de 1789 garantit l'accès aux emplois publics",
+      "Parce que la bourgeoisie a des fonds pour acheter vite, et que la Déclaration de 1789 sacralise la propriété privée",
+      "Parce que la dîme a été supprimée, et que la Déclaration de 1789 sacralise la propriété privée"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "La vente débute en grande partie au bénéfice de la bourgeoisie, qui dispose de fonds lui permettant d'acheter vite. Or la Déclaration de 1789 reflète les aspirations de cette même bourgeoisie, dont la sacralisation de la propriété privée : la vente profite donc à ceux qui ont les moyens d'acheter et dont la Déclaration protège la propriété.",
+     "citations": [
+      {
+       "passage_id": "p-0040",
+       "page": null,
+       "char_start": 29497,
+       "char_end": 29651,
+       "quote": "La vente des biens nationaux débute en octobre, en grande partie au bénéfice de la bourgeoisie, qui dispose de fonds importants permettant d'acheter vite.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0032",
+       "page": null,
+       "char_start": 24161,
+       "char_end": 24350,
+       "quote": "Elle est aussi le reflet des aspirations de la bourgeoisie de l'époque : la garantie de libertés individuelles, la sacralisation de la propriété privée, l'accès de tous aux emplois publics.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Quelle situation, à la fin de 1793, fonde l'argument des indulgents selon lequel la Terreur n'a plus de raison d'être ?",
+     "options": [
+      "Les coalisés ont signé la paix et la Corse a été reconquise par les troupes parisiennes",
+      "La Vendée a été pacifiée dès 1793 et les tribunaux révolutionnaires locaux ont été rétablis",
+      "L'invasion a été ralentie aux frontières et le pouvoir parisien a repris les grandes villes insurgées",
+      "Les sociétés populaires ont perdu leurs pouvoirs de police et les armées républicaines ont été défaites à Hondschoote"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Les indulgents estiment la Terreur sans objet une fois l'invasion contrôlée et la guerre intérieure achevée. Les victoires de Hondschoote et Wattignies ont ralenti l'invasion, et le pouvoir parisien a recommencé à s'imposer dans les grandes villes fédéralistes ; ces deux faits, qui figurent dans des passages distincts, rendent l'argument des indulgents plausible.",
+     "citations": [
+      {
+       "passage_id": "p-0108",
+       "page": null,
+       "char_start": 78893,
+       "char_end": 79050,
+       "quote": "une fois la guerre intérieure terminée et l'invasion contrôlée, la Terreur et son cortège de contraintes économiques et sociales n'ont plus de raison d'être.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0097",
+       "page": null,
+       "char_start": 70874,
+       "char_end": 70989,
+       "quote": "succès qui, sans être décisifs, permettent de ralentir l'invasion et justifient le redressement militaire français.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0099",
+       "page": null,
+       "char_start": 72051,
+       "char_end": 72134,
+       "quote": "le pouvoir parisien ne tarde pas à recommencer de s'imposer dans les grandes villes",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Pourquoi les paysans vendéens se sont-ils soulevés contre la levée de 300 000 hommes décrétée par la Convention ?",
+     "options": [
+      "Ils ne tiraient aucun profit de la vente des biens nationaux et se sentaient heurtés par la tournure anticléricale de la Révolution.",
+      "Ils avaient acquis une part importante des biens nationaux, mais jugeaient la Constitution civile du clergé trop favorable au roi.",
+      "Ils avaient rejeté les événements de 1789 et réclamaient le retour immédiat d'une monarchie absolue.",
+      "Ils approuvaient l'exécution de Louis XVI, qu'ils considéraient comme indispensable à la défense de la République."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Le texte explique que les paysans vendéens ne profitaient pas de la vente des biens nationaux et que la tournure anticléricale de la Révolution, notamment après la Constitution civile du clergé, blessait leurs convictions. Ces griefs accumulés expliquent leur refus de partir se battre. Les autres options contredisent des faits donnés par le texte.",
+     "citations": [
+      {
+       "passage_id": "p-0077",
+       "page": null,
+       "char_start": 55785,
+       "char_end": 56027,
+       "quote": "En effet, les paysans vendéens ne profitent pas de la vente des biens nationaux, et sont profondément blessés dans leurs convictions par la tournure anticléricale que prend la Révolution, en particulier après la Constitution civile du clergé.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Quel régime remplace la Convention à la fin de l'année 1795 en France ?",
+     "options": [
+      "Le Directoire, avec un exécutif de cinq personnes",
+      "Le Conseil des Cinq-Cents seul, sans exécutif",
+      "Le Consulat, dirigé par trois consuls",
+      "Le Consulat dirigé par un empereur"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Le 4 brumaire an IV, la Convention laisse la place au Directoire, dont le pouvoir exécutif est un directoire de cinq personnes. Les autres options décrivent le Consulat, postérieur, ou une organisation qui ne correspond pas au texte.",
+     "citations": [
+      {
+       "passage_id": "p-0125",
+       "page": null,
+       "char_start": 93993,
+       "char_end": 94058,
+       "quote": "Le 4 brumaire an IV, la Convention laisse la place au Directoire.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0126",
+       "page": null,
+       "char_start": 94573,
+       "char_end": 94718,
+       "quote": "Le pouvoir exécutif est un *directoire* de cinq personnes nommées par le conseil des Anciens sur une liste fournie par le Conseil des Cinq-Cents.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Après le décret d'abolition du 16 pluviôse an II, quelle est la situation d'une personne qui était esclave dans les colonies, sur l'ensemble du territoire de la République ?",
+     "options": [
+      "Elle reste esclave dans les colonies, mais devient libre dès qu'elle arrive en métropole.",
+      "Elle est libre, mais elle n'a pas le droit de voter aux élections.",
+      "Elle est libre, pleinement citoyenne et peut participer aux élections.",
+      "Elle est libérée de ses chaînes, mais la citoyenneté reste réservée aux députés."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le texte précise que, dans toutes les parties de la République, les anciens esclaves sont non seulement libérés mais aussi pleinement citoyens, avec le droit de participer aux élections. Les autres réponses contredisent cette égalité de droits affirmée pour l'ensemble du territoire.",
+     "citations": [
+      {
+       "passage_id": "p-0111",
+       "page": null,
+       "char_start": 81202,
+       "char_end": 81435,
+       "quote": "Dans toutes les parties de la République, les gens de couleur sont désormais libres et égaux : les esclaves sont non seulement libérés de leurs chaînes, mais ils sont également pleinement citoyens et peuvent participer aux élections.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Combien de députés composent l'Assemblée nationale législative ?",
+     "options": [
+      "345 députés",
+      "745 députés",
+      "136 députés",
+      "250 députés"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le pouvoir législatif est confié à une assemblée unique de 745 députés, appelée Assemblée nationale législative. Les autres chiffres du texte (136, 250, 345) désignent les effectifs de groupes politiques particuliers, et non le total de l'assemblée.",
+     "citations": [
+      {
+       "passage_id": "p-0053",
+       "page": null,
+       "char_start": 37405,
+       "char_end": 37527,
+       "quote": "une assemblée unique de 745 députés élus au suffrage censitaire masculin à deux degrés, l'Assemblée nationale législative.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Combien d'hommes environ la levée en masse fournit-elle, portant l'armée à 750 000 soldats ?",
+     "options": [
+      "Environ 600 000 hommes",
+      "Environ 400 000 hommes",
+      "Environ 150 000 hommes",
+      "Environ 250 000 hommes"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le texte indique que, de août au printemps 1794, la levée en masse fournit près de 400 000 hommes, portant l'armée à 750 000 soldats.",
+     "citations": [
+      {
+       "passage_id": "p-0093",
+       "page": null,
+       "char_start": 67462,
+       "char_end": 67568,
+       "quote": "De au printemps 1794, la levée en masse fournit près de 400 000 hommes, portant l'armée à 750 000 soldats.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/R%C3%A9volution_fran%C3%A7aise",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 7,
+   "by_type": {
+    "single": 7,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 2,
+    "hard": 2
+   },
+   "attempts": 11,
+   "regenerations": 1,
+   "replacements": 0,
+   "first_pass_rejections": 1,
+   "rejections": {
+    "difficulty_matches": 1
+   },
+   "blind_check": {
+    "checked": 2,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 1.0,
+   "cost": {
+    "total_usd": 0.031162064399999998,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.0007292200000000002,
+      "input_tokens": 36461,
+      "output_tokens": 0,
+      "calls": 23,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.023280139999999998,
+      "input_tokens": 95004,
+      "output_tokens": 26307,
+      "calls": 11,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.006178370000000001,
+      "input_tokens": 24074,
+      "output_tokens": 13219,
+      "calls": 12,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.0009743344,
+      "input_tokens": 3494,
+      "output_tokens": 2772,
+      "calls": 2,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.023280139999999998
+   },
+   "latency_ms": 77432,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 640859522,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-revolution-francaise",
+   "trace_id": "01a25cd2-532c-76b8-995e-0bf5d0478d61"
+  }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. The rest of the report (requested, coverage, cost, attempts) describes the generation.",
+  "generated_as": {
+   "q-01": "q-03",
+   "q-02": "q-08",
+   "q-03": "q-06",
+   "q-04": "q-10",
+   "q-05": "q-09",
+   "q-06": "q-04",
+   "q-07": "q-07"
+  },
+  "removed": [
+   {
+    "id": "q-01",
+    "reason": "guessable from the options or the stem alone (the stem says the lords keep the commons to themselves)"
+   },
+   {
+    "id": "q-02",
+    "reason": "guessable from the options or the stem alone (only option about the symbol; the others are details)"
+   },
+   {
+    "id": "q-05",
+    "reason": "guessable from the options or the stem alone (the right option restates the stem)"
+   }
+  ],
+  "edited": [
+   {
+    "id": "q-07",
+    "field": "stem",
+    "reason": "clumsy wording"
+   }
+  ]
+ }
+}

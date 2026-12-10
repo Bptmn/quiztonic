@@ -117,6 +117,32 @@ def test_the_committed_demo_quizzes_load_and_mix_languages_and_levels() -> None:
                 assert citation.char_end - citation.char_start == len(citation.quote)
 
 
+def test_the_curated_demo_quizzes_keep_their_report_and_order_consistent() -> None:
+    paths = sorted(DEMO_QUIZZES_DIR.glob("*.json"))
+    # The NN- prefix sets the library order (file-name order), one quiz per position.
+    assert [path.name[:3] for path in paths] == [f"{n:02d}-" for n in range(1, len(paths) + 1)]
+    for path in paths:
+        record = json.loads(path.read_text("utf-8"))
+        questions = record["result"]["quiz"]["questions"]
+        report = record["result"]["report"]
+        ids = [question["id"] for question in questions]
+        assert ids == [f"q-{n:02d}" for n in range(1, len(ids) + 1)], path.name
+        assert 6 <= len(questions) <= report["requested"], path.name
+        assert report["delivered"] == len(questions), path.name
+        assert report["by_difficulty"] == {
+            level: sum(q["difficulty"] == level for q in questions)
+            for level in report["by_difficulty"]
+        }, path.name
+        assert report["by_type"] == {
+            kind: sum(q["type"] == kind for q in questions) for kind in report["by_type"]
+        }, path.name
+        curation = record["curation"]
+        assert list(curation["generated_as"]) == ids, path.name
+        generated = set(curation["generated_as"].values()) | {r["id"] for r in curation["removed"]}
+        assert len(generated) == report["requested"], path.name
+        assert {e["id"] for e in curation["edited"]} <= set(ids), path.name
+
+
 def test_every_demo_quiz_names_its_source_and_licence() -> None:
     licence = (DEMO_QUIZZES_DIR / "LICENSE.md").read_text("utf-8")
     for path in sorted(DEMO_QUIZZES_DIR.glob("*.json")):

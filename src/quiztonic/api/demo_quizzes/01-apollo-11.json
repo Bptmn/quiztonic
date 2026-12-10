@@ -1,0 +1,436 @@
+{
+ "title": "Apollo 11",
+ "source_kind": "url",
+ "source": {
+  "url": "https://en.wikipedia.org/wiki/Apollo_11",
+  "site": "en.wikipedia.org",
+  "revision": 1390437791,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "en",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "During the descent, the lunar module's guidance computer began to fall behind on its tasks. What did it do each time this overload threatened, and what was the result?",
+     "options": [
+      "It restarted in a mode that handled only the most important jobs, cutting its workload.",
+      "It asked Mission Control to take over the landing guidance from the crew.",
+      "It discarded the landing radar data until the alarms stopped.",
+      "It paused the descent engine until the backlog of tasks was cleared."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Each time an overload threatened, the computer restarted its software in a mode that ran only its highest-priority tasks. This lowered the load enough for it to resume normal operation, although the load stayed higher than usual.",
+     "citations": [
+      {
+       "passage_id": "p-0045",
+       "page": null,
+       "char_start": 33537,
+       "char_end": 33871,
+       "quote": "But each time an overload threatened, the computer reduced its load — by doing a software restart, in which the computer ran only its highest-priority tasks, an early implementation of preemptive multitasking. This lowered the load enough to resume normal operation, but it remained higher than usual, for reasons unclear at the time.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "An astronaut is assigned to a mission team whose job is to keep the flight schedule, procedure lists and mission limits current, to inform the crews training for the flight of every revision, and to write emergency procedures in advance, without flying the mission itself. Which team does this astronaut belong to?",
+     "options": [
+      "Backup crew",
+      "Support crew",
+      "Prime crew",
+      "Capsule communicator"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The support crew was a third group added for Apollo, whose job was to maintain the flight plan, checklists and mission rules, keep the prime and backup crews updated, and develop procedures, especially for emergencies. The prime and backup crews were the groups that actually flew or stood by to fly, and the capsule communicator was the astronaut who relayed messages to the crew from Mission Control.",
+     "citations": [
+      {
+       "passage_id": "p-0022",
+       "page": null,
+       "char_start": 15542,
+       "char_end": 15859,
+       "quote": "Their job was to maintain the flight plan, checklists, and mission rules, and to keep the prime and backup crews updated on any changes. They also developed procedures—especially for emergencies, so that by the time the prime and backup crews entered the simulators, they could focus on practicing and mastering them.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "On August 10, 1969, when the quarantine was lifted for the crew and others, which item was still kept apart from release?",
+     "options": [
+      "John Hirasaki, who had joined the crew in quarantine",
+      "The command module Columbia itself",
+      "Loose equipment from the spacecraft",
+      "NASA physician William Carpentier"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The quarantine was lifted on August 10 for the astronauts, for the people who had joined them in quarantine, and for Columbia itself, but loose equipment from the spacecraft stayed in isolation until the lunar samples were released for study. The other three options were all cleared on that day.",
+     "citations": [
+      {
+       "passage_id": "p-0086",
+       "page": null,
+       "char_start": 66387,
+       "char_end": 66638,
+       "quote": "On August 10, 1969, the Interagency Committee on Back Contamination met in Atlanta and lifted the quarantine on the astronauts, on those who had joined them in quarantine (NASA physician William Carpentier and John Hirasaki), and on *Columbia* itself.",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        1,
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0086",
+       "page": null,
+       "char_start": 66639,
+       "char_end": 66745,
+       "quote": "Loose equipment from the spacecraft remained in isolation until the lunar samples were released for study.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Which part of the lunar module was left on the Moon after the crew lifted off, and which engine did the crew shut down right after touchdown?",
+     "options": [
+      "The command module, with the propulsion it provided on the way out",
+      "The descent stage, with the engine used for landing",
+      "The descent stage, with the engine used to return to lunar orbit",
+      "The ascent stage, with the engine used to return to lunar orbit"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The lunar module had two stages, and the descent stage carried the landing engine. Armstrong shut that engine down three seconds after Eagle touched down, and the descent stage remains on the lunar surface, while the ascent stage carried the crew back to lunar orbit.",
+     "citations": [
+      {
+       "passage_id": "p-0051",
+       "page": null,
+       "char_start": 37373,
+       "char_end": 37444,
+       "quote": "Three seconds later, *Eagle* landed and Armstrong shut the engine down.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0005",
+       "page": null,
+       "char_start": 2590,
+       "char_end": 2789,
+       "quote": "The LM itself consisted of two stages: a descent stage with the engine for landing on the Moon, and an ascent stage containing a cabin for two astronauts and the engine to return them to lunar orbit.",
+       "origin": "text_layer",
+       "supports_options": [
+        1,
+        2,
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0008",
+       "page": null,
+       "char_start": 5057,
+       "char_end": 5121,
+       "quote": "while the descent stage of *Eagle* remains on the lunar surface.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Why did President Kennedy pick a crewed Moon landing as the national challenge?",
+     "options": [
+      "The Soviet rockets could lift lighter loads, so a goal within existing rockets would put the United States ahead.",
+      "Alan Shepard's flight had been a full orbit, so a goal beyond orbit would keep the Space Race open.",
+      "The Soviet rockets could lift heavier loads, so a goal beyond existing rockets would put both nations on equal footing.",
+      "The Soviet rockets could lift heavier loads, so a goal within existing rockets would put both nations on equal footing."
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The Soviet Union's launch vehicles had higher lift capacity, so Kennedy chose a challenge beyond the existing generation of rockets to start both countries from an equal position. The other options reverse the lift comparison, misstate what Shepard's flight achieved, or pair the right reasoning with the wrong kind of goal.",
+     "citations": [
+      {
+       "passage_id": "p-0010",
+       "page": null,
+       "char_start": 6291,
+       "char_end": 6566,
+       "quote": "Because the Soviet Union had launch vehicles with higher lift capacity, President John F. Kennedy, Eisenhower's successor, chose a challenge that exceeded the capabilities of the existing generation of rockets, so that both countries would be starting from an equal position.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "At the end of the moonwalk, the crew used a cable-based device to haul heavy sample boxes up to the lander's hatch. Based on how that worked out, which method would later crews most likely choose to get rock samples up to the lander?",
+     "options": [
+      "Leave the rock samples on the surface and bring only the film up to the lander",
+      "Haul the boxes up with the flat cable pulley device again, since it moved the samples",
+      "Jettison the sample boxes first to lighten the ascent stage, then load the rest",
+      "Carry the equipment and samples up to the lander by hand"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The cable pulley device proved inefficient on Apollo 11, so later missions preferred to carry equipment and samples up to the lander by hand. The other methods either repeat the device that did not work well or contradict what the crew actually did with the samples and film.",
+     "citations": [
+      {
+       "passage_id": "p-0066",
+       "page": null,
+       "char_start": 50230,
+       "char_end": 50350,
+       "quote": "This proved to be an inefficient tool, and later missions preferred to carry equipment and samples up to the LM by hand.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Which bird was chosen as the central symbol of the Apollo 11 mission emblem?",
+     "options": [
+      "The peregrine falcon",
+      "The golden eagle",
+      "The osprey",
+      "The bald eagle"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage states that Collins chose the bald eagle, the national bird of the United States, as the symbol for the Apollo 11 emblem.",
+     "citations": [
+      {
+       "passage_id": "p-0027",
+       "page": null,
+       "char_start": 18190,
+       "char_end": 18293,
+       "quote": "At Lovell's suggestion, he chose the bald eagle, the national bird of the United States, as the symbol.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "In which year was the Apollo 11 lunar sample display goodwill gift program carried out, when the displays were given to nations and other recipients?",
+     "options": [
+      "1989",
+      "1972",
+      "1970",
+      "1969"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The passage states that Nixon gave the Apollo 11 lunar sample displays as goodwill gifts in 1970.",
+     "citations": [
+      {
+       "passage_id": "p-0102",
+       "page": null,
+       "char_start": 78860,
+       "char_end": 78933,
+       "quote": "Nixon gave the Apollo 11 lunar sample displays as goodwill gifts in 1970.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Apollo_11",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 8,
+   "by_type": {
+    "single": 8,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 2,
+    "medium": 5,
+    "hard": 1
+   },
+   "attempts": 10,
+   "regenerations": 0,
+   "replacements": 0,
+   "first_pass_rejections": 0,
+   "rejections": {},
+   "blind_check": {
+    "checked": 3,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 0.9,
+   "cost": {
+    "total_usd": 0.019939994,
+    "complete": true,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.00047579999999999996,
+      "input_tokens": 23790,
+      "output_tokens": 0,
+      "calls": 21,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.0137847,
+      "input_tokens": 79367,
+      "output_tokens": 18734,
+      "calls": 10,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.004890274,
+      "input_tokens": 19444,
+      "output_tokens": 10694,
+      "calls": 10,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00078922,
+      "input_tokens": 3728,
+      "output_tokens": 1375,
+      "calls": 3,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.0137847
+   },
+   "latency_ms": 47409,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 259599888,
+   "partial_reason": null,
+   "warnings": [],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-apollo-11",
+   "trace_id": "01a25ccc-4589-72d6-8854-7f5e104e2ff6"
+  }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. The rest of the report (requested, coverage, cost, attempts) describes the generation.",
+  "generated_as": {
+   "q-01": "q-04",
+   "q-02": "q-02",
+   "q-03": "q-08",
+   "q-04": "q-05",
+   "q-05": "q-01",
+   "q-06": "q-06",
+   "q-07": "q-03",
+   "q-08": "q-09"
+  },
+  "removed": [
+   {
+    "id": "q-07",
+    "reason": "too obscure for a showcase: P66 is the command module's re-entry program (the article is right), but readers know P66 as the lunar landing mode"
+   },
+   {
+    "id": "q-10",
+    "reason": "about a note on the article's sources (mission clock), not the subject; absurd distractors (2013)"
+   }
+  ],
+  "edited": [
+   {
+    "id": "q-05",
+    "field": "stem",
+    "reason": "stem no longer gives away the answer ('beyond the rockets of the day')"
+   },
+   {
+    "id": "q-07",
+    "field": "options",
+    "reason": "only the right option said 'national bird of the United States'"
+   },
+   {
+    "id": "q-06",
+    "field": "stem",
+    "reason": "the samples were hauled up at the end of the moonwalk, not during the lunar ascent"
+   }
+  ]
+ }
+}
