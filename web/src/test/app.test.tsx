@@ -263,6 +263,22 @@ describe("my quizzes", () => {
   });
 });
 
+describe("settings", () => {
+  it("are reached from the header and switch the theme, kept in this browser", async () => {
+    const user = userEvent.setup();
+    mockFetch(() => ({ body: { items: [], next_cursor: null, retention_days: null } }));
+    openWithKey();
+    await user.click(screen.getByRole("link", { name: "Settings" }));
+    expect(window.location.pathname).toBe("/app/settings");
+    expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeTruthy();
+    expect((screen.getByRole("radio", { name: "Match my device" }) as HTMLInputElement).checked).toBe(true);
+    await user.click(screen.getByRole("radio", { name: "Dark" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("quiztonic.theme")).toBe("dark");
+    expect(screen.getByRole("link", { name: "Settings" }).getAttribute("aria-current")).toBe("page");
+  });
+});
+
 describe("the public demo", () => {
   function demoServer() {
     return mockFetch((call) => {

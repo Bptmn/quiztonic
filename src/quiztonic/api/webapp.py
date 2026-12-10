@@ -31,7 +31,14 @@ _ASSET_CACHE = "public, max-age=31536000, immutable"
 _NOSNIFF = {"X-Content-Type-Options": "nosniff"}
 _ASSET_TYPES = {".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
 # The app's screens that have an address (web/src/lib/router.ts).
-PAGE_PATHS = ("/app", "/app/play", "/app/results", "/app/quizzes", "/app/quizzes/{quiz_id}")
+PAGE_PATHS = (
+    "/app",
+    "/app/play",
+    "/app/results",
+    "/app/quizzes",
+    "/app/quizzes/{quiz_id}",
+    "/app/settings",
+)
 # Scripts, styles, fonts and calls from this origin only; the icon is a data: URL and the quiz
 # download a blob: URL. No inline script or style element (style attributes come from React).
 CSP = (
