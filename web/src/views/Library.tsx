@@ -1,8 +1,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { ApiError, deleteAllQuizzes, deleteQuiz, listQuizzes } from "../api/client";
+import { ApiError, deleteAllQuizzes, deleteQuiz, listAllQuizzes, listQuizzes } from "../api/client";
 import type { QuizSummary } from "../api/types";
 import { ProblemBox, type ProblemInfo } from "../components/ProblemBox";
 import { dateText, plural } from "../lib/format";
+import { ALL_QUIZZES, libraryNumbers, viewQuizzes, type ListView, type Show, type Sort } from "../lib/library";
 
 // My quizzes: what the quiz memory keeps on this server, with its quotes but never the document,
 // under the client key (docs/api.md, "Quiz memory").
@@ -40,6 +41,7 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
   const [retention, setRetention] = useState<number | null | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [problem, setProblem] = useState<ProblemInfo | null>(null);
+  const [view, setView] = useState<ListView>(ALL_QUIZZES);
   const heading = useRef<HTMLHeadingElement>(null);
   const authed = Boolean(apiKey) || signedIn;
 
@@ -65,11 +67,11 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
   // and drop the pages already loaded.
   const memoryDisabled = useEffectEvent(() => onMemoryDisabled());
 
-  // The first page, on arrival (state set only once the server answered).
+  // Every page, on arrival, for the numbers and the search (state set only once the server answered).
   useEffect(() => {
     if (!authed) return;
     let cancelled = false;
-    listQuizzes(apiKey, null).then(
+    listAllQuizzes(apiKey).then(
       (page) => {
         if (cancelled) return;
         setItems(page.items);
@@ -125,6 +127,8 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
     : { title: "The client key is missing", detail: "Enter it on the New quiz page, under the options, then come back." };
   const shown = outside ?? missingKey ?? problem;
   const empty = !loading && !problem && authed && items.length === 0;
+  const shownItems = viewQuizzes(items, view);
+  const filtered = view.query.trim() !== "" || view.show !== "all";
 
   return (
     <div className="library">
@@ -138,6 +142,7 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
           </button>
         ) : null}
       </div>
+      {items.length > 0 && !loading ? <Numbers items={items} demo={demo} /> : null}
       {retention !== undefined && !demo ? <p className="note serif">{privacyText(retention)}</p> : null}
       {shown ? <ProblemBox problem={shown} /> : null}
       {empty ? (
@@ -155,8 +160,19 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
           </div>
         </section>
       ) : null}
+      {items.length > 1 && !loading ? <ListControls view={view} onView={setView} /> : null}
+      {filtered && !loading ? (
+        <p className="library-count" role="status">
+          {shownItems.length === 0 ? "No quiz matches." : `${quizCount(shownItems.length)} of ${items.length}.`}{" "}
+          {shownItems.length === 0 ? (
+            <button type="button" className="link-btn" onClick={() => setView({ ...ALL_QUIZZES, sort: view.sort })}>
+              Show them all
+            </button>
+          ) : null}
+        </p>
+      ) : null}
       <ul className="library-list" aria-busy={loading}>
-        {items.map((item) => (
+        {shownItems.map((item) => (
           <li key={item.id} className="sheet library-item">
             <div className="library-title">
               <h2>{item.title}</h2>
@@ -217,6 +233,92 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
           </button>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+function quizCount(n: number): string {
+  return `${n} ${n === 1 ? "quiz" : "quizzes"}`;
+}
+
+function percent(share: number): string {
+  return `${Math.round(share * 100)} %`;
+}
+
+function dollars(amount: number, digits: number): string {
+  return `$${amount.toFixed(digits)}`;
+}
+
+/** The numbers over every kept quiz; on the demo, those of every visitor. */
+function Numbers({ items, demo }: { items: QuizSummary[]; demo: boolean }) {
+  const n = libraryNumbers(items);
+  return (
+    <section className="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" className="sr-only">
+        {demo ? "This demo's numbers, shared by every visitor" : "Your numbers"}
+      </h2>
+      <div className="sheet number">
+        <b>{n.quizzes}</b>
+        <span>{n.quizzes === 1 ? "quiz made" : "quizzes made"}</span>
+        <small>
+          {n.french} French · {n.english} English
+        </small>
+      </div>
+      <div className="sheet number">
+        <b>{n.rounds}</b>
+        <span>{n.rounds === 1 ? "round played" : "rounds played"}</span>
+        <small>{n.notTaken ? `${quizCount(n.notTaken)} not taken yet` : "Every quiz taken"}</small>
+      </div>
+      <div className="sheet number number-marker">
+        <b>{n.averageBest === null ? "–" : percent(n.averageBest)}</b>
+        <span>best score, on average</span>
+        <small>{n.perfect ? `${quizCount(n.perfect)} at 100 %` : "None at 100 % yet"}</small>
+      </div>
+      {demo ? null : (
+        <div className="sheet number">
+          <b>{dollars(n.costUsd, 2)}</b>
+          <span>spent on AI models</span>
+          <small>about {dollars(n.costUsd / n.quizzes, 3)} a quiz</small>
+        </div>
+      )}
+    </section>
+  );
+}
+
+const SHOWS: [Show, string][] = [
+  ["all", "All"],
+  ["retake", "To retake"],
+  ["new", "Not taken"],
+  ["fr", "French"],
+  ["en", "English"],
+];
+
+function ListControls({ view, onView }: { view: ListView; onView: (view: ListView) => void }) {
+  return (
+    <div className="list-controls">
+      <label className="search">
+        <span className="sr-only">Search a title</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-4-4" />
+        </svg>
+        <input type="search" placeholder="Search a title" value={view.query} onChange={(event) => onView({ ...view, query: event.target.value })} />
+      </label>
+      <div className="show" role="group" aria-label="Show">
+        {SHOWS.map(([value, text]) => (
+          <button key={value} type="button" aria-pressed={view.show === value} onClick={() => onView({ ...view, show: value })}>
+            {text}
+          </button>
+        ))}
+      </div>
+      <label className="sort">
+        Sort
+        <select value={view.sort} onChange={(event) => onView({ ...view, sort: event.target.value as Sort })}>
+          <option value="newest">Newest first</option>
+          <option value="lowest">Lowest score first</option>
+          <option value="title">A to Z</option>
+        </select>
+      </label>
     </div>
   );
 }

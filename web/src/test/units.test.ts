@@ -4,7 +4,8 @@ import { href, parse } from "../lib/router";
 import { INITIAL_SETUP, MissingInput, buildOptions, captureSource } from "../lib/setup";
 import { USUAL_DEFAULTS, readDefaults, saveDefaults } from "../lib/defaults";
 import { applyTheme, readTheme, saveTheme } from "../lib/theme";
-import { quizResponse } from "./fixtures";
+import { libraryNumbers, viewQuizzes, ALL_QUIZZES } from "../lib/library";
+import { quizResponse, summary } from "./fixtures";
 
 describe("options", () => {
   it("asks about a third of multiple-answer questions by default", () => {
@@ -93,5 +94,31 @@ describe("new quiz defaults", () => {
     expect(readDefaults()).toEqual({ ...USUAL_DEFAULTS, language: "en" });
     localStorage.setItem("quiztonic.quizDefaults", "not json");
     expect(readDefaults()).toEqual(USUAL_DEFAULTS);
+  });
+});
+
+describe("my quizzes numbers and list", () => {
+  const scored = (id: string, title: string, last: number, best: number, language: "fr" | "en" = "en") => ({
+    ...summary(id, title, 2, language),
+    question_count: 10,
+    last_score: last,
+    best_score: best,
+    cost_usd: 0.02,
+  });
+  const items = [scored("a", "Révolution française", 5, 10, "fr"), scored("b", "Volcanoes", 8, 8), summary("c", "Apollo 11")];
+
+  it("count quizzes, rounds and languages, and average the best scores of taken quizzes", () => {
+    expect(libraryNumbers(items)).toEqual({ quizzes: 3, rounds: 4, notTaken: 1, averageBest: 0.9, perfect: 1, french: 1, english: 2, costUsd: 0.05 });
+    expect(libraryNumbers([summary("c", "Apollo 11")]).averageBest).toBeNull();
+  });
+
+  it("search titles without accents or case, filter and sort", () => {
+    const titles = (view: Partial<typeof ALL_QUIZZES>) => viewQuizzes(items, { ...ALL_QUIZZES, ...view }).map((item) => item.title);
+    expect(titles({ query: "REVOLUTION" })).toEqual(["Révolution française"]);
+    expect(titles({ show: "retake" })).toEqual(["Révolution française"]);
+    expect(titles({ show: "new" })).toEqual(["Apollo 11"]);
+    expect(titles({ show: "fr" })).toEqual(["Révolution française"]);
+    expect(titles({ sort: "lowest" })).toEqual(["Révolution française", "Volcanoes", "Apollo 11"]);
+    expect(titles({ sort: "title" })).toEqual(["Apollo 11", "Révolution française", "Volcanoes"]);
   });
 });

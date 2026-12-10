@@ -71,9 +71,23 @@ export function createQuiz(key: string, options: QuizOptionsIn, source: SourceIn
 }
 
 export function listQuizzes(key: string, cursor: string | null): Promise<QuizPage> {
-  const query = new URLSearchParams({ limit: "20" });
+  const query = new URLSearchParams({ limit: "100" });
   if (cursor) query.set("cursor", cursor);
   return call(key, `/v1/quizzes?${query}`);
+}
+
+/** Every kept quiz, page after page (at most MAX_PAGES), for My quizzes' numbers and search. */
+const MAX_PAGES = 50;
+export async function listAllQuizzes(key: string): Promise<QuizPage> {
+  const first = await listQuizzes(key, null);
+  const items = [...first.items];
+  let cursor = first.next_cursor;
+  for (let page = 1; cursor && page < MAX_PAGES; page++) {
+    const next = await listQuizzes(key, cursor);
+    items.push(...next.items);
+    cursor = next.next_cursor;
+  }
+  return { ...first, items, next_cursor: cursor };
 }
 
 export function getQuiz(key: string, id: string): Promise<StoredQuiz> {
