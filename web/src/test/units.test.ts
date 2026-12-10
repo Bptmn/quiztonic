@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { reportNotes, whereText } from "../lib/format";
 import { href, parse } from "../lib/router";
 import { INITIAL_SETUP, MissingInput, buildOptions, captureSource } from "../lib/setup";
+import { applyTheme, readTheme, saveTheme } from "../lib/theme";
 import { quizResponse } from "./fixtures";
 
 describe("options", () => {
@@ -41,5 +42,33 @@ describe("report", () => {
     expect(whereText(citation)).toBe("Page 2");
     expect(whereText({ ...citation, page: null, timestamp: "00:01:02.500" })).toBe("At 00:01:02");
     expect(whereText({ ...citation, origin: "ocr" })).toBe("Page 2 (read by OCR)");
+  });
+});
+
+describe("theme", () => {
+  it("follows the device until a theme is chosen, and ignores an unknown value", () => {
+    expect(readTheme()).toBe("device");
+    localStorage.setItem("quiztonic.theme", "purple");
+    expect(readTheme()).toBe("device");
+  });
+
+  it("keeps a chosen theme in this browser and marks the page with it", () => {
+    expect(saveTheme("dark")).toBe(true);
+    expect(localStorage.getItem("quiztonic.theme")).toBe("dark");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(readTheme()).toBe("dark");
+    saveTheme("device");
+    expect(localStorage.getItem("quiztonic.theme")).toBeNull();
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+  });
+
+  it("still applies the theme when the browser refuses to keep it", () => {
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("quota", "QuotaExceededError");
+    });
+    expect(saveTheme("light")).toBe(false);
+    expect(document.documentElement.dataset.theme).toBe("light");
+    setItem.mockRestore();
+    applyTheme("device");
   });
 });

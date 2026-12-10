@@ -1784,3 +1784,19 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 - Reads have no rate limit of their own: the reverse proxy is the protection against floods.
 - The nightly reset runs in the API process, so the demo runs a single process, as the image does by default.
 - The quizzes show the articles as they were on the day they were generated.
+
+#### C-74 — Per-visitor preferences stay in the browser; the web app gets a dark theme
+
+*Decided 2026-12-10 with the maintainer.*
+
+The web app's Settings page (`/app/settings`) holds choices that belong to one person in one browser, starting with the colour theme: light, dark, or the device's own, the default ([api.md](api.md#web-app)).
+
+- **Kept in `localStorage` only:** never sent to the server, so the API, the quiz memory (one per instance, C-66) and the public demo (C-72) stay unaware of them, and a shared instance needs no account to remember them. A browser that refuses storage still applies the choice until the page closes, and says so.
+- **The device's theme needs no script:** the stylesheet follows `prefers-color-scheme` unless `data-theme` on `<html>` says otherwise; `lib/theme.ts` sets that attribute from the stored choice before the first render (no inline script, for the CSP).
+- **The dark palette keeps Carnet:** the ink turns light for text and outlines, the hard offset shadows stay dark, and the yellow marker keeps dark ink on it; colours that sit on a filled surface are tokens (`--on-ink`, `--on-cta`, `--on-marker`, `--shadow`).
+
+**Alternatives set aside:**
+
+- Preferences stored on the server per key: a single shared memory has no notion of person, and the demo would share them between visitors.
+- A theme switch with no stored choice: it would reset at every visit.
+

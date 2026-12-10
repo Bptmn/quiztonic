@@ -7,6 +7,7 @@ export type Route =
   | { name: "play" }
   | { name: "results" }
   | { name: "library" }
+  | { name: "settings" }
   | { name: "stored"; id: string };
 
 const BASE = "/app";
@@ -16,6 +17,7 @@ export function parse(pathname: string): Route {
   if (path === `${BASE}/play`) return { name: "play" };
   if (path === `${BASE}/results`) return { name: "results" };
   if (path === `${BASE}/quizzes`) return { name: "library" };
+  if (path === `${BASE}/settings`) return { name: "settings" };
   const stored = path.match(/^\/app\/quizzes\/([^/]+)$/);
   if (stored?.[1]) return { name: "stored", id: decodeURIComponent(stored[1]) };
   return { name: "setup" };
@@ -31,6 +33,8 @@ export function href(route: Route): string {
       return `${BASE}/results`;
     case "library":
       return `${BASE}/quizzes`;
+    case "settings":
+      return `${BASE}/settings`;
     case "stored":
       return `${BASE}/quizzes/${encodeURIComponent(route.id)}`;
   }

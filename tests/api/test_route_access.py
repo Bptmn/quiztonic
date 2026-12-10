@@ -39,6 +39,7 @@ PUBLIC = {
     ("GET", "/app/results"),
     ("GET", "/app/quizzes"),
     ("GET", "/app/quizzes/{quiz_id}"),
+    ("GET", "/app/settings"),
     ("GET", "/app/assets/{name}"),
     ("GET", "/app/fonts/{name}"),
 }
