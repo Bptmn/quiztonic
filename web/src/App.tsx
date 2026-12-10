@@ -255,7 +255,7 @@ export function App() {
     if (!session) return;
     navigate({ name: "results" });
     if (session.quizId && session.attempt === "pending" && demo) {
-      // The demo records nothing on the server: the round stays in this browser (C-new).
+      // The demo records nothing on the server: the round stays in this browser (C-75).
       const questions = session.result.quiz.questions;
       const score = questions.filter((q) => isRight(q, session.answers[q.id])).length;
       const kept = recordRound(session.quizId, score, attemptAnswers(session));

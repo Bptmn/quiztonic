@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 // The public demo instance (docs/deployment.md, "A demo instance"): open to anyone, read-only,
-// its quizzes reset every night, each visitor's scores kept in their own browser (C-new). The
+// its quizzes reset every night, each visitor's scores kept in their own browser (C-75). The
 // server refuses generation (403 demo_read_only); the dialog says why before the visitor tries.
 // Deleting is not offered at all.
 

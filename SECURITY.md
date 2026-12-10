@@ -29,5 +29,5 @@ Out of scope:
 
 - Put a credit limit on the OpenRouter key the server uses.
 - Keep `compose.yaml`'s port bound to `127.0.0.1` unless a reverse proxy with TLS sits in front.
-- A public demo (`QUIZTONIC_DEMO=true`) holds no secret and refuses to start with one; it writes nothing a visitor sends (scores stay in each visitor's browser) and its accepted limits are listed in [docs/decisions.md](docs/decisions.md) (C-72, C-new).
+- A public demo (`QUIZTONIC_DEMO=true`) holds no secret and refuses to start with one; it writes nothing a visitor sends (scores stay in each visitor's browser) and its accepted limits are listed in [docs/decisions.md](docs/decisions.md) (C-72, C-75).
 - Before exposing web page reading to other people, add an egress firewall ([ingestion](docs/ingestion.md#web-pages)), or set `QUIZTONIC_WEB__ENABLED=false`.

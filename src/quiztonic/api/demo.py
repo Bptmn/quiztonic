@@ -3,7 +3,7 @@
 ``QUIZTONIC_DEMO=true`` turns an instance of the same image into a showcase open to anyone: no
 key, no password, no model. Its memory holds real quizzes, made once by QuizTonic from
 Wikipedia articles and committed in ``demo_quizzes/``; visitors browse and retake them, and the
-web app keeps each visitor's rounds in their own browser (C-new). Anything that would cost money
+web app keeps each visitor's rounds in their own browser (C-75). Anything that would cost money
 or change what every visitor sees (generating, deleting, recording an attempt) answers 403
 ``demo_read_only``.
 

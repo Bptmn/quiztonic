@@ -1,4 +1,4 @@
-// The public demo records no round on the server (C-new): each visitor's rounds stay in their own
+// The public demo records no round on the server (C-75): each visitor's rounds stay in their own
 // browser, so one visitor's score is never shown to another. The quiz ids change at every nightly
 // reset, so rounds of quizzes no longer listed are dropped.
 import type { AnswerIn, QuizSummary } from "../api/types";

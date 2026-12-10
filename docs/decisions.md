@@ -1785,10 +1785,10 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 
 - **One strict flag:** only `true` or `false`, so a typo neither opens nor closes a public instance by surprise.
 - **Fail closed on secrets:** a demo refuses to start with `OPENROUTER_API_KEY`, client key hashes, the instance password or a LangSmith key. It needs none (it calls no model), and anything set on an instance open to anyone would be exposed. The OpenRouter key stays required everywhere else.
-- **One gate:** every request passes as the key id `demo`; the gate answers 403 `demo_read_only` to every POST (attempts included since C-new), before the body is read, and the generation, deletion and attempt routes refuse again on their own. The web app explains the refusal in a dialog, but the API is what refuses.
+- **One gate:** every request passes as the key id `demo`; the gate answers 403 `demo_read_only` to every POST (attempts included since C-75), before the body is read, and the generation, deletion and attempt routes refuse again on their own. The web app explains the refusal in a dialog, but the API is what refuses.
 - **Real quizzes, committed as data:** ten quizzes made once by QuizTonic from Wikipedia articles (five French, five English, every level), by `scripts/make_demo_quizzes.py`, which focuses each quiz on the article's own sections (not its references, bibliography or "popular culture" lists) and checks each quote against the text it read; stored as `QuizResult` JSON in `src/quiztonic/api/demo_quizzes/` under CC BY-SA 4.0, like their sources. Not the bench-v1 documents: those are measurement data, and a showcase should be general-interest.
 - **The memory is guarded and reset:** the demo writes its mark in the SQLite header (`application_id`) before any quiz, and refuses a file that holds quizzes without it. At startup and every night at 03:00 UTC, a task inside the API empties the memory and writes the quizzes again through `QuizStore.save`, dated from the reset.
-- **Attempts:** replaced by C-new: each visitor's rounds stay in their browser.
+- **Attempts:** replaced by C-75: each visitor's rounds stay in their browser.
 - **Deployment:** a second Dokploy application from `main`, with its own volume and domain (`demo.quiztonic.bvelabs.dev`) and no secret, so the demo always shows the current code.
 
 **Alternatives set aside:**
@@ -1797,7 +1797,7 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 - A SQL dump of a real memory: it bypasses the app's own write paths and its schema migrations, and would carry dates and owners from another instance.
 - Generation on a capped key: every visitor would spend the maintainer's money, and the instance would need the rate limits and egress firewall a shared instance needs ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet)).
 - Refusals made in the web app only: a script calls the API directly.
-- Attempts kept in the browser only: set aside at first, adopted by C-new.
+- Attempts kept in the browser only: set aside at first, adopted by C-75.
 
 **Limits accepted:**
 
@@ -1820,7 +1820,7 @@ The web app's Settings page (`/app/settings`) holds choices that belong to one p
 - Preferences stored on the server per key: a single shared memory has no notion of person, and the demo would share them between visitors.
 - A theme switch with no stored choice: it would reset at every visit.
 
-#### C-new — The demo records no round: each visitor's scores stay in their browser
+#### C-75 — The demo records no round: each visitor's scores stay in their browser
 
 *Decided 2026-12-11, from an outside review of the demo as a recruiter would see it.*
 

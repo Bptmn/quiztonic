@@ -142,7 +142,7 @@ class ApiKeyGateMiddleware:
         request_id = str(scope.get("state", {}).get("request_id", "req_unknown"))
         if settings.demo:
             # A demo writes nothing for its visitors: generating would cost money, and an attempt
-            # would show one visitor's score to all (C-72, C-new); rounds stay in the browser.
+            # would show one visitor's score to all (C-72, C-75); rounds stay in the browser.
             response = problem_response(403, DemoReadOnly.code, READ_ONLY_DETAIL, request_id)
             await response(scope, receive, send)
             return

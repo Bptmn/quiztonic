@@ -201,7 +201,7 @@ C-69. For a server of your own, so the web app opens with a password instead of 
 *C-72*. With `QUIZTONIC_DEMO=true` ([configuration.md](configuration.md#variables)), the instance is a public, read-only showcase; how to run one: [deployment.md](deployment.md#a-demo-instance).
 
 - **No authentication:** every request passes, under the key identifier `demo`; the instance holds no key hash, no password and no OpenRouter key (it refuses to start with one). `GET /v1/session` answers `"demo": true`, which the web app reads.
-- **Allowed:** listing and reading the stored quizzes. Nothing a visitor does is written: the web app keeps each visitor's rounds in their browser (C-new).
+- **Allowed:** listing and reading the stored quizzes. Nothing a visitor does is written: the web app keeps each visitor's rounds in their browser (C-75).
 - **Refused with 403 `demo_read_only`:** `POST /v1/quizzes`, `POST /v1/quizzes/from-file`, `POST /v1/quizzes/{id}/attempts` (every POST is answered before the body is read), `DELETE /v1/quizzes/{id}` and `DELETE /v1/quizzes`. Review mode cannot be on, so `POST /app/reviews` does not exist.
 - **Readiness:** `/v1/ready` answers `ready` without a catalog check, since a demo calls no model.
 - **The memory:** reset to the committed demo quizzes at startup and every night at 03:00 UTC; the demo refuses a memory file that holds quizzes without its mark (`PRAGMA application_id`).

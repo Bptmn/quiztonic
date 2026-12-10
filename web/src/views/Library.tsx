@@ -12,7 +12,7 @@ interface Props {
   apiKey: string;
   /** Signed in with the instance password: the calls go with the session cookie. */
   signedIn: boolean;
-  /** The public demo: a sample quiz first, rounds from this browser, no delete buttons (C-new). */
+  /** The public demo: a sample quiz first, rounds from this browser, no delete buttons (C-75). */
   demo?: boolean;
   onNew: () => void;
   onReview: (id: string) => void;
@@ -293,7 +293,7 @@ function Numbers({ items, demo }: { items: QuizSummary[]; demo: boolean }) {
   );
 }
 
-/** The demo's numbers: facts about its quizzes, and the rounds kept in this browser (C-new),
+/** The demo's numbers: facts about its quizzes, and the rounds kept in this browser (C-75),
  * never another visitor's. */
 function DemoNumbers({ items }: { items: QuizSummary[] }) {
   const n = libraryNumbers(items);
