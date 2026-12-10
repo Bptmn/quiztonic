@@ -167,7 +167,7 @@ curl http://127.0.0.1:8000/v1/health   # {"status":"ok",…} as soon as the proc
 curl http://127.0.0.1:8000/v1/ready    # {"status":"ready"} once OpenRouter confirms the models
 ```
 
-`compose.yaml` opens port 8000 **on the server itself only** (`127.0.0.1`), runs the container with a read-only file system, no Linux capability and no way to gain privileges. Do not change the port to `0.0.0.0`: the proxy is the only way in. If `/v1/ready` answers 503, the reason is in the logs (`docker compose logs api`, event `catalog_check_failed`; [operations.md](operations.md#v1health-and-v1ready)). Startup stops, with the reason in the logs, if the OpenRouter key is missing or the password is shorter than 15 characters.
+`compose.yaml` opens port 8000 **on the server itself only** (`127.0.0.1`; `QUIZTONIC_ADDRESS` in `.env` changes it, [configuration.md](configuration.md#variables)), runs the container with a read-only file system, no Linux capability and no way to gain privileges. Do not change the port to `0.0.0.0`: the proxy is the only way in. If `/v1/ready` answers 503, the reason is in the logs (`docker compose logs api`, event `catalog_check_failed`; [operations.md](operations.md#v1health-and-v1ready)). Startup stops, with the reason in the logs, if the OpenRouter key is missing or the password is shorter than 15 characters.
 
 ### 7. HTTPS through the reverse proxy
 
@@ -238,7 +238,7 @@ The image is rebuilt, the volume stays, and a newer QuizTonic migrates the quiz 
 Dokploy runs the same `compose.yaml` and puts Traefik in front, which sends `X-Forwarded-Proto` and sets no response timeout.
 
 1. **Create a Compose service** from the GitHub repository, branch `main`, and set **Compose Path** to `./compose.yaml` (Dokploy's default, `./docker-compose.yml`, does not exist and the deployment stops at "Compose file not found").
-2. **Environment** tab: type `OPENROUTER_API_KEY` and `QUIZTONIC_APP_PASSWORD` there; Dokploy writes them to the `.env` that `compose.yaml` reads.
+2. **Environment** tab: type `OPENROUTER_API_KEY` and `QUIZTONIC_APP_PASSWORD` there; Dokploy writes them to the `.env` that `compose.yaml` reads, with `QUIZTONIC_ADDRESS=127.0.0.1:`. That last line lets Docker pick a free port on the server: `compose.yaml` otherwise takes `127.0.0.1:8000`, and a second instance on the same server (a demo) would stop with "Bind for 127.0.0.1:8000 failed: port is already allocated". Traefik does not use that port: it tells instances apart by their domain and reaches each container on its own port 8000, the one the Domains tab names.
 3. **Domains** tab: your host, service `api`, port `8000`, path `/`, HTTPS on with a Let's Encrypt certificate.
 4. **Deploy**, then run the checks of step 8. With "Autodeploy" on, each push to `main` redeploys: that is the update. The `quiztonic-data` volume is kept across deployments.
 5. **Backups**: run the command of step 9 on the server with `docker exec <app name>-api-1 …` in place of `docker compose exec api …`; the app name (such as `quiztonic-app-abc123`) is shown in the service's General tab, and the volume is `<app name>_quiztonic-data`.
@@ -270,7 +270,7 @@ A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase 
 The demo follows `main` like the private instance: a second application from the same repository, with its own volume and domain, and no secret.
 
 1. **Create a second Compose service** in the same project, from the same GitHub repository, branch `main`, **Compose Path** `./compose.yaml`, with "Autodeploy" on.
-2. **Environment** tab: one line, `QUIZTONIC_DEMO=true`, and nothing else. Leave out the OpenRouter key and the password.
+2. **Environment** tab: two lines, `QUIZTONIC_DEMO=true` and `QUIZTONIC_ADDRESS=127.0.0.1:`, and nothing else. Leave out the OpenRouter key and the password.
 3. **Domains** tab: `demo.quiztonic.bvelabs.dev` (an `A` record to the server first), service `api`, port `8000`, path `/`, HTTPS on with Let's Encrypt.
 4. **Deploy**, then check: `https://<demo host>/v1/ready` answers `{"status":"ready"}`, `/app` opens on the ten quizzes with the banner, and making a quiz shows the dialog.
 

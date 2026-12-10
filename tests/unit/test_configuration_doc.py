@@ -14,7 +14,13 @@ from pathlib import Path
 
 import pytest
 
-from quiztonic.config import CONFIG_FILE_VARIABLE, SettingSpec, parse_setting, setting_specs
+from quiztonic.config import (
+    ADDRESS_VARIABLE,
+    CONFIG_FILE_VARIABLE,
+    SettingSpec,
+    parse_setting,
+    setting_specs,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DOC = ROOT / "docs" / "configuration.md"
@@ -23,7 +29,7 @@ MODELS_DOC = ROOT / "docs" / "models-and-costs.md"
 # Settings read under a third-party standard name, without the QUIZTONIC_ prefix.
 THIRD_PARTY = {"OPENROUTER_API_KEY"}
 # Variables the table documents that are not settings: the path of the settings file itself.
-NOT_SETTINGS = {CONFIG_FILE_VARIABLE}
+NOT_SETTINGS = {CONFIG_FILE_VARIABLE, ADDRESS_VARIABLE}
 _CODE = re.compile(r"`([A-Z_][A-Z0-9_]*)`")
 _VALUE = re.compile(r"`([^`]*)`|\bempty\b")
 

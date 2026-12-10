@@ -5,7 +5,9 @@ services:
     ports:
       # Local machine only: the API spends the OpenRouter credit of its key. To serve other
       # machines, put a reverse proxy with TLS in front rather than binding 0.0.0.0.
-      - "127.0.0.1:8000:8000"
+      # QUIZTONIC_ADDRESS (in .env) changes that address; "127.0.0.1:" lets Docker pick a free
+      # port, for several instances on one server behind its proxy (docs/deployment.md).
+      - "${QUIZTONIC_ADDRESS:-127.0.0.1:8000}:8000"
     volumes:
       # The quiz memory (C-66): stored quizzes and scores outlive the container. Backing up
       # and erasing it: docs/operations.md#quiz-memory.
