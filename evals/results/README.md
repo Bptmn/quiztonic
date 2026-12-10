@@ -2,6 +2,8 @@
 
 This folder keeps what QuizTonic's measurements produced: the raw reports of each run and the conclusion documents, each answering one question. It holds no code: the measurement code is in `evals/`.
 
+> **New here?** Read [`EVALUATION.md`](../../EVALUATION.md) first: the question, the method, three key results and the honest limits, in two minutes. The headline comparison with plain models is [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md); every benchmark run is one line of [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). The rest of this page is a map for whoever digs into the raw reports, whose file names encode the date, the configuration and the run (see "How files are named").
+
 **Where the reference stands.** The latest `dev` reference is the three runs [`bench-v1/runs/2026-12-07_dev_801e2fcf_nojudge.md`](bench-v1/runs/2026-12-07_dev_801e2fcf_nojudge.md), `-2` and `-3`; the one before was [`2026-12-04_dev_f6d0da0a_nojudge-3`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md). References are marked in the `Ref.` column of [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md), and [`docs/status.md`](../../docs/status.md) says which are valid for the current code. Older runs read a different text (OCR, C-36, changed one document of the `dev` split and two of the `test` split): do not compare them with it. The `test` split has no valid reference yet. The project's state is kept in [`docs/status.md`](../../docs/status.md).
 
 ## What the folder contains
