@@ -693,6 +693,8 @@ The plan no longer pairs types with levels at random. The request still sets how
 - Never letting the API ask for an easy multiple question: the request is the integrator's; when every medium and hard slot is already multiple, the surplus goes to easy, with the one-fact-per-correct-option note (F-37).
 - A fixed share of multiple per level set by the server: it would change the contract (the request gives the number of each type) for what is a spread, not a count.
 
+**Measured** (screening run `2026-12-10_dev-screen_f529e94b_nojudge`, 6 `dev` documents, against `2026-12-07_dev_f529e94b_nojudge` restricted to them): delivery, coverage, first-attempt rejection, cost and time stable; multiple questions went from 5 easy, 8 medium and 5 hard to 0 easy, 10 medium and 8 hard (8 of 15 hard). One sample, large effects only.
+
 **Limits accepted:**
 - Hard questions get harder to answer, not deeper to reason: the share of genuinely multi-step hard questions (8%, [research/difficulty-levels.md](research/difficulty-levels.md)) does not move.
 - In the default mix of ten, one of the two hard questions and two of the five medium ones are multiple; a quiz of only easy questions has none unless the request insists.
