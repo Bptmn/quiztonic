@@ -1,7 +1,7 @@
 """Client authentication (docs/api.md#authentication): an API key, or a browser session.
 
 On a demo instance (C-72, ``api/demo.py``) every request passes as the ``demo`` key id, and
-the gate answers 403 ``demo_read_only`` to any POST but an attempt, before the body is read.
+the gate answers 403 ``demo_read_only`` to every POST, before the body is read.
 
 A request is authenticated by a bearer key whose SHA-256 is configured, or, when the instance has
 a password, by a valid session cookie (``api/session.py``, C-69). Two layers check the same
@@ -32,7 +32,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from quiztonic.api.demo import DEMO_KEY_ID, READ_ONLY_DETAIL
 from quiztonic.api.deps import SettingsDep
-from quiztonic.api.limits import ATTEMPT_SUFFIX, route_path
+from quiztonic.api.limits import route_path
 from quiztonic.api.problems import problem_response, unauthorized
 from quiztonic.config import Settings
 from quiztonic.domain.api_keys import verify_api_key
@@ -141,10 +141,8 @@ class ApiKeyGateMiddleware:
         settings: Settings = scope["app"].state.settings
         request_id = str(scope.get("state", {}).get("request_id", "req_unknown"))
         if settings.demo:
-            # A visitor may retake a quiz; generating one would cost money (C-72).
-            if route_path(scope).endswith(ATTEMPT_SUFFIX):
-                await self.app(scope, receive, send)
-                return
+            # A demo writes nothing for its visitors: generating would cost money, and an attempt
+            # would show one visitor's score to all (C-72, C-new); rounds stay in the browser.
             response = problem_response(403, DemoReadOnly.code, READ_ONLY_DETAIL, request_id)
             await response(scope, receive, send)
             return

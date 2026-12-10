@@ -360,15 +360,18 @@ describe("the public demo", () => {
     });
   }
 
-  it("opens on its quizzes with a banner, without a key or a sign-out", async () => {
+  it("opens on its quizzes with a banner, without a key, a sign-out or delete buttons", async () => {
     demoServer();
     openAt("/app");
-    expect(await screen.findByText("Plants and planets")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Plants and planets" })).toBeTruthy();
     expect(window.location.pathname).toBe("/app/quizzes");
-    expect(screen.getByRole("complementary", { name: "About this demo" }).textContent).toContain("resets every night");
-    expect(screen.getByRole("link", { name: "Install it yourself" })).toBeTruthy();
+    expect(screen.getByRole("complementary", { name: "About this demo" }).textContent).toContain("stay in this browser");
+    expect(screen.getAllByRole("link", { name: "Install it yourself" }).length).toBeGreaterThan(0);
     expect(screen.queryByText(/kept on this QuizTonic server/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Delete/ })).toBeNull();
+    // The server's own count (one round) is never shown: rounds are this browser's.
+    expect(screen.getByText("rounds you played").previousElementSibling!.textContent).toBe("0");
   });
 
   it("says in Help that the demo makes no quiz", async () => {
@@ -377,42 +380,56 @@ describe("the public demo", () => {
     expect(await screen.findByText(/This public demo makes no quiz/)).toBeTruthy();
   });
 
-  it("offers the theme in Settings, but no New quiz choices", async () => {
+  it("offers the theme in Settings, says what an installation sets, but no New quiz choices", async () => {
     demoServer();
     openAt("/app/settings");
     expect(await screen.findByRole("radio", { name: "Dark" })).toBeTruthy();
+    expect(screen.getByText(/On your own QuizTonic, this page also sets/)).toBeTruthy();
     expect(screen.queryByRole("region", { name: "New quiz, ready as you like it" })).toBeNull();
   });
 
-  it("explains instead of deleting or generating, and calls nothing", async () => {
+  it("explains instead of generating, and calls nothing", async () => {
     const user = userEvent.setup();
     const confirm = vi.spyOn(window, "confirm");
     const calls = demoServer();
     openAt("/app/quizzes");
-    const item = (await screen.findByText("Plants and planets")).closest("li")!;
-    await user.click(within(item).getByRole("button", { name: "Delete Plants and planets" }));
-    expect(screen.getByRole("dialog").textContent).toContain("keeps its quizzes");
-    await user.click(screen.getByRole("button", { name: "Back to the demo" }));
-    expect(screen.queryByRole("dialog")).toBeNull();
-
+    await screen.findByRole("heading", { name: "Plants and planets" });
     await user.click(screen.getByRole("link", { name: "New quiz" }));
     expect(screen.queryByLabelText("Client API key")).toBeNull();
     await user.click(screen.getByRole("radio", { name: /Some text/ }));
     await user.type(screen.getByLabelText(/Paste your notes/), "Plants turn sunlight into sugar.");
     await user.click(screen.getByRole("button", { name: "Make my quiz" }));
     expect(screen.getByRole("dialog").textContent).toContain("does not make new quizzes");
+    await user.click(screen.getByRole("button", { name: "Back to the demo" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(confirm).not.toHaveBeenCalled();
     expect(calls.some((c) => c.method !== "GET")).toBe(false);
   });
 
-  it("retakes a quiz and records the attempt", async () => {
+  it("opens a sample quiz, shows each quote at once and keeps the round in this browser", async () => {
     const user = userEvent.setup();
     const calls = demoServer();
     openAt("/app/quizzes");
-    const item = (await screen.findByText("Plants and planets")).closest("li")!;
-    await user.click(within(item).getByRole("button", { name: /Retake/ }));
+    await user.click(await screen.findByRole("button", { name: "Try a sample quiz" }));
     await screen.findByText("What do plants make with light?");
+    await user.click(screen.getByRole("radio", { name: /Sugar/ }));
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText("See the quotes").closest("details")!.open).toBe(true);
+    expect(screen.getByText(/^From the article/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Next card" }));
+    await user.click(screen.getByRole("checkbox", { name: /Mars/ }));
+    await user.click(screen.getByRole("checkbox", { name: /Jupiter/ }));
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    await user.click(screen.getByRole("button", { name: "See my results" }));
+    expect(await screen.findByText(/Kept in this browser only, with this score \(2 out of 2\)/)).toBeTruthy();
+    expect(screen.queryByText(/trace-1/)).toBeNull();
+    expect(calls.some((c) => c.method !== "GET")).toBe(false);
     expect(calls.filter((c) => c.url === "/v1/quizzes/q1").every((c) => !("Authorization" in c.headers))).toBe(true);
+
+    await user.click(screen.getByRole("link", { name: "My quizzes" }));
+    await screen.findByRole("heading", { name: "Plants and planets" });
+    expect(screen.getByText("round you played").previousElementSibling!.textContent).toBe("1");
+    expect(screen.getByText("Best score 100 % on average")).toBeTruthy();
   });
 });
 

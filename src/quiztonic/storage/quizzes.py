@@ -125,14 +125,12 @@ class QuizStore:
         shared: bool = False,
         retention_days: int = 90,
         max_quizzes: int = 500,
-        max_attempts: int | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.path = path
         self.shared = shared
         self.retention_days = retention_days
         self.max_quizzes = max_quizzes
-        self.max_attempts = max_attempts
         self._clock = clock
 
     # ── Lifecycle ───────────────────────────────────────────────────────────────────────────
@@ -387,10 +385,4 @@ class QuizStore:
                     _ANSWERS.dump_json(answers).decode(),
                 ),
             )
-            if self.max_attempts is not None:
-                conn.execute(
-                    "DELETE FROM attempts WHERE id IN (SELECT id FROM attempts WHERE quiz_id = ? "
-                    "ORDER BY id DESC LIMIT -1 OFFSET ?)",
-                    (quiz_id, self.max_attempts),
-                )
         return recorded

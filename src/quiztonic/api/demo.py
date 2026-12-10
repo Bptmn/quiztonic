@@ -2,9 +2,10 @@
 
 ``QUIZTONIC_DEMO=true`` turns an instance of the same image into a showcase open to anyone: no
 key, no password, no model. Its memory holds real quizzes, made once by QuizTonic from
-Wikipedia articles and committed in ``demo_quizzes/``; visitors browse and retake them, and
-their attempts are shared until the next reset. What would cost money or change what every
-visitor sees (generating, deleting) answers 403 ``demo_read_only``.
+Wikipedia articles and committed in ``demo_quizzes/``; visitors browse and retake them, and the
+web app keeps each visitor's rounds in their own browser (C-new). Anything that would cost money
+or change what every visitor sees (generating, deleting, recording an attempt) answers 403
+``demo_read_only``.
 
 The memory is guarded: the demo writes its mark in the file header before any quiz
 (``QuizStore.mark_demo``), and refuses to start on a file that holds quizzes without that mark,
@@ -35,11 +36,10 @@ DEMO_QUIZZES_DIR = Path(__file__).parent / "demo_quizzes"
 # The owner of every demo quiz and the key id of every visitor's request.
 DEMO_KEY_ID = "demo"
 RESET_HOUR_UTC = 3
-# Attempts kept per quiz between two resets: bounds what anonymous visitors can write.
-MAX_DEMO_ATTEMPTS = 200
 READ_ONLY_DETAIL = (
-    "This is the public demo: it shows quizzes already made, and does not generate or delete "
-    "any. Install QuizTonic to make quizzes from your own documents."
+    "This is the public demo: it shows quizzes already made, and does not generate, delete "
+    "or record anything; your scores stay in your browser. Install QuizTonic to make quizzes "
+    "from your own documents."
 )
 
 
@@ -73,7 +73,6 @@ def open_demo_store(settings: Settings) -> QuizStore:
         shared=True,
         retention_days=memory.retention_days,
         max_quizzes=memory.max_quizzes,
-        max_attempts=MAX_DEMO_ATTEMPTS,
     )
     marked, has_quizzes = store.demo_state()
     if has_quizzes and not marked:
@@ -88,7 +87,7 @@ def open_demo_store(settings: Settings) -> QuizStore:
 
 
 async def reset_demo(store: QuizStore, quizzes: list[DemoQuiz]) -> None:
-    """Replace the whole memory, attempts included, by the demo quizzes, dated from now."""
+    """Replace the whole memory by the demo quizzes, dated from now."""
     await store.delete_all(owner=DEMO_KEY_ID)
     # Newest first in the list: the first file is saved last.
     for quiz in reversed(quizzes):
@@ -125,5 +124,5 @@ async def forbid_in_demo(request: Request) -> None:
         raise DemoReadOnly(READ_ONLY_DETAIL)
 
 
-# Taken by every route a demo refuses: generation and deletion.
+# Taken by every route a demo refuses: generation and deletion (the gate refuses attempts).
 NotInDemo = Annotated[None, Depends(forbid_in_demo)]

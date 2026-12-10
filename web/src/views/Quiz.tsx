@@ -9,6 +9,8 @@ import { isRight, type Answer, type Session } from "../lib/session";
 interface QuizProps {
   session: Session;
   reviewMode: boolean;
+  /** The public demo opens the quotes after each answer: they are the product's proof. */
+  demo?: boolean;
   onChoose: (questionId: string, chosen: number[]) => void;
   onCheck: (questionId: string) => void;
   onGo: (pos: number) => void;
@@ -22,7 +24,7 @@ function typingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLInputElement && !["radio", "checkbox", "button"].includes(target.type);
 }
 
-export function Quiz({ session, reviewMode, onChoose, onCheck, onGo, onFinish, onReview }: QuizProps) {
+export function Quiz({ session, reviewMode, demo = false, onChoose, onCheck, onGo, onFinish, onReview }: QuizProps) {
   const questions = session.result.quiz.questions;
   const index = session.order[session.pos] ?? 0;
   const question = questions[index]!;
@@ -86,6 +88,8 @@ export function Quiz({ session, reviewMode, onChoose, onCheck, onGo, onFinish, o
         answer={answer}
         lang={session.result.quiz.language}
         reviewMode={reviewMode}
+        openQuotes={reviewMode || demo}
+        quoteFrom={demo ? "the article" : undefined}
         review={session.review?.questions[question.id] ?? null}
         saved={session.saved}
         first={session.pos === 0}
@@ -109,6 +113,10 @@ interface CardProps {
   answer: Answer;
   lang: string;
   reviewMode: boolean;
+  /** Quotes shown open once checked: in review mode, and on the demo. */
+  openQuotes: boolean;
+  /** What the quotes come from, when not the player's own document. */
+  quoteFrom?: string;
   review: QuestionReview | null;
   saved: boolean;
   first: boolean;
@@ -121,7 +129,7 @@ interface CardProps {
 }
 
 export function QuestionCard(props: CardProps) {
-  const { question, answer, lang, reviewMode, review, saved, first, last, onChoose, onCheck, onPrev, onNext, onReview } = props;
+  const { question, answer, lang, reviewMode, openQuotes, quoteFrom, review, saved, first, last, onChoose, onCheck, onPrev, onNext, onReview } = props;
   const multiple = question.type === "multiple";
   const correct = new Set(question.correct_indices);
   const checked = answer.checked;
@@ -210,15 +218,15 @@ export function QuestionCard(props: CardProps) {
       </ul>
       {checked ? (
         <div className="answer">
-          {/* The proof stays folded behind a button; review mode opens it, since judging a question means reading its quotes. */}
-          <details className="proof" open={reviewMode}>
+          {/* The proof stays folded behind a button; review mode opens it, since judging a question means reading its quotes, and the demo, to show it. */}
+          <details className="proof" open={openQuotes}>
             <summary className="btn">
               <span className="when-closed">See the quotes</span>
               <span className="when-open">Hide the quotes</span>
             </summary>
             <div className="proof-body">
               {question.citations.map((citation) => (
-                <CitationBox key={`${citation.passage_id}-${citation.char_start}`} citation={citation} lang={lang} />
+                <CitationBox key={`${citation.passage_id}-${citation.char_start}`} citation={citation} lang={lang} from={quoteFrom} />
               ))}
               <p className="explanation" lang={lang}>
                 <strong>Why? </strong>
