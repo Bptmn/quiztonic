@@ -15,6 +15,98 @@
     {
      "id": "q-01",
      "type": "single",
+     "difficulty": "medium",
+     "stem": "Which sequence correctly traces how Babbage's 1840 lecture in Turin on his Analytical Engine reached English-speaking readers?",
+     "options": [
+      "Lovelace gave the lecture in Turin, Menabrea recorded it in English, and it was printed in Geneva in 1842",
+      "Lovelace turned Menabrea's French version into English, adding her own commentary, and it appeared in 1843",
+      "Babbage wrote a French summary of the lecture, which Wheatstone then printed in London in 1843",
+      "Menabrea translated Lovelace's English notes into French, and Wheatstone published them in Turin in 1840"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Menabrea transcribed Babbage's Turin lecture into French, and that transcript was published in 1842. Wheatstone then commissioned Lovelace to translate it, and her translation with notes appeared in 1843. The correct option gives this chain in order; the others swap who lectured, who translated, or the language and place of publication.",
+     "citations": [
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16067,
+       "char_end": 16298,
+       "quote": "Luigi Menabrea, a young Italian engineer and the future Prime Minister of Italy, transcribed Babbage's lecture into French, and this transcript was subsequently published in the *Bibliothèque universelle de Genève* in October 1842.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16299,
+       "char_end": 16400,
+       "quote": "Babbage's friend Charles Wheatstone commissioned Lovelace to translate Menabrea's paper into English.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16578,
+       "char_end": 16712,
+       "quote": "The translation and notes were then published in the September 1843 edition of Taylor's *Scientific Memoirs* under her initials *AAL*.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "For the Analytical Engine to act on things other than numbers, what must hold for those things, according to Lovelace's analysis?",
+     "options": [
+      "They must be values that an earlier calculating machine could tabulate.",
+      "They must be numerical quantities that can be summed and ranked.",
+      "They must be patterns that punched cards can direct in weaving.",
+      "Their fundamental relations must be expressible by the abstract science of operations."
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Lovelace argues the engine could act on things besides number if their mutual fundamental relations can be expressed by the abstract science of operations and are adaptable to the engine's operating notation. The other options name numbers, the loom analogy, or an earlier machine, none of which is the condition she gives.",
+     "citations": [
+      {
+       "passage_id": "p-0028",
+       "page": null,
+       "char_start": 22172,
+       "char_end": 22412,
+       "quote": "were objects found whose mutual fundamental relations could be expressed by those of the abstract science of operations, and which should be also susceptible of adaptations to the action of the operating notation and mechanism of the engine",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
      "difficulty": "hard",
      "stem": "Why is Lovelace's Bernoulli-number method, rather than Babbage's earlier algorithms, often called the first published computer program?",
      "options": [
@@ -59,53 +151,7 @@
      ]
     },
     {
-     "id": "q-02",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "A girl left paralysed by measles is kept lying in bed day after day for almost a year. What effect is this long confinement most likely to have on her disability?",
-     "options": [
-      "It may have brought on the measles that paralysed her",
-      "It may have caused the headaches that blurred her eyesight",
-      "It may have prolonged the time she remained disabled",
-      "It may have helped her walk without any support by 1831"
-     ],
-     "correct_indices": [
-      2
-     ],
-     "explanation": "The passage says that the nearly year-long continuous bed rest may have extended the period of disability. The other options either invert the order of events or attach effects to causes the passage does not link to the rest.",
-     "citations": [
-      {
-       "passage_id": "p-0008",
-       "page": null,
-       "char_start": 5909,
-       "char_end": 6028,
-       "quote": "She was subjected to continuous bed rest for nearly a year, something which may have extended her period of disability.",
-       "origin": "text_layer",
-       "supports_options": [
-        2
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0008",
-       "page": null,
-       "char_start": 5852,
-       "char_end": 5908,
-       "quote": "In June 1829, she was paralyzed after a bout of measles.",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-03",
+     "id": "q-04",
      "type": "single",
      "difficulty": "medium",
      "stem": "Which description best fits Ashley Combe, the place where Ada and William King spent their honeymoon?",
@@ -137,7 +183,7 @@
      ]
     },
     {
-     "id": "q-04",
+     "id": "q-05",
      "type": "single",
      "difficulty": "hard",
      "stem": "Which explanation accounts for both why Ada was taught mathematics from an early age and why she later wanted to build a mathematical model of how the brain produces thoughts?",
@@ -197,66 +243,6 @@
      ]
     },
     {
-     "id": "q-05",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Which sequence correctly traces how Babbage's 1840 lecture in Turin on his Analytical Engine reached English-speaking readers?",
-     "options": [
-      "Lovelace gave the lecture in Turin, Menabrea recorded it in English, and it was printed in Geneva in 1842",
-      "Lovelace turned Menabrea's French version into English, adding her own commentary, and it appeared in 1843",
-      "Babbage wrote a French summary of the lecture, which Wheatstone then printed in London in 1843",
-      "Menabrea translated Lovelace's English notes into French, and Wheatstone published them in Turin in 1840"
-     ],
-     "correct_indices": [
-      1
-     ],
-     "explanation": "Menabrea transcribed Babbage's Turin lecture into French, and that transcript was published in 1842. Wheatstone then commissioned Lovelace to translate it, and her translation with notes appeared in 1843. The correct option gives this chain in order; the others swap who lectured, who translated, or the language and place of publication.",
-     "citations": [
-      {
-       "passage_id": "p-0021",
-       "page": null,
-       "char_start": 16067,
-       "char_end": 16298,
-       "quote": "Luigi Menabrea, a young Italian engineer and the future Prime Minister of Italy, transcribed Babbage's lecture into French, and this transcript was subsequently published in the *Bibliothèque universelle de Genève* in October 1842.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0021",
-       "page": null,
-       "char_start": 16299,
-       "char_end": 16400,
-       "quote": "Babbage's friend Charles Wheatstone commissioned Lovelace to translate Menabrea's paper into English.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0021",
-       "page": null,
-       "char_start": 16578,
-       "char_end": 16712,
-       "quote": "The translation and notes were then published in the September 1843 edition of Taylor's *Scientific Memoirs* under her initials *AAL*.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
      "id": "q-06",
      "type": "single",
      "difficulty": "easy",
@@ -291,38 +277,6 @@
     {
      "id": "q-07",
      "type": "single",
-     "difficulty": "medium",
-     "stem": "For the Analytical Engine to act on things other than numbers, what must hold for those things, according to Lovelace's analysis?",
-     "options": [
-      "They must be values that an earlier calculating machine could tabulate.",
-      "They must be numerical quantities that can be summed and ranked.",
-      "They must be patterns that punched cards can direct in weaving.",
-      "Their fundamental relations must be expressible by the abstract science of operations."
-     ],
-     "correct_indices": [
-      3
-     ],
-     "explanation": "Lovelace argues the engine could act on things besides number if their mutual fundamental relations can be expressed by the abstract science of operations and are adaptable to the engine's operating notation. The other options name numbers, the loom analogy, or an earlier machine, none of which is the condition she gives.",
-     "citations": [
-      {
-       "passage_id": "p-0028",
-       "page": null,
-       "char_start": 22172,
-       "char_end": 22412,
-       "quote": "were objects found whose mutual fundamental relations could be expressed by those of the abstract science of operations, and which should be also susceptible of adaptations to the action of the operating notation and mechanism of the engine",
-       "origin": "text_layer",
-       "supports_options": [
-        3
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-08",
-     "type": "single",
      "difficulty": "easy",
      "stem": "In which year was the Ada Lovelace Award inaugurated by the Association for Women in Computing?",
      "options": [
@@ -353,39 +307,7 @@
      ]
     },
     {
-     "id": "q-09",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Why does the annual Ada Lovelace Day celebration include Wikipedia edit-a-thons?",
-     "options": [
-      "To compile a list of women who held university posts in mathematics",
-      "To raise money for restoring a council-owned house in Nottinghamshire linked to Lovelace",
-      "To reduce unintended gender bias on the online encyclopedia by improving coverage of women",
-      "To train volunteers to write computer programs for open source software projects"
-     ],
-     "correct_indices": [
-      2
-     ],
-     "explanation": "The edit-a-thons aim to improve how women are represented on Wikipedia, in articles and among editors, so as to reduce unintended gender bias there. The other options name goals the passages attach to other things, such as the Lovelace house, open source work, or university buildings, not to these events.",
-     "citations": [
-      {
-       "passage_id": "p-0035",
-       "page": null,
-       "char_start": 27817,
-       "char_end": 28007,
-       "quote": "Events have included Wikipedia edit-a-thons with the aim of improving the representation of women on Wikipedia in terms of articles and editors to reduce unintended gender bias on Wikipedia.",
-       "origin": "text_layer",
-       "supports_options": [
-        2
-       ],
-       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-10",
+     "id": "q-08",
      "type": "single",
      "difficulty": "easy",
      "stem": "How many copies of the 1843 first edition of Sketch of the Analytical Engine with Ada Lovelace's Notes have been located?",
@@ -419,15 +341,15 @@
    ]
   },
   "report": {
-   "requested": 10,
-   "delivered": 10,
+   "requested": 8,
+   "delivered": 8,
    "by_type": {
-    "single": 10,
+    "single": 8,
     "multiple": 0
    },
    "by_difficulty": {
     "easy": 3,
-    "medium": 5,
+    "medium": 3,
     "hard": 2
    },
    "attempts": 11,
@@ -498,5 +420,31 @@
    "request_id": "demo-ada-lovelace",
    "trace_id": "01a25cd4-a132-76c9-99a7-c440de410c2c"
   }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-05",
+   "q-02": "q-07",
+   "q-03": "q-01",
+   "q-04": "q-03",
+   "q-05": "q-04",
+   "q-06": "q-06",
+   "q-07": "q-08",
+   "q-08": "q-10"
+  },
+  "removed": [
+   {
+    "id": "q-02",
+    "reason": "guessable from the options or the stem alone (common sense: bed rest prolonged the disability)"
+   },
+   {
+    "id": "q-09",
+    "reason": "guessable from the options or the stem alone (only option about Wikipedia's coverage of women)"
+   }
+  ],
+  "edited": []
  }
 }
