@@ -10,7 +10,9 @@
 
 A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitles, an image or a web page into a quiz whose every answer is quoted from the document and re-checked by a second model, for about two cents per ten questions.
 
-[Website](https://bptmn.github.io/quiztonic/) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
+Try it without installing anything: the [live demo](https://demo.quiztonic.bvelabs.dev) holds ready-made quizzes to take, with nothing to sign up for.
+
+**[Live demo →](https://demo.quiztonic.bvelabs.dev)** · [Website](https://quiztonic.bvelabs.dev) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
 
 </div>
 
