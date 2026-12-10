@@ -1,0 +1,504 @@
+{
+ "title": "La photosynthèse",
+ "source_kind": "url",
+ "source": {
+  "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+  "site": "fr.wikipedia.org",
+  "revision": 241717591,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "fr",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Un micro-organisme utilise l'énergie lumineuse pour son métabolisme, mais il fabrique ses biomolécules à partir de composés organiques et n'utilise pas de dioxyde de carbone comme source de carbone. Que peut-on en conclure au regard de la définition de la photosynthèse ?",
+     "options": [
+      "Il n'est pas forcément photosynthétique, car il tire son carbone de composés organiques.",
+      "Il est photosynthétique oxygénique, car il utilise l'énergie lumineuse et libère de l'oxygène.",
+      "Il est photosynthétique, car il utilise l'énergie lumineuse et produit de la matière organique.",
+      "Il est photosynthétique anoxygénique, car il utilise l'énergie lumineuse sans fixer de dioxyde de carbone."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La photosynthèse est définie comme la fabrication de matière organique à partir de lumière, d'eau et de dioxyde de carbone. Un organisme qui utilise la lumière mais tire son carbone de composés organiques, comme les photohétérotrophes, n'est pas nécessairement photosynthétique, même s'il utilise l'énergie lumineuse.",
+     "citations": [
+      {
+       "passage_id": "p-0001",
+       "page": null,
+       "char_start": 111,
+       "char_end": 278,
+       "quote": "est le processus bioénergétique qui permet à des organismes de biosynthétiser de la matière organique en utilisant l'énergie lumineuse, l'eau et le dioxyde de carbone.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0007",
+       "page": null,
+       "char_start": 4404,
+       "char_end": 4707,
+       "quote": "Cependant, tous les organismes capables d'utiliser l'énergie lumineuse pour leur métabolisme ne sont pas nécessairement photosynthétiques : les organismes dits photohétérotrophes synthétisent leurs biomolécules à partir de composés organiques, et non pas de dioxyde de carbone, comme sources de carbone.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Si seules des bactéries pourpres sulfureuses réalisaient la photosynthèse sur Terre, comment évoluerait la teneur en dioxygène de l'atmosphère ?",
+     "options": [
+      "Elle augmenterait, la photosynthèse libérant alors de l'oxygène issu du sulfure d'hydrogène",
+      "Elle ne serait plus renouvelée, la photosynthèse consommant du dioxyde de carbone sans libérer d'oxygène",
+      "Elle augmenterait, le dioxyde de carbone étant alors réduit en oxygène par les électrons du donneur",
+      "Elle resterait stable, la lumière dissociant alors l'eau et libérant de l'oxygène"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "La photosynthèse anoxygénique, utilisée par les bactéries pourpres sulfureuses, consomme du dioxyde de carbone sans libérer de dioxygène, car elle emploie le sulfure d'hydrogène au lieu de l'eau. Or la photosynthèse oxygénique est celle qui maintient constant le taux d'oxygène de l'atmosphère. Sans elle, cet apport en oxygène disparaîtrait donc. Les autres options attribuent à ces bactéries une libération d'oxygène qu'elles ne produisent pas.",
+     "citations": [
+      {
+       "passage_id": "p-0007",
+       "page": null,
+       "char_start": 5100,
+       "char_end": 5237,
+       "quote": "Certaines bactéries effectuent cependant une photosynthèse anoxygénique, laquelle consomme du dioxyde de carbone mais ne libère pas d'O2.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0010",
+       "page": null,
+       "char_start": 8004,
+       "char_end": 8181,
+       "quote": "La **photosynthèse anoxygénique** utilise d'autres composés que l'eau comme donneur d'électrons. Ainsi, les bactéries pourpres sulfureuses utilisent le sulfure d'hydrogène H2S :",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0002",
+       "page": null,
+       "char_start": 1225,
+       "char_end": 1432,
+       "quote": "C'est la photosynthèse oxygénique qui maintient constant le taux d'oxygène dans l'atmosphère terrestre et fournit toute la matière organique ainsi que l'essentiel de l'énergie utilisées par la vie sur Terre.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Combien de chloroplastes une cellule typique de plante contient-elle environ ?",
+     "options": [
+      "Environ cent mille à deux cent mille chloroplastes",
+      "Environ mille à dix mille chloroplastes",
+      "Environ cinq à dix chloroplastes",
+      "Environ dix à cent chloroplastes"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Le passage indique qu'une cellule typique de plante contient environ dix à cent chloroplastes ; les autres valeurs sont des ordres de grandeur différents donnés pour d'autres éléments ou simplement inexacts.",
+     "citations": [
+      {
+       "passage_id": "p-0014",
+       "page": null,
+       "char_start": 9694,
+       "char_end": 9766,
+       "quote": "Une cellule typique de plante contient environ dix à cent chloroplastes.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Une culture de Chlamydomonas passe d'un milieu pauvre en CO2 à un milieu riche en CO2. Comment évoluent alors l'taille et la matrice de ses pyrénoïdes ?",
+     "options": [
+      "Ils disparaissent, et la Rubisco se disperse dans le stroma",
+      "Ils gardent leur taille, mais leur matrice se structure davantage",
+      "Ils deviennent plus grands, et leur matrice se structure davantage",
+      "Ils deviennent plus petits, et leur matrice perd de sa structure"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "L'apparence des pyrénoïdes est fortement corrélée à l'activité de concentration du CO2. En environnement riche en CO2, où cette concentration n'est plus nécessaire, les pyrénoïdes sont petits et leur matrice manque de structure. La bonne réponse applique donc cette relation au cas d'un transfert vers un milieu riche en CO2.",
+     "citations": [
+      {
+       "passage_id": "p-0018",
+       "page": null,
+       "char_start": 13512,
+       "char_end": 13772,
+       "quote": "Les pyrénoïdes sont des structures très plastiques dont l'apparence est fortement corrélée à l'activité de concentration du dioxyde de carbone : chez *Chlamydomonas* en environnement riche en CO2, les pyrénoïdes sont petits et leur matrice manque de structure.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Au cours de la photophosphorylation non cyclique, quelle molécule est oxydée en dioxygène au niveau du photosystème II ?",
+     "options": [
+      "Le NADP+",
+      "La plastocyanine",
+      "L'eau H2O",
+      "La ferrédoxine"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Au cours de la photophosphorylation non cyclique, l'eau H2O est oxydée en dioxygène O2 au niveau du photosystème II, plus précisément du complexe d'oxydation de l'eau. Le NADP+ est réduit en NADPH, et non oxydé.",
+     "citations": [
+      {
+       "passage_id": "p-0022",
+       "page": null,
+       "char_start": 17346,
+       "char_end": 17593,
+       "quote": "Ainsi, au cours de la photophosphorylation non cyclique, l'eau H2O est oxydée en dioxygène O2 au niveau du photosystème II — plus précisément, du *complexe d'oxydation de l'eau* — et le NADP+ est réduit en NADPH par la réductase ferrédoxine-NADP+.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Une plante en C3 est cultivée dans une région où les températures estivales sont très élevées, tandis que l'air reste riche en CO2. Quelle conséquence cela a-t-il sur son bilan en carbone ?",
+     "options": [
+      "Elle limite la photorespiration en fermant ses stomates, ce qui préserve son bilan en carbone",
+      "Elle fixe davantage de carbone, car l'activité carboxylase de la Rubisco s'accroît avec la chaleur",
+      "Elle stocke le CO2 la nuit sous forme de composés en C4, ce qui la protège de la chaleur",
+      "Elle perd du carbone et de l'azote, car la photorespiration prend le dessus sur la fixation du carbone"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Dans les zones trop chaudes, l'activité oxygénase de la Rubisco augmente par rapport à l'activité carboxylase. La photorespiration devient alors prépondérante, ce qui entraîne une perte nette de carbone et d'azote. Les autres propositions décrivent un gain de carbone, un mécanisme propre aux plantes en CAM, ou une fermeture des stomates qui aggrave au contraire la photorespiration.",
+     "citations": [
+      {
+       "passage_id": "p-0032",
+       "page": null,
+       "char_start": 24370,
+       "char_end": 24707,
+       "quote": "Les plantes en C3 ne peuvent pas pousser dans les zones trop chaudes parce que l'activité oxygénase de la Rubisco augmente avec la température par rapport à l'activité carboxylase, c'est-à-dire que la photorespiration devient prépondérante sur la fixation du carbone, ce qui conduit à une perte nette de carbone et d'azote par la plante.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Une plante de milieu aride n'ouvre ses stomates que la nuit, puis stocke dans ses vacuoles les acides formés pendant la nuit pour les utiliser le jour. Quel mode de fixation du carbone correspond à ce fonctionnement ?",
+     "options": [
+      "La carboxylase de phosphoénolpyruvate, qui fixe le CO2 surtout dans les nervures des feuilles",
+      "Le métabolisme acide crassulacéen, qui sépare dans le temps la fixation nocturne et le cycle de Calvin diurne",
+      "La voie en C4, qui fixe le CO2 dans les cellules des gaines périvasculaires avant le cycle de Calvin",
+      "La fixation du CO2 par la Rubisco, isolée de l'oxygène dans les cellules du mésophylle"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Chez ces plantes, les stomates restent fermés le jour et ne s'ouvrent que la nuit, ce qui permet de fixer le CO2 sous forme d'acide à quatre carbones. Ces composés sont stockés dans les vacuoles puis utilisés par le cycle de Calvin pendant la journée : c'est le métabolisme acide crassulacéen, et non la voie en C4 où fixation et cycle de Calvin se font dans des cellules différentes au cours de la même journée.",
+     "citations": [
+      {
+       "passage_id": "p-0037",
+       "page": null,
+       "char_start": 27977,
+       "char_end": 28364,
+       "quote": "C'est donc la nuit que le dioxyde de carbone peut être absorbé par la plante et fixé sous forme d'acide organique à quatre atomes de carbone tels que le malate ou l'aspartate, comme pour les plantes en C4. Mais, à la différence de ces dernières, les composés en C4 ainsi formés la nuit sont stockés dans les vacuoles des cellules pour être utilisés par le cycle de Calvin dans la journée",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0037",
+       "page": null,
+       "char_start": 27826,
+       "char_end": 27976,
+       "quote": "Il permet de limiter les pertes d'eau diurnes par transpiration en maintenant les stomates fermés pendant la journée et en ne les ouvrant que la nuit.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Une plante aquatique voit le gaz carbonique dissous, indispensable à sa fixation du carbone, être consommé par les autres végétaux en pleine journée. Quelle stratégie lui permet le mieux de maintenir sa fixation du carbone ?",
+     "options": [
+      "Stocker le carbone la nuit dans des vacuoles, puis le libérer pour le cycle de Calvin",
+      "Absorber davantage de lumière rouge pour produire plus d'ATP le jour",
+      "Fixer le carbone seulement le jour, directement dans le cycle de Calvin",
+      "Réémettre une partie de la lumière absorbée par fluorescence chlorophyllienne"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Le cycle de Calvin ne fonctionne que le jour et la plante aquatique manque de CO2 en journée. Le mécanisme de type C4 répond à ce manque : le carbone est stocké la nuit dans des vacuoles puis libéré pour le cycle de Calvin, ce qui est l'application de ce mécanisme à une plante aquatique. Les autres propositions ne traitent pas de la disponibilité du carbone.",
+     "citations": [
+      {
+       "passage_id": "p-0038",
+       "page": null,
+       "char_start": 28586,
+       "char_end": 28893,
+       "quote": "Le stockage nocturne des composés en C4 dans des vacuoles est rendu nécessaire par le fait que le cycle de Calvin ne peut fonctionner que le jour : il requiert en effet de l'énergie métabolique (ATP) et du pouvoir réducteur (NADPH), qui sont produits par les réactions directement dépendantes de la lumière.",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0038",
+       "page": null,
+       "char_start": 28895,
+       "char_end": 29135,
+       "quote": "Ce mécanisme existe également chez un certain nombre de plantes aquatiques. Il répond cette fois à la limitation de la disponibilité en CO2 pendant la journée, par exemple du fait de la consommation de ce gaz dissous par les autres plantes.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-09",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Un chercheur du XVIIe siècle plante un jeune saule dans un bac de terre, le pèse, puis constate après cinq ans que l'arbre a gagné une très grande masse, alors que la terre du bac a presque gardé la sienne. À quelle cause attribue-t-il principalement cette différence de masse ?",
+     "options": [
+      "à la terre du bac, qui nourrit directement la plante",
+      "à l'air qui entoure le saule dans le bac",
+      "à la lumière solaire captée par les feuilles",
+      "à l'action de l'eau apportée au bac"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Van Helmont constate que le saule a beaucoup gagné en masse alors que la terre n'a presque rien perdu, et il attribue cet écart à l'eau. La terre ne fournit donc pas la masse gagnée, contrairement à l'idée héritée d'Aristote, et la lumière et l'air sont évoqués par d'autres savants, non par Van Helmont.",
+     "citations": [
+      {
+       "passage_id": "p-0047",
+       "page": null,
+       "char_start": 34630,
+       "char_end": 34839,
+       "quote": "Au XVIIe siècle, Jan Baptist van Helmont démontre qu'un saule planté en bac a pris 77 kg en cinq ans alors que le sol contenu dans le bac ne diminue que de 57 g ; il attribue la différence à l'action de l'eau.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0047",
+       "page": null,
+       "char_start": 34522,
+       "char_end": 34627,
+       "quote": "Dans l'Antiquité, Aristote pensait que le sol fournissait aux plantes les éléments dont elles ont besoin.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-10",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Quelle est la part approximative de l'insolation reçue par la Terre qui est captée par la photosynthèse ?",
+     "options": [
+      "Environ un centième",
+      "Un peu moins du millième",
+      "Plus de la moitié",
+      "Environ un dixième"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le texte indique qu'environ un peu moins du millième de l'insolation reçue par la Terre est captée par la photosynthèse, cette énergie fournissant pratiquement toute l'énergie de la biosphère.",
+     "citations": [
+      {
+       "passage_id": "p-0053",
+       "page": null,
+       "char_start": 39479,
+       "char_end": 39654,
+       "quote": "Ce qui signifie qu'environ un peu moins du millième de l'insolation reçue par la Terre est captée par la photosynthèse et fournit pratiquement toute l'énergie de la biosphère.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 10,
+   "by_type": {
+    "single": 10,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 5,
+    "hard": 2
+   },
+   "attempts": 14,
+   "regenerations": 4,
+   "replacements": 0,
+   "first_pass_rejections": 3,
+   "rejections": {
+    "difficulty_matches": 2,
+    "distractors_plausible": 2
+   },
+   "blind_check": {
+    "checked": 1,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 1.0,
+   "cost": {
+    "total_usd": 0.026807674000000004,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.00032834000000000004,
+      "input_tokens": 16417,
+      "output_tokens": 0,
+      "calls": 25,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.019469160000000003,
+      "input_tokens": 89733,
+      "output_tokens": 30855,
+      "calls": 14,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.0067678899999999995,
+      "input_tokens": 30822,
+      "output_tokens": 15916,
+      "calls": 15,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.000242284,
+      "input_tokens": 1188,
+      "output_tokens": 424,
+      "calls": 1,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.019469160000000003
+   },
+   "latency_ms": 67167,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 2064246261,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-photosynthese",
+   "trace_id": "01a25cc9-2503-7140-8b69-a4f8c0ccc366"
+  }
+ }
+}

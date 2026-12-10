@@ -7,7 +7,7 @@ import typer
 from pydantic import ValidationError
 
 from quiztonic.cli.measure import import_evals
-from quiztonic.config import Settings
+from quiztonic.config import MISSING_KEY_ERROR, Settings
 
 SUITE_HELP = "Dataset folder of the recorded runs in evals/datasets (the quality bench by default)."
 DatasetOption = Annotated[
@@ -74,11 +74,7 @@ def offline_settings() -> Settings:
     try:
         return eval_settings()
     except ValidationError as exc:
-        allowed = {"OPENROUTER_API_KEY", "openrouter_api_key", "api_key_hashes"}
-        if any(
-            error["type"] != "missing" or str(error["loc"][0]) not in allowed
-            for error in exc.errors()
-        ):
+        if any(error["type"] != MISSING_KEY_ERROR for error in exc.errors()):
             raise
     return Settings(openrouter_api_key="unused-offline", api_key_hashes=[])
 

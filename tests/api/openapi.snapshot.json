@@ -947,6 +947,12 @@
       "SessionState": {
         "description": "What the web app needs to choose between the sign-in screen and the key box.",
         "properties": {
+          "demo": {
+            "default": false,
+            "description": "The public demo instance: open to anyone, read-only, reset every night.",
+            "title": "Demo",
+            "type": "boolean"
+          },
           "password_login": {
             "description": "The server has an instance password.",
             "title": "Password Login",
@@ -1178,6 +1184,16 @@
             },
             "description": "Missing or invalid API key."
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Refused on the public demo instance (demo_read_only)."
+          },
           "404": {
             "content": {
               "application/problem+json": {
@@ -1187,16 +1203,6 @@
               }
             },
             "description": "Off: the server keeps no quizzes (memory_disabled)."
-          },
-          "422": {
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            },
-            "description": "Invalid query parameters."
           }
         },
         "security": [
@@ -1343,6 +1349,16 @@
             },
             "description": "Missing or invalid API key."
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Refused on the public demo instance (demo_read_only)."
+          },
           "413": {
             "content": {
               "application/problem+json": {
@@ -1457,6 +1473,16 @@
             },
             "description": "Missing or invalid API key."
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Refused on the public demo instance (demo_read_only)."
+          },
           "413": {
             "content": {
               "application/problem+json": {
@@ -1537,6 +1563,16 @@
               }
             },
             "description": "Missing or invalid API key."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Refused on the public demo instance (demo_read_only)."
           },
           "404": {
             "content": {

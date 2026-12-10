@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ApiError, createQuiz, getQuiz, saveReview, sendAttempt, sessionState, signIn, signOut } from "./api/client";
 import type { StoredQuiz } from "./api/types";
+import { DemoBanner, DemoDialog, type DemoAction } from "./components/Demo";
 import type { ProblemInfo } from "./components/ProblemBox";
 import { ProblemBox } from "./components/ProblemBox";
 import { dateText } from "./lib/format";
@@ -21,6 +22,8 @@ interface Auth {
   checked: boolean;
   passwordLogin: boolean;
   signedIn: boolean;
+  /** The public demo instance: open to anyone, read-only (docs/deployment.md, "A demo instance"). */
+  demo: boolean;
 }
 
 interface Pending {
@@ -63,7 +66,8 @@ export function App() {
   });
   const [keyOpen, setKeyOpen] = useState(() => !keyState.key);
   // With a key (start.sh's, or one remembered) there is nothing to ask the server.
-  const [auth, setAuth] = useState<Auth>(() => ({ checked: Boolean(keyState.key), passwordLogin: false, signedIn: false }));
+  const [auth, setAuth] = useState<Auth>(() => ({ checked: Boolean(keyState.key), passwordLogin: false, signedIn: false, demo: false }));
+  const [demoAction, setDemoAction] = useState<DemoAction | null>(null);
   const [setup, setSetup] = useState<SetupState>(INITIAL_SETUP);
   const [problem, setProblem] = useState<ProblemInfo | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
@@ -82,7 +86,9 @@ export function App() {
   const [libraryProblem, setLibraryProblem] = useState<ProblemInfo | null>(null);
   const route = useRoute();
   const apiKey = keyState.key.trim();
-  const authed = Boolean(apiKey) || auth.signedIn;
+  // On the demo, anyone passes: the calls go without a key or a cookie.
+  const open = auth.signedIn || auth.demo;
+  const authed = Boolean(apiKey) || open;
 
   // Does this server sign browsers in with a password, and is this one signed in?
   useEffect(() => {
@@ -90,10 +96,14 @@ export function App() {
     let cancelled = false;
     sessionState().then(
       (state) => {
-        if (!cancelled) setAuth({ checked: true, passwordLogin: Boolean(state.password_login), signedIn: Boolean(state.signed_in) });
+        if (cancelled) return;
+        const demo = Boolean(state.demo);
+        setAuth({ checked: true, passwordLogin: Boolean(state.password_login), signedIn: Boolean(state.signed_in), demo });
+        // The demo is there to retake quizzes: it opens on them, not on the empty form.
+        if (demo && window.location.pathname.replace(/\/$/, "") === href({ name: "setup" }).replace(/\/$/, "")) navigate({ name: "library" }, { replace: true });
       },
       () => {
-        if (!cancelled) setAuth({ checked: true, passwordLogin: false, signedIn: false });
+        if (!cancelled) setAuth({ checked: true, passwordLogin: false, signedIn: false, demo: false });
       },
     );
     return () => {
@@ -173,6 +183,10 @@ export function App() {
 
   async function generate() {
     setProblem(null);
+    if (auth.demo) {
+      setDemoAction("generate");
+      return;
+    }
     if (!authed) {
       setKeyOpen(true);
       setProblem({ title: "The client key is missing", detail: "Paste the client key this server's owner gave you." });
@@ -351,7 +365,7 @@ export function App() {
           state={setup}
           onChange={(patch) => setSetup((s) => ({ ...s, ...patch }))}
           keyState={keyState}
-          signedIn={auth.signedIn}
+          signedIn={open}
           onKeyChange={(patch) => setKeyState((k) => ({ ...k, ...patch }))}
           keyOpen={keyOpen}
           onKeyOpen={setKeyOpen}
@@ -382,7 +396,9 @@ export function App() {
       view = (
         <Library
           apiKey={apiKey}
-          signedIn={auth.signedIn}
+          signedIn={open}
+          demo={auth.demo}
+          onDemoBlocked={() => setDemoAction("delete")}
           problem={libraryProblem}
           onNew={() => go({ name: "setup" })}
           onReview={(id) => {
@@ -431,7 +447,7 @@ export function App() {
       if (error instanceof ApiError && error.status === 401) return { title: "Wrong password", detail: "Check it and try again." };
       return problemOf(error);
     }
-    setAuth({ checked: true, passwordLogin: true, signedIn: true });
+    setAuth({ checked: true, passwordLogin: true, signedIn: true, demo: false });
     return null;
   }
 
@@ -498,9 +514,11 @@ export function App() {
           </nav>
         )}
       </header>
+      {auth.demo ? <DemoBanner /> : null}
       <main id="main" className="view" tabIndex={-1}>
         {view}
       </main>
+      {demoAction ? <DemoDialog action={demoAction} onClose={() => setDemoAction(null)} /> : null}
     </>
   );
 }

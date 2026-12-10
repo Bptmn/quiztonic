@@ -250,7 +250,7 @@ def build_model_set(settings: Settings, *, cache: BaseCache | None = None) -> Mo
     ) -> OpenRouterStructuredModel:
         return OpenRouterStructuredModel(
             model_id=model_id,
-            api_key=settings.openrouter_api_key,
+            api_key=settings.require_openrouter_key(),
             temperature=temperature,
             provider=provider,
             reasoning_effort=reasoning_effort,

@@ -26,6 +26,7 @@ from pydantic import (
     model_validator,
 )
 from pydantic.fields import FieldInfo
+from pydantic_core import PydanticCustomError
 from pydantic_settings import (
     BaseSettings,
     NoDecode,
@@ -297,9 +298,13 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    openrouter_api_key: SecretStr = Field(
-        validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
+    # Required, except on a demo instance, which must have none (C-72).
+    openrouter_api_key: SecretStr | None = Field(
+        default=None, validation_alias=AliasChoices("OPENROUTER_API_KEY", "openrouter_api_key")
     )
+    # The public demo instance (C-72, docs/deployment.md#a-demo-instance): open to anyone,
+    # read-only, its memory reset to the committed demo quizzes at startup and every night.
+    demo: bool = False
     api_key_hashes: Annotated[list[str], NoDecode] = Field(default_factory=list)
     # Browser sessions (C-69, docs/api.md#browser-sessions): unset, the web app asks for a key.
     app_password: SecretStr | None = None
@@ -354,6 +359,61 @@ class Settings(BaseSettings):
             )
         return normalized
 
+    @field_validator("demo", mode="before")
+    @classmethod
+    def _strict_demo(cls, value: object) -> object:
+        # Only true or false: a typo ("yes", "1", "ture") must not open or close a public
+        # instance by surprise.
+        if isinstance(value, str):
+            if value.strip().lower() not in ("true", "false"):
+                raise ValueError("QUIZTONIC_DEMO must be true or false")
+            return value.strip().lower() == "true"
+        if not isinstance(value, bool):
+            raise ValueError("QUIZTONIC_DEMO must be true or false")
+        return value
+
+    @model_validator(mode="after")
+    def _check_demo(self) -> Self:
+        """A demo holds no secret and needs no key; any other instance needs the OpenRouter key.
+
+        Fail closed: an operator who sets a secret on a demo, or the demo flag on an instance
+        that has secrets, has mixed the two up, and the demo, open to anyone, would expose them.
+        """
+        if not self.demo:
+            if self.openrouter_api_key is None:
+                raise PydanticCustomError(
+                    MISSING_KEY_ERROR, "OPENROUTER_API_KEY is required (unless QUIZTONIC_DEMO=true)"
+                )
+            return self
+        secrets = [
+            name
+            for name, present in (
+                ("OPENROUTER_API_KEY", self.openrouter_api_key is not None),
+                ("QUIZTONIC_API_KEY_HASHES", bool(self.api_key_hashes)),
+                ("QUIZTONIC_APP_PASSWORD", self.app_password is not None),
+                *((name, bool(os.environ.get(name, "").strip())) for name in TRACING_KEYS),
+            )
+            if present
+        ]
+        if secrets:
+            raise ValueError(
+                f"a demo instance (QUIZTONIC_DEMO=true) must hold no secret; remove "
+                f"{', '.join(secrets)}"
+            )
+        if not self.memory.enabled:
+            raise ValueError("a demo instance needs the quiz memory (QUIZTONIC_MEMORY__ENABLED)")
+        if self.app.review_dir is not None:
+            raise ValueError("a demo instance has no review mode (QUIZTONIC_APP__REVIEW_DIR)")
+        if not self.app.enabled:
+            raise ValueError("a demo instance needs the web app (QUIZTONIC_APP__ENABLED)")
+        return self
+
+    def require_openrouter_key(self) -> SecretStr:
+        """The OpenRouter key; only a demo instance, which calls no model, has none."""
+        if self.openrouter_api_key is None:
+            raise RuntimeError("no OpenRouter key: a demo instance calls no model")
+        return self.openrouter_api_key
+
     @model_validator(mode="after")
     def _reject_same_family(self) -> Self:
         if not self.allow_same_family and (errors := family_errors(self.models)):
@@ -384,6 +444,11 @@ CONFIG_FILE_VARIABLE = "QUIZTONIC_CONFIG_FILE"
 DEFAULT_CONFIG_FILE = Path("quiztonic.toml")
 # The credentials: in the environment or `.env` only, never in the settings file.
 SECRET_FIELDS = frozenset({"openrouter_api_key", "api_key_hashes", "app_password"})
+# LangSmith keys, read by the langsmith library from the environment, not by Settings: a demo
+# instance refuses to start with one (C-72).
+TRACING_KEYS = ("LANGSMITH_API_KEY", "LANGCHAIN_API_KEY")
+# The error type of a missing OpenRouter key, which the offline commands tolerate.
+MISSING_KEY_ERROR = "missing_openrouter_key"
 
 
 # Names the web app had while it was called the demo (C-71): an old name stops startup with its
@@ -450,7 +515,13 @@ class ConfigFileSource(TomlConfigSettingsSource):
         super().__init__(settings_cls, toml_file=toml_file)
         known = set(settings_cls.model_fields)
         keys = {str(key) for key in self.toml_data}
-        if renamed := sorted(keys & RENAMED_FILE_KEYS.keys()):
+        # `demo = true` is the demo flag (C-72); only a `[demo]` table is the former name.
+        renamed = sorted(
+            key
+            for key in keys & RENAMED_FILE_KEYS.keys()
+            if key != "demo" or isinstance(self.toml_data[key], dict)
+        )
+        if renamed:
             raise ConfigFileError(
                 f"{toml_file}: "
                 + "; ".join(f"{old} is now {RENAMED_FILE_KEYS[old]}" for old in renamed)
@@ -484,7 +555,8 @@ class SettingSpec:
 
     @property
     def required(self) -> bool:
-        return self.field.is_required()
+        """Required to start: the OpenRouter key has no default but a demo goes without it."""
+        return self.field.is_required() or self.path == ("openrouter_api_key",)
 
     @property
     def default(self) -> Any:

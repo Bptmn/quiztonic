@@ -8,6 +8,8 @@ can read the errors too; the key gate answers 401 before anything reads the body
 limit rejects oversized uploads before a route reads them.
 """
 
+import asyncio
+import contextlib
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -17,6 +19,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from quiztonic import __version__
 from quiztonic.api.auth import ApiKeyGateMiddleware
+from quiztonic.api.demo import load_demo_quizzes, nightly_resets, open_demo_store, reset_demo
 from quiztonic.api.docs import router as docs_router
 from quiztonic.api.limits import (
     QUIZ_PATH_PREFIX,
@@ -68,16 +71,33 @@ def create_app(
     ``QuizService``). Passing ``service`` (and optionally ``catalog``) skips it entirely: no
     client is built and no network call is made, which is how the tests inject scripted models.
     The quiz memory is then the ``store`` passed, none by default: tests give a temporary one.
+    A demo instance (``settings.demo``, ``api/demo.py``) builds no wiring, whatever is passed: it
+    opens its own memory and loads the demo quizzes into it.
     """
     settings = settings or Settings()
     configure_logging(log_format=settings.log_format)
-    if not settings.api_key_hashes and settings.app_password is None:
+    if not settings.demo and not settings.api_key_hashes and settings.app_password is None:
         # Fail-closed but silent otherwise: every quiz request would get a 401.
         structlog.get_logger("quiztonic.api").warning(
             "no_client_keys",
             hint="set QUIZTONIC_API_KEY_HASHES (uv run quiztonic hash-key) "
             "or QUIZTONIC_APP_PASSWORD",
         )
+
+    @asynccontextmanager
+    async def demo_lifespan(app: FastAPI) -> AsyncIterator[None]:
+        """A demo calls no model: no wiring, only its memory, reset now and every night."""
+        quizzes = load_demo_quizzes()
+        store = open_demo_store(settings)
+        await reset_demo(store, quizzes)
+        app.state.store = store
+        resets = asyncio.create_task(nightly_resets(store, quizzes))
+        try:
+            yield
+        finally:
+            resets.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await resets
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -87,10 +107,13 @@ def create_app(
             app.state.store = open_store(settings)
             yield
 
+    chosen_lifespan = None if service is not None else lifespan
+    if settings.demo:
+        chosen_lifespan = demo_lifespan
     app = FastAPI(
         title="QuizTonic",
         version=__version__,
-        lifespan=None if service is not None else lifespan,
+        lifespan=chosen_lifespan,
         docs_url=None,  # served by api/docs.py with pinned script versions
         redoc_url=None,
     )

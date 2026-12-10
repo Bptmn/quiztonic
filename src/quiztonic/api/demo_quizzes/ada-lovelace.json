@@ -1,0 +1,502 @@
+{
+ "title": "Ada Lovelace",
+ "source_kind": "url",
+ "source": {
+  "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+  "site": "en.wikipedia.org",
+  "revision": 1390532363,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "en",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Why is Lovelace's Bernoulli-number method, rather than Babbage's earlier algorithms, often called the first published computer program?",
+     "options": [
+      "Babbage never wrote down any method for Bernoulli numbers, so her notes were the only record of the calculation",
+      "Her method was the first to run on a built machine, unlike Babbage's earlier algorithms, which only existed on paper",
+      "Her notes were written before Babbage's earlier algorithms, so her method came first in time and was printed first",
+      "Babbage's earlier algorithms were never made public, while her notes printed a method for calculating Bernoulli numbers"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Lovelace's notes to Menabrea's article describe a method for Bernoulli numbers that is often called the first published program. Babbage did write several algorithms before her notes, but they were unpublished, so the published method is the one credited as first.",
+     "citations": [
+      {
+       "passage_id": "p-0003",
+       "page": null,
+       "char_start": 2672,
+       "char_end": 2808,
+       "quote": "These described a method of using the machine to calculate Bernoulli numbers which is often called the first published computer program.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0027",
+       "page": null,
+       "char_start": 21214,
+       "char_end": 21449,
+       "quote": "While acknowledging that Babbage wrote several unpublished algorithms for the Analytical Engine prior to Lovelace's notes, Wolfram argues that \"there's nothing as sophisticated—or as clean—as Ada's computation of the Bernoulli numbers.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "A girl left paralysed by measles is kept lying in bed day after day for almost a year. What effect is this long confinement most likely to have on her disability?",
+     "options": [
+      "It may have brought on the measles that paralysed her",
+      "It may have caused the headaches that blurred her eyesight",
+      "It may have prolonged the time she remained disabled",
+      "It may have helped her walk without any support by 1831"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The passage says that the nearly year-long continuous bed rest may have extended the period of disability. The other options either invert the order of events or attach effects to causes the passage does not link to the rest.",
+     "citations": [
+      {
+       "passage_id": "p-0008",
+       "page": null,
+       "char_start": 5909,
+       "char_end": 6028,
+       "quote": "She was subjected to continuous bed rest for nearly a year, something which may have extended her period of disability.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0008",
+       "page": null,
+       "char_start": 5852,
+       "char_end": 5908,
+       "quote": "In June 1829, she was paralyzed after a bout of measles.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Which description best fits Ashley Combe, the place where Ada and William King spent their honeymoon?",
+     "options": [
+      "A former hunting lodge that the groom improved before the wedding trip and later used as a summer home",
+      "A Scottish estate on a loch that the bride's mother had built as a family seat for the couple",
+      "A Tudorbethan mansion designed by a Parliament architect that the couple rebuilt soon after their marriage",
+      "A London townhouse that the couple bought after their first child was born and used as a winter home"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Ashley Combe was built as a hunting lodge in 1799, and William King improved it before the honeymoon. It later became the family's summer retreat, which is why the first option matches it. The other options describe other homes the family had or invented arrangements that the passage does not attribute to Ashley Combe.",
+     "citations": [
+      {
+       "passage_id": "p-0012",
+       "page": null,
+       "char_start": 8902,
+       "char_end": 9162,
+       "quote": "They spent their honeymoon at Ashley Combe near Porlock Weir, Somerset, which had been built as a hunting lodge in 1799 and was improved by King in preparation for their honeymoon. It later became their summer retreat and was further improved during this time.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Which explanation accounts for both why Ada was taught mathematics from an early age and why she later wanted to build a mathematical model of how the brain produces thoughts?",
+     "options": [
+      "Her husband's fixation on the debts she ran up, which pushed her into early mathematics and later into modelling the brain",
+      "Her own losses on the horses, which pushed her into early mathematics and later into modelling the brain",
+      "Her mother's wish to keep her away from Byron's friends, which pushed her into early mathematics and later into studying Byron's letters",
+      "Her mother's fixation on the madness she blamed on Byron, which pushed her into early mathematics and later into modelling the brain"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Ada's mother's obsession with rooting out the insanity she attributed to Byron was one reason Ada was taught mathematics early. Ada's interest in modelling the brain partly came from the same long-running preoccupation about her potential madness, inherited from her mother, which links the two.",
+     "citations": [
+      {
+       "passage_id": "p-0016",
+       "page": null,
+       "char_start": 11844,
+       "char_end": 12004,
+       "quote": "Her mother's obsession with rooting out any of the insanity of which she accused Byron was one of the reasons that Ada was taught mathematics from an early age.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0019",
+       "page": null,
+       "char_start": 14646,
+       "char_end": 14778,
+       "quote": "In part, her interest in the brain came from a long-running preoccupation, inherited from her mother, about her \"potential\" madness.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0019",
+       "page": null,
+       "char_start": 14412,
+       "char_end": 14573,
+       "quote": "In 1844, she commented to a friend Woronzow Greig about her desire to create a mathematical model for how the brain gives rise to thoughts and nerves to feelings",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Which sequence correctly traces how Babbage's 1840 lecture in Turin on his Analytical Engine reached English-speaking readers?",
+     "options": [
+      "Lovelace gave the lecture in Turin, Menabrea recorded it in English, and it was printed in Geneva in 1842",
+      "Lovelace turned Menabrea's French version into English, adding her own commentary, and it appeared in 1843",
+      "Babbage wrote a French summary of the lecture, which Wheatstone then printed in London in 1843",
+      "Menabrea translated Lovelace's English notes into French, and Wheatstone published them in Turin in 1840"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Menabrea transcribed Babbage's Turin lecture into French, and that transcript was published in 1842. Wheatstone then commissioned Lovelace to translate it, and her translation with notes appeared in 1843. The correct option gives this chain in order; the others swap who lectured, who translated, or the language and place of publication.",
+     "citations": [
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16067,
+       "char_end": 16298,
+       "quote": "Luigi Menabrea, a young Italian engineer and the future Prime Minister of Italy, transcribed Babbage's lecture into French, and this transcript was subsequently published in the *Bibliothèque universelle de Genève* in October 1842.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16299,
+       "char_end": 16400,
+       "quote": "Babbage's friend Charles Wheatstone commissioned Lovelace to translate Menabrea's paper into English.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 16578,
+       "char_end": 16712,
+       "quote": "The translation and notes were then published in the September 1843 edition of Taylor's *Scientific Memoirs* under her initials *AAL*.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "In what year were Ada Lovelace's notes on Babbage's Analytical Engine republished as an appendix to B. V. Bowden's book Faster than Thought: A Symposium on Digital Computing Machines?",
+     "options": [
+      "1953",
+      "1851",
+      "1990",
+      "1837"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Lovelace's notes on the Analytical Engine were republished in 1953, more than a century after her death, as an appendix to B. V. Bowden's Faster than Thought.",
+     "citations": [
+      {
+       "passage_id": "p-0024",
+       "page": null,
+       "char_start": 18793,
+       "char_end": 19006,
+       "quote": "In 1953, more than a century after her death, Ada Lovelace's notes on Babbage's Analytical Engine were republished as an appendix to B. V. Bowden's *Faster than Thought: A Symposium on Digital Computing Machines*.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "For the Analytical Engine to act on things other than numbers, what must hold for those things, according to Lovelace's analysis?",
+     "options": [
+      "They must be values that an earlier calculating machine could tabulate.",
+      "They must be numerical quantities that can be summed and ranked.",
+      "They must be patterns that punched cards can direct in weaving.",
+      "Their fundamental relations must be expressible by the abstract science of operations."
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Lovelace argues the engine could act on things besides number if their mutual fundamental relations can be expressed by the abstract science of operations and are adaptable to the engine's operating notation. The other options name numbers, the loom analogy, or an earlier machine, none of which is the condition she gives.",
+     "citations": [
+      {
+       "passage_id": "p-0028",
+       "page": null,
+       "char_start": 22172,
+       "char_end": 22412,
+       "quote": "were objects found whose mutual fundamental relations could be expressed by those of the abstract science of operations, and which should be also susceptible of adaptations to the action of the operating notation and mechanism of the engine",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "In which year was the Ada Lovelace Award inaugurated by the Association for Women in Computing?",
+     "options": [
+      "1980",
+      "1981",
+      "1843",
+      "1998"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage states that in 1981 the Association for Women in Computing inaugurated its Ada Lovelace Award. The other years belong to other events in the passage: the language's reference manual approval, Lovelace's 1843 paper, and the start of the BCS Lovelace Medal.",
+     "citations": [
+      {
+       "passage_id": "p-0034",
+       "page": null,
+       "char_start": 26731,
+       "char_end": 26814,
+       "quote": "In 1981, the Association for Women in Computing inaugurated its Ada Lovelace Award.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-09",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Why does the annual Ada Lovelace Day celebration include Wikipedia edit-a-thons?",
+     "options": [
+      "To compile a list of women who held university posts in mathematics",
+      "To raise money for restoring a council-owned house in Nottinghamshire linked to Lovelace",
+      "To reduce unintended gender bias on the online encyclopedia by improving coverage of women",
+      "To train volunteers to write computer programs for open source software projects"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "The edit-a-thons aim to improve how women are represented on Wikipedia, in articles and among editors, so as to reduce unintended gender bias there. The other options name goals the passages attach to other things, such as the Lovelace house, open source work, or university buildings, not to these events.",
+     "citations": [
+      {
+       "passage_id": "p-0035",
+       "page": null,
+       "char_start": 27817,
+       "char_end": 28007,
+       "quote": "Events have included Wikipedia edit-a-thons with the aim of improving the representation of women on Wikipedia in terms of articles and editors to reduce unintended gender bias on Wikipedia.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-10",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "How many copies of the 1843 first edition of Sketch of the Analytical Engine with Ada Lovelace's Notes have been located?",
+     "options": [
+      "Two copies",
+      "Four copies",
+      "Three copies",
+      "Six copies"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage states that six copies of the 1843 first edition with Lovelace's Notes have been located.",
+     "citations": [
+      {
+       "passage_id": "p-0052",
+       "page": null,
+       "char_start": 38709,
+       "char_end": 38829,
+       "quote": "Six copies of the 1843 first edition of *Sketch of the Analytical Engine* with Ada Lovelace's \"Notes\" have been located.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Ada_Lovelace",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 10,
+   "delivered": 10,
+   "by_type": {
+    "single": 10,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 5,
+    "hard": 2
+   },
+   "attempts": 11,
+   "regenerations": 1,
+   "replacements": 0,
+   "first_pass_rejections": 1,
+   "rejections": {
+    "difficulty_matches": 1,
+    "key_exact": 1
+   },
+   "blind_check": {
+    "checked": 1,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 0.9,
+   "cost": {
+    "total_usd": 0.021325143,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.0002520000000000001,
+      "input_tokens": 12600,
+      "output_tokens": 0,
+      "calls": 22,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.0150481,
+      "input_tokens": 61355,
+      "output_tokens": 16574,
+      "calls": 11,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.005725333,
+      "input_tokens": 22864,
+      "output_tokens": 13126,
+      "calls": 13,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00029971,
+      "input_tokens": 1448,
+      "output_tokens": 681,
+      "calls": 1,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.0150481
+   },
+   "latency_ms": 48543,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 1537430660,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-ada-lovelace",
+   "trace_id": "01a25cd4-a132-76c9-99a7-c440de410c2c"
+  }
+ }
+}

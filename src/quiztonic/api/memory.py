@@ -13,6 +13,7 @@ from fastapi import APIRouter, Path, Query, Response
 from fastapi.exceptions import RequestValidationError
 
 from quiztonic.api.auth import ApiKeyId
+from quiztonic.api.demo import NotInDemo
 from quiztonic.api.deps import StoreDep
 from quiztonic.api.schemas import problem_responses
 from quiztonic.domain.errors import QuizNotFound
@@ -40,6 +41,9 @@ _LIST_PROBLEMS = problem_responses(
     {**_UNAUTHORIZED, 404: f"Off: {_OFF}.", 422: "Invalid query parameters."}
 )
 _ONE_PROBLEMS = problem_responses({**_UNAUTHORIZED, 404: _MISSING})
+_DEMO = {403: "Refused on the public demo instance (demo_read_only)."}
+_DELETE_ALL_PROBLEMS = problem_responses({**_UNAUTHORIZED, **_DEMO, 404: f"Off: {_OFF}."})
+_DELETE_ONE_PROBLEMS = problem_responses({**_UNAUTHORIZED, **_DEMO, 404: _MISSING})
 _ATTEMPT_PROBLEMS = problem_responses(
     {
         **_UNAUTHORIZED,
@@ -67,8 +71,8 @@ async def list_quizzes(
     return await store.page(owner=api_key_id, limit=limit, cursor=cursor)
 
 
-@router.delete("", status_code=204, responses=_LIST_PROBLEMS)
-async def delete_all_quizzes(api_key_id: ApiKeyId, store: StoreDep) -> Response:
+@router.delete("", status_code=204, responses=_DELETE_ALL_PROBLEMS)
+async def delete_all_quizzes(_demo: NotInDemo, api_key_id: ApiKeyId, store: StoreDep) -> Response:
     """Delete every stored quiz this key can see, and their attempts."""
     await store.delete_all(owner=api_key_id)
     return Response(status_code=204)
@@ -83,8 +87,10 @@ async def get_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> St
     return stored
 
 
-@router.delete("/{quiz_id}", status_code=204, responses=_ONE_PROBLEMS)
-async def delete_quiz(api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep) -> Response:
+@router.delete("/{quiz_id}", status_code=204, responses=_DELETE_ONE_PROBLEMS)
+async def delete_quiz(
+    _demo: NotInDemo, api_key_id: ApiKeyId, quiz_id: QuizId, store: StoreDep
+) -> Response:
     """Delete a stored quiz and its attempts."""
     if not await store.delete(quiz_id, owner=api_key_id):
         raise _not_found()

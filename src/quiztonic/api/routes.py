@@ -17,6 +17,7 @@ from pydantic import ValidationError
 
 from quiztonic import __version__
 from quiztonic.api.auth import ApiKeyId
+from quiztonic.api.demo import NotInDemo
 from quiztonic.api.deps import CatalogDep, OptionalStoreDep, ServiceDep, SettingsDep
 from quiztonic.api.disconnect import until_disconnect
 from quiztonic.api.schemas import QuizFromTextRequest, UrlSourceIn, problem_responses
@@ -32,6 +33,7 @@ router = APIRouter()
 _CHUNK_BYTES = 1024 * 1024
 _COMMON_PROBLEMS = {
     401: "Missing or invalid API key.",
+    403: "Refused on the public demo instance (demo_read_only).",
     422: "Invalid request, unusable document or no valid question.",
     503: "Model provider unavailable or credit limit reached.",
 }
@@ -72,7 +74,9 @@ async def health() -> dict[str, str]:
     "/ready",
     responses=problem_responses({503: "Model catalog check failing."}),
 )
-async def ready(catalog: CatalogDep) -> dict[str, str]:
+async def ready(catalog: CatalogDep, settings: SettingsDep) -> dict[str, str]:
+    if settings.demo:  # calls no model, so it needs no catalog (C-72)
+        return {"status": "ready"}
     if catalog is None:
         raise UpstreamUnavailable("The model catalog has not been checked yet.")
     check = await catalog.current()
@@ -85,6 +89,7 @@ async def ready(catalog: CatalogDep) -> dict[str, str]:
 
 @router.post("/quizzes", responses=_TEXT_PROBLEMS)
 async def create_quiz(
+    _demo: NotInDemo,
     body: QuizFromTextRequest,
     request: Request,
     service: ServiceDep,
@@ -107,6 +112,7 @@ async def create_quiz(
 
 @router.post("/quizzes/from-file", responses=_FILE_PROBLEMS)
 async def create_quiz_from_file(
+    _demo: NotInDemo,
     request: Request,
     service: ServiceDep,
     settings: SettingsDep,

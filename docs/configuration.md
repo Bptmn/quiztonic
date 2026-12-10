@@ -60,16 +60,17 @@ A `.env` copied whole from the former `.env.example` sets some forty settings to
 - `pydantic-settings`, prefix `QUIZTONIC_`, nesting by `__`. The standard names of third-party tools are kept.
 - **Unknown names under a known group stop startup**: `QUIZTONIC_MODELS__GENERATON` stops it instead of leaving the default in place. Each settings group refuses unknown keys (`extra="forbid"`, the pydantic-settings mechanism for nested models), in the environment, `.env` and the settings file.
 - **A misspelled group name** in the environment or `.env` (`QUIZTONIC_MODLES__GENERATION`), like any unknown top-level name, matches no field and stays ignored, as pydantic-settings documents; the settings file refuses it.
-- **Former names stop startup with their new name:** `QUIZTONIC_DEMO_ENABLED` is now `QUIZTONIC_APP__ENABLED` and `QUIZTONIC_DEMO__REVIEW_DIR` is now `QUIZTONIC_APP__REVIEW_DIR` (`RENAMED_SETTINGS` in `config.py`, C-71); in the settings file, `demo_enabled` and `[demo]` are refused the same way. `quiztonic config migrate` renames them in `.env` (or removes or moves them, as any other line).
+- **Former names stop startup with their new name:** `QUIZTONIC_DEMO_ENABLED` is now `QUIZTONIC_APP__ENABLED` and `QUIZTONIC_DEMO__REVIEW_DIR` is now `QUIZTONIC_APP__REVIEW_DIR` (`RENAMED_SETTINGS` in `config.py`, C-71); in the settings file, `demo_enabled` and a `[demo]` table are refused the same way (`demo = true` is the [demo flag](#variables), C-72). `quiztonic config migrate` renames them in `.env` (or removes or moves them, as any other line).
 - Tests check that the table below lists every setting of `config.py`, and only those, with the code's defaults (`tests/unit/test_configuration_doc.py`), that every setting but the OpenRouter key has a default and that `.env.example` holds only secrets (`tests/unit/test_config_file.py`).
 
 ## Variables
 
 | Variable (in `quiztonic.toml`: lower case, in the group's table) | Default | Role |
 |---|---|---|
-| `OPENROUTER_API_KEY` | — (required) | OpenRouter key |
+| `OPENROUTER_API_KEY` | — (required) | OpenRouter key; a demo instance (`QUIZTONIC_DEMO=true`) must have none |
 | `QUIZTONIC_API_KEY_HASHES` | empty | Hashes of the client keys, comma-separated ([api.md](api.md#authentication)); empty, no key works |
 | `QUIZTONIC_APP_PASSWORD` | empty | Instance password: the web app opens a sign-in screen and keeps a 30-day session in a cookie ([api.md](api.md#browser-sessions), C-69); at least 15 characters, else startup stops. Empty, the web app asks for a client key |
+| `QUIZTONIC_DEMO` | `false` | The public demo instance ([deployment.md](deployment.md#a-demo-instance), C-72): open to anyone, read-only, its memory reset to the committed demo quizzes at startup and every night at 03:00 UTC. Only `true` or `false`, else startup stops; with `true`, startup also stops if any secret is set (`OPENROUTER_API_KEY`, `QUIZTONIC_API_KEY_HASHES`, `QUIZTONIC_APP_PASSWORD`, a LangSmith key), if the quiz memory or the web app is off, or if review mode is on |
 | `QUIZTONIC_MODELS__GENERATION`, `__VERIFICATION`, `__EMBEDDINGS`, `__JUDGE`, `__BLIND`, `__OCR` | see [models-and-costs.md](models-and-costs.md#routing-per-task) | Routing per task |
 | `QUIZTONIC_REASONING__GENERATION`, `__VERIFICATION`, `__JUDGE`, `__OCR` | empty | OpenRouter reasoning effort (`none` … `max`), validated against the catalog; empty, the model's own default applies. `low` clearly lowers question acceptance with the current models ([`evals/results/COST.md`](../evals/results/COST.md)): change it only after a measurement |
 | `QUIZTONIC_REASONING__BLIND` | `low` | Reasoning effort of the blind check, the one measured in [`evals/results/UNDETERMINED.md`](../evals/results/UNDETERMINED.md); empty, the model's own default |

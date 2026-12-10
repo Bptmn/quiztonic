@@ -10,6 +10,9 @@ interface Props {
   apiKey: string;
   /** Signed in with the instance password: the calls go with the session cookie. */
   signedIn: boolean;
+  /** The public demo: deleting is refused, so the buttons explain why instead. */
+  demo?: boolean;
+  onDemoBlocked?: () => void;
   onNew: () => void;
   onReview: (id: string) => void;
   onRetake: (id: string) => void;
@@ -28,7 +31,7 @@ function privacyText(days: number | null): string {
   return `Your quizzes are kept on this QuizTonic server ${kept}: the questions, the answers, the quotes from your document and your scores. The document itself is never kept.`;
 }
 
-export function Library({ apiKey, signedIn, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
+export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
   const [items, setItems] = useState<QuizSummary[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [retention, setRetention] = useState<number | null | undefined>(undefined);
@@ -84,6 +87,10 @@ export function Library({ apiKey, signedIn, onNew, onReview, onRetake, onDeleted
   }, [apiKey, authed]);
 
   async function remove(item: QuizSummary) {
+    if (demo) {
+      onDemoBlocked?.();
+      return;
+    }
     if (!window.confirm(`Delete "${item.title}" and its scores? This cannot be undone.`)) return;
     try {
       await deleteQuiz(apiKey, item.id);
@@ -95,6 +102,10 @@ export function Library({ apiKey, signedIn, onNew, onReview, onRetake, onDeleted
   }
 
   async function removeAll() {
+    if (demo) {
+      onDemoBlocked?.();
+      return;
+    }
     if (!window.confirm("Delete every quiz kept on this server, with their scores? This cannot be undone.")) return;
     try {
       await deleteAllQuizzes(apiKey);
@@ -124,7 +135,7 @@ export function Library({ apiKey, signedIn, onNew, onReview, onRetake, onDeleted
           </button>
         ) : null}
       </div>
-      {retention !== undefined ? <p className="note serif">{privacyText(retention)}</p> : null}
+      {retention !== undefined && !demo ? <p className="note serif">{privacyText(retention)}</p> : null}
       {shown ? <ProblemBox problem={shown} /> : null}
       {empty ? (
         <section className="sheet empty">

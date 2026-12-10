@@ -60,9 +60,10 @@ The detailed history is in [history.md](history.md), the bench's in its `CHANGEL
   - a shorter configuration (C-68): `.env` holds the secrets only, and `./start.sh` writes just the OpenRouter key there; every other setting keeps its default in the code, or is changed in an optional `quiztonic.toml`; `./start.sh` offers to tidy an older `.env` that repeated every default ([configuration.md](configuration.md#secrets-and-settings)).
   - a password for the web app on a server of one's own (C-69): with `QUIZTONIC_APP_PASSWORD` set, the web app opens on a sign-in screen and the browser stays signed in for 30 days, in a cookie the page cannot read; keys still work for integrators ([api.md](api.md#browser-sessions)).
   - the interface is "the app", at `/app` (C-71): `make start` opens it, the former `/demo` addresses answer 404 and the former `QUIZTONIC_DEMO*` settings are renamed `QUIZTONIC_APP__*` (`quiztonic config migrate` fixes an older `.env`); "demo" now means the planned public, read-only instance.
+  - a public demo instance (C-72): the same image with `QUIZTONIC_DEMO=true`, open to anyone and read-only, holding ten real quizzes made by QuizTonic from Wikipedia articles, reset every night; it holds no secret and generates nothing ([deployment.md](deployment.md#a-demo-instance)).
 - **Not yet:**
   - flashcards (F-29);
-  - a public instance (question Q-1): set aside for now, decided on 2026-12-07; testers run QuizTonic on their own machine with their own key. If one opens some day, it will need rate limiting, a quota per key and an egress firewall ([operations](operations.md#deploying-a-shared-instance-not-decided-yet));
+  - a shared instance that generates quizzes for several people (question Q-1): set aside for now, decided on 2026-12-07; testers run QuizTonic on their own machine with their own key. If one opens some day, it will need rate limiting, a quota per key and an egress firewall ([operations](operations.md#deploying-a-shared-instance-not-decided-yet));
   - asynchronous processing (Q-14, after v1).
 
 ## Default configuration

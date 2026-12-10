@@ -65,6 +65,9 @@ _MIGRATIONS: tuple[str, ...] = (
     """,
 )
 SCHEMA_VERSION = len(_MIGRATIONS)
+# The mark of a demo instance's memory (C-72), in the file header's ``application_id`` ("QTD0"),
+# so it needs no schema change and is written before any demo quiz.
+DEMO_APPLICATION_ID = 0x51544430
 _ANSWERS = TypeAdapter(list[ScoredAnswer])
 
 _SUMMARY_COLUMNS = """
@@ -122,24 +125,21 @@ class QuizStore:
         shared: bool = False,
         retention_days: int = 90,
         max_quizzes: int = 500,
+        max_attempts: int | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.path = path
         self.shared = shared
         self.retention_days = retention_days
         self.max_quizzes = max_quizzes
+        self.max_attempts = max_attempts
         self._clock = clock
 
     # ── Lifecycle ───────────────────────────────────────────────────────────────────────────
 
     def open(self) -> None:
         """Create the folder and the file when missing, migrate the schema, purge."""
-        if not self.path.parent.exists():
-            self.path.parent.mkdir(mode=0o700, parents=True)
-        if not self.path.exists():
-            # Created owner-only before SQLite opens it, so it is never readable by others; the
-            # -wal and -shm files take the main file's mode.
-            os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+        self._create_file()
         with self._connect() as conn:
             version = conn.execute("PRAGMA user_version").fetchone()[0]
             if version > SCHEMA_VERSION:
@@ -154,6 +154,34 @@ class QuizStore:
                 )
         purged = self._purge_sync()
         _log.info("quiz_memory_opened", schema=SCHEMA_VERSION, purged=purged, shared=self.shared)
+
+    def _create_file(self) -> None:
+        if not self.path.parent.exists():
+            self.path.parent.mkdir(mode=0o700, parents=True)
+        if not self.path.exists():
+            # Created owner-only before SQLite opens it, so it is never readable by others; the
+            # -wal and -shm files take the main file's mode.
+            os.close(os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+
+    def demo_state(self) -> tuple[bool, bool]:
+        """Whether the file carries the demo mark, and whether it holds any quiz; read without
+        creating, migrating or purging anything, so a real memory is left untouched."""
+        if not self.path.exists():
+            return False, False
+        conn = sqlite3.connect(f"{self.path.as_uri()}?mode=ro", uri=True, timeout=5.0)
+        with contextlib.closing(conn):
+            marked = conn.execute("PRAGMA application_id").fetchone()[0] == DEMO_APPLICATION_ID
+            tables = conn.execute(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'quizzes'"
+            ).fetchone()[0]
+            quizzes = tables and conn.execute("SELECT COUNT(*) FROM quizzes").fetchone()[0]
+        return marked, bool(quizzes)
+
+    def mark_demo(self) -> None:
+        """Write the demo mark into the file header (it creates the file when missing)."""
+        self._create_file()
+        with self._connect() as conn:
+            conn.execute(f"PRAGMA application_id = {DEMO_APPLICATION_ID}")
 
     @contextlib.contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -359,4 +387,10 @@ class QuizStore:
                     _ANSWERS.dump_json(answers).decode(),
                 ),
             )
+            if self.max_attempts is not None:
+                conn.execute(
+                    "DELETE FROM attempts WHERE id IN (SELECT id FROM attempts WHERE quiz_id = ? "
+                    "ORDER BY id DESC LIMIT -1 OFFSET ?)",
+                    (quiz_id, self.max_attempts),
+                )
         return recorded
