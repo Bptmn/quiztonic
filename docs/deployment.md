@@ -167,7 +167,7 @@ curl http://127.0.0.1:8000/v1/health   # {"status":"ok",…} as soon as the proc
 curl http://127.0.0.1:8000/v1/ready    # {"status":"ready"} once OpenRouter confirms the models
 ```
 
-`compose.yaml` opens port 8000 **on the server itself only** (`127.0.0.1`), runs the container with a read-only file system, no Linux capability and no way to gain privileges. Do not change the port to `0.0.0.0`: the proxy is the only way in. If `/v1/ready` answers 503, the reason is in the logs (`docker compose logs api`, event `catalog_check_failed`; [operations.md](operations.md#v1health-and-v1ready)). Startup stops, with the reason in the logs, if the OpenRouter key is missing or the password is shorter than 15 characters.
+`compose.yaml` opens port 8000 **on the server itself only** (`127.0.0.1`; another port with `HOST_PORT=8002` in `.env`, for a second instance on the same server), runs the container with a read-only file system, no Linux capability and no way to gain privileges. Do not change the port to `0.0.0.0`: the proxy is the only way in. If `/v1/ready` answers 503, the reason is in the logs (`docker compose logs api`, event `catalog_check_failed`; [operations.md](operations.md#v1health-and-v1ready)). Startup stops, with the reason in the logs, if the OpenRouter key is missing or the password is shorter than 15 characters.
 
 ### 7. HTTPS through the reverse proxy
 
@@ -270,7 +270,7 @@ A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase 
 The demo follows `main` like the private instance: a second application from the same repository, with its own volume and domain, and no secret.
 
 1. **Create a second Compose service** in the same project, from the same GitHub repository, branch `main`, **Compose Path** `./compose.yaml`, with "Autodeploy" on.
-2. **Environment** tab: one line, `QUIZTONIC_DEMO=true`, and nothing else. Leave out the OpenRouter key and the password.
+2. **Environment** tab: two lines, `QUIZTONIC_DEMO=true` and `HOST_PORT=8002`, and nothing else. Leave out the OpenRouter key and the password. `HOST_PORT` moves the port `compose.yaml` opens on the server itself, since the private instance already holds 8000 ("Bind for 127.0.0.1:8000 failed: port is already allocated"); any free port works. Traefik does not use it: it reaches the container on its own port 8000, so the Domains tab still says `8000`.
 3. **Domains** tab: `demo.quiztonic.bvelabs.dev` (an `A` record to the server first), service `api`, port `8000`, path `/`, HTTPS on with Let's Encrypt.
 4. **Deploy**, then check: `https://<demo host>/v1/ready` answers `{"status":"ready"}`, `/app` opens on the ten quizzes with the banner, and making a quiz shows the dialog.
 
