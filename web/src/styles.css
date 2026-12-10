@@ -429,7 +429,7 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
   .top-note { order: 3; flex-basis: 100%; font-size: 14px; }
   .top-nav { gap: 2px; padding: 3px; border-radius: 14px; }
   .top-nav a { font-size: 14px; padding: 6px 9px; min-height: 36px; }
-  .top-settings-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .top-icon-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .setup { gap: 28px; }
   .tabs { padding-left: 6px; gap: 4px; }
   .tab { padding: 8px 12px; }
@@ -479,7 +479,7 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
 .theme-device .theme-preview span { display: none; }
 .settings-section-head { display: grid; gap: 4px; }
 .settings-reset { justify-self: start; }
-.top-settings { gap: 6px; }
+.top-icon { gap: 6px; }
 
 /* Sign-in screen (instance password) */
 .login { display: grid; gap: 14px; max-width: 460px; padding-top: 24px; justify-items: start; }
@@ -496,3 +496,20 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
 .demo-dialog p { margin: 0; }
 .demo-dialog-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .demo-dialog-actions .btn { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Help */
+.help { display: grid; gap: 22px; }
+.help-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.help-side { display: grid; gap: 20px; }
+.help-faq, .help-keys, .help-report { padding: 22px 24px; display: grid; gap: 12px; }
+.help h2 { margin: 0; }
+.help-faq details { border-top: 2px solid var(--line-soft); padding: 12px 0 2px; }
+.help-faq summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.help-faq details p { margin: 8px 0 6px; }
+.help-keys dl { margin: 0; display: grid; gap: 10px; }
+.help-keys dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: center; }
+.help-keys dt { display: flex; gap: 4px; align-items: center; }
+.help-keys dd { margin: 0; }
+kbd { display: inline-block; min-width: 28px; padding: 2px 7px; border-radius: 8px; border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow); background: var(--paper); font: inherit; font-weight: 800; font-size: 14px; text-align: center; }
+.help-report .btn { justify-self: start; }
+@media (max-width: 760px) { .help-grid { grid-template-columns: 1fr; } }

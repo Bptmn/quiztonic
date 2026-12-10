@@ -38,6 +38,7 @@ PAGE_PATHS = (
     "/app/quizzes",
     "/app/quizzes/{quiz_id}",
     "/app/settings",
+    "/app/help",
 )
 # Scripts, styles, fonts and calls from this origin only; the icon is a data: URL and the quiz
 # download a blob: URL. No inline script or style element (style attributes come from React).

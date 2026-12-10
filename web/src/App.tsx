@@ -15,6 +15,7 @@ import { Library } from "./views/Library";
 import { Login } from "./views/Login";
 import { Quiz } from "./views/Quiz";
 import { Results, type ReviewPanelProps } from "./views/Results";
+import { Help } from "./views/Help";
 import { Settings } from "./views/Settings";
 import { Setup, type KeyState } from "./views/Setup";
 import { Waiting } from "./views/Waiting";
@@ -176,7 +177,7 @@ export function App() {
   const go = useCallback(
     (target: Route) => {
       if (pending) return;
-      if (unsavedReview && (target.name === "setup" || target.name === "library" || target.name === "settings") && !window.confirm(UNSAVED)) return;
+      if (unsavedReview && (target.name === "setup" || target.name === "library" || target.name === "settings" || target.name === "help") && !window.confirm(UNSAVED)) return;
       if (target.name === "library") setLibraryProblem(null);
       navigate(target);
     },
@@ -413,6 +414,9 @@ export function App() {
         />
       );
       break;
+    case "help":
+      view = <Help demo={auth.demo} memory={memory} />;
+      break;
     case "settings":
       view = <Settings demo={auth.demo} onDefaults={(defaults) => setSetup((s) => ({ ...s, ...defaults }))} />;
       break;
@@ -476,7 +480,7 @@ export function App() {
   const signedOut = !auth.checked || (auth.passwordLogin && !authed);
 
   const inQuiz = route.name === "play" || route.name === "results" || route.name === "stored";
-  const section = route.name === "library" || route.name === "stored" ? "library" : route.name === "settings" ? "settings" : "setup";
+  const section = route.name === "library" || route.name === "stored" ? "library" : route.name === "settings" || route.name === "help" ? route.name : "setup";
 
   return (
     <>
@@ -512,8 +516,21 @@ export function App() {
               </a>
             ) : null}
             <a
+              href={href({ name: "help" })}
+              className="top-icon"
+              aria-current={section === "help" ? "page" : undefined}
+              aria-disabled={pending ? true : undefined}
+              onClick={(event) => follow(event, { name: "help" })}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01" />
+              </svg>
+              <span className="top-icon-text">Help</span>
+            </a>
+            <a
               href={href({ name: "settings" })}
-              className="top-settings"
+              className="top-icon"
               aria-current={section === "settings" ? "page" : undefined}
               aria-disabled={pending ? true : undefined}
               onClick={(event) => follow(event, { name: "settings" })}
@@ -522,7 +539,7 @@ export function App() {
                 <circle cx="12" cy="12" r="3" />
                 <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
               </svg>
-              <span className="top-settings-text">Settings</span>
+              <span className="top-icon-text">Settings</span>
             </a>
             {auth.signedIn ? (
               <button type="button" className="top-signout" disabled={pending !== null} onClick={() => void logout()}>
