@@ -256,6 +256,29 @@ describe("my quizzes", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("1 out of 2");
   });
 
+  it("loads every page, shows the numbers and filters the list", async () => {
+    const user = userEvent.setup();
+    const calls = mockFetch((call) =>
+      call.url.includes("cursor=")
+        ? { body: { items: [summary("q3", "Apollo 11")], next_cursor: null, retention_days: null } }
+        : { body: { items: [summary("q1", "Plants and planets", 1), summary("q2", "Volcanoes", 0, "fr")], next_cursor: "page2", retention_days: null } },
+    );
+    openWithKey("/app/quizzes");
+    expect(await screen.findByText("Apollo 11")).toBeTruthy();
+    expect(calls.filter((c) => c.url.startsWith("/v1/quizzes?"))).toHaveLength(2);
+    const numbers = within(screen.getByRole("region", { name: "Your numbers" }));
+    expect(numbers.getByText("quizzes made").previousSibling?.textContent).toBe("3");
+    expect(numbers.getByText("best score, on average").previousSibling?.textContent).toBe("100 %");
+    expect(numbers.getByText("spent on AI models")).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Not taken" }));
+    expect(screen.queryByText("Plants and planets")).toBeNull();
+    expect(screen.getByText("2 quizzes of 3.", { exact: false })).toBeTruthy();
+    await user.type(screen.getByRole("searchbox", { name: "Search a title" }), "zzz");
+    expect(screen.getByText("No quiz matches.", { exact: false })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Show them all" }));
+    expect(screen.getByText("Plants and planets")).toBeTruthy();
+  });
+
   it("reopens a kept quiz from its address", async () => {
     mockFetch((call) => (call.url === "/v1/quizzes/q1" ? { body: storedQuiz("q1") } : { status: 404 }));
     openWithKey("/app/quizzes/q1");
