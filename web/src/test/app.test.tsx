@@ -279,6 +279,36 @@ describe("settings", () => {
   });
 });
 
+describe("new quiz defaults", () => {
+  it("set in Settings, open the New quiz page and go in the request", async () => {
+    const user = userEvent.setup();
+    const calls = mockFetch((call) => (call.url === "/v1/quizzes" ? { body: quizResponse() } : { body: { items: [], next_cursor: null, retention_days: null } }));
+    openWithKey("/app/settings");
+    const defaults = within(screen.getByRole("region", { name: "New quiz, ready as you like it" }));
+    await user.click(defaults.getByRole("radio", { name: "5" }));
+    await user.click(defaults.getByRole("radio", { name: "Easy" }));
+    await user.click(defaults.getByRole("radio", { name: "Français" }));
+    expect(JSON.parse(localStorage.getItem("quiztonic.quizDefaults")!)).toMatchObject({ count: "5", difficulty: "easy", language: "fr" });
+    await user.click(screen.getByRole("link", { name: "New quiz" }));
+    expect((screen.getByRole("radio", { name: "5" }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole("radio", { name: "Easy" }) as HTMLInputElement).checked).toBe(true);
+    await makeQuizFromText(user);
+    const sent = JSON.parse(String(generateAndPlay(calls)[0]!.body));
+    expect(sent.options).toMatchObject({ count: 5, difficulty: { easy: 1 }, language: "fr" });
+  });
+
+  it("go back to the usual choices", async () => {
+    const user = userEvent.setup();
+    mockFetch(() => ({ body: { items: [], next_cursor: null, retention_days: null } }));
+    localStorage.setItem("quiztonic.quizDefaults", JSON.stringify({ count: "20" }));
+    openWithKey("/app/settings");
+    expect((screen.getByRole("radio", { name: "20" }) as HTMLInputElement).checked).toBe(true);
+    await user.click(screen.getByRole("button", { name: "Back to the usual choices" }));
+    expect((screen.getByRole("radio", { name: "10" }) as HTMLInputElement).checked).toBe(true);
+    expect(localStorage.getItem("quiztonic.quizDefaults")).toBeNull();
+  });
+});
+
 describe("the public demo", () => {
   function demoServer() {
     return mockFetch((call) => {
@@ -298,6 +328,13 @@ describe("the public demo", () => {
     expect(screen.getByRole("link", { name: "Install it yourself" })).toBeTruthy();
     expect(screen.queryByText(/kept on this QuizTonic server/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
+  });
+
+  it("offers the theme in Settings, but no New quiz choices", async () => {
+    demoServer();
+    openAt("/app/settings");
+    expect(await screen.findByRole("radio", { name: "Dark" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "New quiz, ready as you like it" })).toBeNull();
   });
 
   it("explains instead of deleting or generating, and calls nothing", async () => {

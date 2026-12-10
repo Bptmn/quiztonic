@@ -5,6 +5,7 @@ import { DemoBanner, DemoDialog, type DemoAction } from "./components/Demo";
 import type { ProblemInfo } from "./components/ProblemBox";
 import { ProblemBox } from "./components/ProblemBox";
 import { dateText } from "./lib/format";
+import { readDefaults } from "./lib/defaults";
 import { readInitialKey, rememberKey } from "./lib/key";
 import { clearDraft, loadDraft, newReview, reviewModeOn, saveDraft, sha256Hex, submission, type QuestionReview } from "./lib/review";
 import { href, navigate, useRoute, type Route } from "./lib/router";
@@ -69,7 +70,7 @@ export function App() {
   // With a key (start.sh's, or one remembered) there is nothing to ask the server.
   const [auth, setAuth] = useState<Auth>(() => ({ checked: Boolean(keyState.key), passwordLogin: false, signedIn: false, demo: false }));
   const [demoAction, setDemoAction] = useState<DemoAction | null>(null);
-  const [setup, setSetup] = useState<SetupState>(INITIAL_SETUP);
+  const [setup, setSetup] = useState<SetupState>(() => ({ ...INITIAL_SETUP, ...readDefaults() }));
   const [problem, setProblem] = useState<ProblemInfo | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
   const [session, setSession] = useState<Session | null>(() => {
@@ -413,7 +414,7 @@ export function App() {
       );
       break;
     case "settings":
-      view = <Settings />;
+      view = <Settings demo={auth.demo} onDefaults={(defaults) => setSetup((s) => ({ ...s, ...defaults }))} />;
       break;
     case "stored":
       if (!authed || (stored?.id === route.id && stored.problem)) {

@@ -1810,7 +1810,7 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 
 *Decided 2026-12-10 with the maintainer.*
 
-The web app's Settings page (`/app/settings`) holds choices that belong to one person in one browser, starting with the colour theme: light, dark, or the device's own, the default ([api.md](api.md#web-app)).
+The web app's Settings page (`/app/settings`) holds choices that belong to one person in one browser, the colour theme (light, dark, or the device's own, the default) and the choices a new quiz opens with ([api.md](api.md#web-app)).
 
 - **Kept in `localStorage` only:** never sent to the server, so the API, the quiz memory (one per instance, C-66) and the public demo (C-72) stay unaware of them, and a shared instance needs no account to remember them. A browser that refuses storage still applies the choice until the page closes, and says so.
 - **The device's theme needs no script:** the stylesheet follows `prefers-color-scheme` unless `data-theme` on `<html>` says otherwise; `lib/theme.ts` sets that attribute from the stored choice before the first render (no inline script, for the CSP).

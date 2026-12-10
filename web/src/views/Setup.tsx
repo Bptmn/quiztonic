@@ -1,5 +1,6 @@
-import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { ProblemBox, type ProblemInfo } from "../components/ProblemBox";
+import { QuizOptions } from "../components/QuizOptions";
 import { sizeText } from "../lib/format";
 import { ACCEPT, type Mode, type SetupState } from "../lib/setup";
 
@@ -31,39 +32,9 @@ const MODES: { value: Mode; name: string; hint: string }[] = [
   { value: "url", name: "A web page", hint: "Article, Wikipedia…" },
 ];
 
-function Chips<T extends string>({
-  name,
-  value,
-  choices,
-  onChange,
-  marker = false,
-  children,
-}: {
-  name: string;
-  value: T;
-  choices: [T, string][];
-  onChange: (value: T) => void;
-  marker?: boolean;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={marker ? "chips marker" : "chips"}>
-      {choices.map(([choice, text]) => (
-        <label key={choice} className="chip">
-          <input type="radio" name={name} value={choice} checked={value === choice} onChange={() => onChange(choice)} />
-          {text}
-        </label>
-      ))}
-      {children}
-    </div>
-  );
-}
-
 export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpen, onKeyOpen, problem, reviewMode, busy, onSubmit }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
-  const countOther = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const ids = useId();
   const file = state.file;
   const dot = file ? file.name.lastIndexOf(".") : -1;
 
@@ -201,84 +172,7 @@ export function Setup({ state, onChange, keyState, signedIn, onKeyChange, keyOpe
 
       <section className="step">
         <h2>2 · Shape the quiz</h2>
-        <div className="options-grid">
-          <fieldset>
-            <legend>How many questions?</legend>
-            <Chips
-              name="count"
-              value={state.count}
-              choices={[
-                ["5", "5"],
-                ["10", "10"],
-                ["15", "15"],
-                ["20", "20"],
-                ["other", "Other"],
-              ]}
-              onChange={(count) => {
-                onChange({ count });
-                if (count === "other") requestAnimationFrame(() => countOther.current?.focus());
-              }}
-            >
-              {state.count === "other" ? (
-                <>
-                  <label htmlFor={`${ids}-count`} className="sr-only">
-                    Number of questions, from 1 to 20
-                  </label>
-                  <input
-                    ref={countOther}
-                    id={`${ids}-count`}
-                    className="count-other"
-                    type="number"
-                    min={1}
-                    max={20}
-                    value={state.countOther}
-                    onChange={(event) => onChange({ countOther: event.target.value })}
-                  />
-                </>
-              ) : null}
-            </Chips>
-          </fieldset>
-          <fieldset>
-            <legend>How hard?</legend>
-            <Chips
-              name="difficulty"
-              marker
-              value={state.difficulty}
-              choices={[
-                ["mixed", "A mix"],
-                ["easy", "Easy"],
-                ["medium", "Medium"],
-                ["hard", "Hard"],
-              ]}
-              onChange={(difficulty) => onChange({ difficulty })}
-            />
-          </fieldset>
-          <fieldset>
-            <legend>Questions with several right answers</legend>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={state.multiple && state.difficulty !== "easy"}
-                disabled={state.difficulty === "easy"}
-                onChange={(event) => onChange({ multiple: event.target.checked })}
-              />
-              {state.difficulty === "easy" ? "None in easy questions" : "Include some (mostly in hard questions, never in easy ones)"}
-            </label>
-          </fieldset>
-          <fieldset>
-            <legend>Language</legend>
-            <Chips
-              name="language"
-              value={state.language}
-              choices={[
-                ["auto", "Like the document"],
-                ["fr", "Français"],
-                ["en", "English"],
-              ]}
-              onChange={(language) => onChange({ language })}
-            />
-          </fieldset>
-        </div>
+        <QuizOptions state={state} onChange={onChange} />
       </section>
 
       {keyState.fromSession || signedIn ? null : (

@@ -453,6 +453,8 @@ kbd { font: 600 12px/1 var(--sans); padding: 3px 6px; border-radius: 6px; border
 .theme-dark .theme-preview span { background: #1a2742; border-color: #eef3fa; box-shadow: 3px 3px 0 #000814; }
 .theme-device .theme-preview { background: linear-gradient(90deg, #edf4ee 50%, #101a2e 50%); }
 .theme-device .theme-preview span { display: none; }
+.settings-section-head { display: grid; gap: 4px; }
+.settings-reset { justify-self: start; }
 .top-settings { gap: 6px; }
 
 /* Sign-in screen (instance password) */
