@@ -61,13 +61,13 @@ export function quizResponse(id: string | null = "q1"): QuizResponse {
   };
 }
 
-export function summary(id: string, title: string, attempts = 0): QuizSummary {
+export function summary(id: string, title: string, attempts = 0, language: QuizSummary["language"] = "en"): QuizSummary {
   return {
     id,
     created_at: "2026-12-09T10:00:00Z",
     title,
     source_kind: "markdown",
-    language: "en",
+    language,
     question_count: 2,
     cost_usd: 0.01,
     attempt_count: attempts,
