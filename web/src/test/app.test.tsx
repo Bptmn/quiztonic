@@ -348,15 +348,15 @@ describe("review mode", () => {
     expect(screen.getByText("Review mode")).toBeTruthy();
     await makeQuizFromText(user);
     // The level stays hidden until checked.
-    expect(screen.queryByText("Warm-up")).toBeNull();
+    expect(screen.queryByText("Easy")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Check" }));
-    expect(screen.getByText("Warm-up")).toBeTruthy();
+    expect(screen.getByText("Easy")).toBeTruthy();
     expect(screen.getByText("See the quotes").closest("details")!.open).toBe(true);
 
     const verdict = screen.getByRole("group", { name: "Your verdict on option B" });
     await user.click(within(verdict).getByRole("button", { name: "true" }));
     expect(screen.getByText("changed")).toBeTruthy();
-    await user.click(within(screen.getByRole("group", { name: "Felt difficulty" })).getByRole("button", { name: /solid/ }));
+    await user.click(within(screen.getByRole("group", { name: "Felt difficulty" })).getByRole("button", { name: /medium/ }));
     const draft = JSON.parse(localStorage.getItem("quiztonic.reviewDraft")!);
     expect(draft.review.questions["s-01"].verdicts).toEqual(["correct", "correct", "incorrect", "incorrect"]);
 

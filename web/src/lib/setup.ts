@@ -33,6 +33,12 @@ export const ACCEPT =
   "application/pdf,.pdf,.docx,.pptx,.odt,.odp,.epub,application/epub+zip,.srt,.vtt,text/vtt," +
   "image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp,text/markdown,.md,.markdown,text/plain,.txt";
 
+/**
+ * Share of multiple-answer questions per preset (C-73). The server gives them to hard questions
+ * first, then medium, never easy: a mix of ten asks three, which land on one hard and two medium.
+ */
+const MULTIPLE_SHARE: Record<SetupState["difficulty"], number> = { mixed: 1 / 3, easy: 0, medium: 1 / 3, hard: 1 / 2 };
+
 /** A choice the server would refuse, in words the person can act on. */
 export class MissingInput extends Error {}
 
@@ -41,7 +47,7 @@ export function buildOptions(state: SetupState): QuizOptionsIn {
   if (!Number.isInteger(count) || count < 1 || count > 20) {
     throw new MissingInput("The number of questions must be between 1 and 20.");
   }
-  const multiple = state.multiple ? Math.round(count / 3) : 0;
+  const multiple = state.multiple ? Math.round(count * MULTIPLE_SHARE[state.difficulty]) : 0;
   const types: Record<string, number> = {};
   if (count - multiple > 0) types.single = count - multiple;
   if (multiple > 0) types.multiple = multiple;

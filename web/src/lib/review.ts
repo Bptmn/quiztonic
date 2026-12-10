@@ -27,9 +27,9 @@ export const VERDICTS: [Verdict, string][] = [
   ["undeterminable", "undeterminable"],
 ];
 export const FELT: [Felt, string][] = [
-  ["easy", "warm-up (easy)"],
-  ["medium", "solid (medium)"],
-  ["hard", "tough (hard)"],
+  ["easy", "easy"],
+  ["medium", "medium"],
+  ["hard", "hard"],
 ];
 export const QUESTION_TAGS: [string, string][] = [
   ["about_document_itself", "about the document itself (title, author, genre, metadata)"],

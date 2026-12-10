@@ -2,8 +2,7 @@ import type { Citation, Difficulty, GenerationReport } from "../api/types";
 
 export const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
-// The page names the three levels; the API values stay easy, medium and hard.
-export const LEVEL: Record<string, string> = { easy: "Warm-up", medium: "Solid", hard: "Tough" };
+export const LEVEL: Record<string, string> = { easy: "Easy", medium: "Medium", hard: "Hard" };
 export const LEVELS: Difficulty[] = ["easy", "medium", "hard"];
 
 export function plural(n: number, word: string): string {

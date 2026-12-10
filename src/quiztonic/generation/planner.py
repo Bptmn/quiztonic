@@ -17,7 +17,10 @@ from quiztonic.domain.options import DIFFICULTIES, Difficulty, Focus, QuestionTy
 
 # docs/retrieval.md#coverage-plan: 6 000 estimated tokens of 4 characters.
 ZONE_CONTEXT_MAX_CHARS = 24_000
-_TYPE_ORDER: tuple[QuestionType, ...] = ("single", "multiple")
+# C-73: the share of multiple-answer questions each level aims at. A multiple question is
+# scored all or nothing and is much harder to guess, so it goes to hard questions first, then to
+# medium ones, and to easy ones only when the request leaves no other slot.
+MULTIPLE_TARGETS: dict[Difficulty, float] = {"easy": 0.0, "medium": 1 / 3, "hard": 1 / 2}
 
 
 class Zone(BaseModel):
@@ -127,22 +130,58 @@ def build_zones(passages: Sequence[Passage], n: int) -> list[Zone]:
     return zones
 
 
+def multiple_counts(
+    difficulty_counts: Mapping[Difficulty, int], multiple: int
+) -> dict[Difficulty, int]:
+    """How many of each level's slots get the ``multiple`` type (C-73).
+
+    The total is the requested one; only its spread over the levels is chosen here. Each
+    multiple goes to the level furthest below its target share (``MULTIPLE_TARGETS``), hard
+    before medium on a tie, while that level has a free slot. Easy gets one only when every
+    medium and hard slot is already multiple.
+    """
+    counts = {d: difficulty_counts.get(d, 0) for d in DIFFICULTIES}
+    if not 0 <= multiple <= sum(counts.values()):
+        raise ValueError("multiple must be between 0 and the number of slots")
+    assigned: dict[Difficulty, int] = dict.fromkeys(DIFFICULTIES, 0)
+    preference: tuple[Difficulty, ...] = ("hard", "medium")
+    for _ in range(multiple):
+        open_levels = [d for d in preference if assigned[d] < counts[d]]
+        if open_levels:
+            level = min(
+                open_levels,
+                key=lambda d: (
+                    assigned[d] / (counts[d] * MULTIPLE_TARGETS[d]),
+                    preference.index(d),
+                ),
+            )
+        else:
+            level = "easy"
+        assigned[level] += 1
+    return assigned
+
+
 def plan_slots(
     zones: Sequence[Zone],
     difficulty_counts: Mapping[Difficulty, int],
     type_counts: Mapping[QuestionType, int],
     rng: random.Random,
 ) -> list[Slot]:
-    """Shuffle difficulties and types independently, pair them, and deal the slots over the
-    zones in turn (slot ``i`` goes to zone ``i mod len(zones)``)."""
+    """Shuffle the difficulties, give each level its share of ``multiple`` questions
+    (``multiple_counts``, the slots picked at random within the level), and deal the slots over
+    the zones in turn (slot ``i`` goes to zone ``i mod len(zones)``)."""
     if sum(difficulty_counts.values()) != sum(type_counts.values()):
         raise ValueError("difficulty and type counts must sum to the same total")
     difficulties = [d for d in DIFFICULTIES for _ in range(difficulty_counts.get(d, 0))]
-    types = [t for t in _TYPE_ORDER for _ in range(type_counts.get(t, 0))]
     if difficulties and not zones:
         raise ValueError("cannot plan slots without zones")
     rng.shuffle(difficulties)
-    rng.shuffle(types)
+    per_level = multiple_counts(difficulty_counts, type_counts.get("multiple", 0))
+    types: list[QuestionType] = ["single"] * len(difficulties)
+    for level in DIFFICULTIES:
+        positions = [i for i, d in enumerate(difficulties) if d == level]
+        for index in rng.sample(positions, per_level[level]):
+            types[index] = "multiple"
     return [
         Slot(
             id=slot_id(index + 1),
@@ -272,6 +311,7 @@ __all__ = [
     "coverage_at_n",
     "distinct_passage_count",
     "focus_passages",
+    "multiple_counts",
     "overlapping_neighbours",
     "passages_overlap",
     "pick_replacement_zone",
