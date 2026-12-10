@@ -33,3 +33,19 @@ def test_landing_page_fonts_match_the_web_app() -> None:
         copy = SITE / "fonts" / font.name
         assert copy.is_file(), font.name
         assert copy.read_bytes() == font.read_bytes(), font.name
+
+
+def test_link_preview_image_is_served_with_the_declared_size() -> None:
+    # Link previews (Open Graph, X card) need an absolute URL to a file Pages serves from site/.
+    page = PAGE.read_text(encoding="utf-8")
+    meta = dict(re.findall(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">', page))
+    base = "https://quiztonic.bvelabs.dev/"
+    assert meta["og:url"] == base
+    assert meta["twitter:card"] == "summary_large_image"
+    for tag in ("og:image", "twitter:image"):
+        assert meta[tag].startswith(base), meta[tag]
+    image = SITE / meta["og:image"].removeprefix(base)
+    header = image.read_bytes()[:24]
+    assert header.startswith(b"\x89PNG\r\n\x1a\n")
+    size = (int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big"))
+    assert size == (int(meta["og:image:width"]), int(meta["og:image:height"]))
