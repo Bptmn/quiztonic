@@ -101,6 +101,7 @@ code { font-family: var(--mono); }
 .quote { margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--quote); border: 2px dashed var(--ink); font-family: var(--serif); font-size: 15px; line-height: 1.55; }
 .quote mark { background: var(--marker); color: inherit; }
 .quote-where { font-family: var(--sans); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.hero-note { margin-top: 10px; padding-left: 28px; font-size: 14px; color: var(--muted); }
 .stamp { position: absolute; right: -8px; bottom: 0; padding: 8px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--cta); }
 .formats { padding-bottom: clamp(40px, 6vw, 64px); }
 .formats-title { font-family: var(--serif); color: var(--muted); margin-bottom: 16px; }
@@ -191,6 +192,13 @@ thead .qt { background: var(--marker); }
 .cta .btn { border-color: #fff; box-shadow: 4px 4px 0 var(--marker); white-space: nowrap; }
 .cta .btn:hover { box-shadow: 6px 6px 0 var(--marker); }
 
+/* 9b. How this was built */
+.built { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.built .card { display: flex; flex-direction: column; gap: 8px; }
+.built h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.built p { font-size: 15.5px; line-height: 1.55; color: var(--muted); }
+.built-note { margin-top: 28px; font-family: var(--serif); color: var(--muted); max-width: 760px; }
+
 /* 10. Author */
 .author-section { padding-bottom: clamp(64px, 9vw, 112px); }
 .author { display: flex; align-items: center; gap: 24px 32px; max-width: 880px; margin: 0 auto; padding: 32px 36px; border-radius: 24px; background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
@@ -210,26 +218,39 @@ thead .qt { background: var(--marker); }
 .author-title { font-weight: 700; color: var(--green); }
 .author-pitch { margin-top: 8px; font-family: var(--serif); font-size: 16px; color: var(--muted); }
 .author-links { list-style: none; padding: 0; flex: 0 0 auto; display: grid; gap: 12px; }
-.author-links .gh { justify-content: center; width: 100%; }
+.author-links .gh, .author-links .btn { justify-content: center; width: 100%; }
+.author-links .btn { padding: 12px 20px; font-size: 16px; }
+.author-available { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.author-available::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 0.4em; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--mint); }
 .foot { border-top: 2px solid var(--ink); }
 .foot .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 28px; font-size: 14px; color: var(--muted); }
 .foot nav { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 
 @media (max-width: 900px) {
   .hero, .workflow, .duo, .cost, .split, .cta, .showcase { grid-template-columns: minmax(0, 1fr); }
+  /* Phones and tablets: the product right under the title, before the pitch and the buttons. */
+  .hero { gap: 22px; padding-top: 24px; }
+  .hero-text { display: contents; }
+  .hero-text .pill { justify-self: start; }
+  .hero-visual { order: 1; margin-block: 6px 10px; }
+  .hero-lede { order: 2; }
+  .hero .actions { order: 3; }
   .split { align-items: start; }
   .workflow-intro { position: static; }
   .author { flex-direction: column; padding: 32px 20px; text-align: center; }
   .author-avatar { flex-basis: 88px; width: 88px; height: 88px; font-size: 30px; }
   .author-text { flex-basis: auto; align-self: stretch; text-wrap: balance; }
-  .author-links { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); width: 100%; max-width: 400px; }
-  .features, .layers, .guards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-links { width: 100%; max-width: 320px; }
+  .features, .layers, .guards, .built { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-available { display: block; }
+  .author-available::before { display: inline-block; margin: 0 10px 0 0; vertical-align: 0.05em; }
 }
 @media (max-width: 600px) {
   body { font-size: 17px; }
-  .features, .layers, .guards { grid-template-columns: minmax(0, 1fr); }
+  .features, .layers, .guards, .built { grid-template-columns: minmax(0, 1fr); }
   .nav a:not(.gh) { display: none; }
   .quiz-card { padding: 22px; }
+  .quiz-card h2 { font-size: 22px; }
   .stamp { right: 0; }
   table { font-size: 14px; }
   th, td { padding: 10px 12px; }
@@ -277,19 +298,22 @@ thead .qt { background: var(--marker); }
         <a class="text-link" href="#how">How a quiz is made</a>
       </div>
     </div>
-    <div class="stack" role="img" aria-label="A sample quiz card: a question on photosynthesis, its right answer, and the quote from page 12 that proves it, stamped as checked by a second AI">
-      <div class="stack-sheet back"></div>
-      <div class="stack-sheet mid"></div>
-      <div class="quiz-card" lang="fr">
-        <div class="quiz-meta"><span class="chip">Medium</span><span class="muted">Card 4 of 10</span></div>
-        <h2>Que produit la phase claire de la photosynthèse ?</h2>
-        <div>
-          <div class="opt right"><span class="letter">A</span>De l'ATP et du dioxygène</div>
-          <div class="opt"><span class="letter">B</span>Du glucose</div>
+    <div class="hero-visual">
+      <div class="stack" role="img" aria-label="A sample quiz card: a question on photosynthesis, its right answer, and the quote from page 12 that proves it, stamped as checked by a second AI">
+        <div class="stack-sheet back"></div>
+        <div class="stack-sheet mid"></div>
+        <div class="quiz-card">
+          <div class="quiz-meta"><span class="chip">Medium</span><span class="muted">Card 4 of 10</span></div>
+          <h2>What does the light phase of photosynthesis produce?</h2>
+          <div>
+            <div class="opt right"><span class="letter">A</span>ATP and oxygen</div>
+            <div class="opt"><span class="letter">B</span>Glucose</div>
+          </div>
+          <p class="quote">“… light energy drives the synthesis of <mark>ATP</mark> and the release of <mark>oxygen</mark>.” <span class="quote-where">p. 12</span></p>
         </div>
-        <p class="quote">« … l'énergie lumineuse permet la synthèse d'<mark>ATP</mark> et la libération de <mark>dioxygène</mark>. » <span class="quote-where">p. 12</span></p>
+        <span class="stamp">✓ Checked by a second AI</span>
       </div>
-      <span class="stamp">✓ Checked by a second AI</span>
+      <p class="hero-note">Works in French and English.</p>
     </div>
   </section>
 
@@ -451,6 +475,21 @@ thead .qt { background: var(--marker); }
     </div>
   </section>
 
+  <!-- 9b. How this was built -->
+  <section id="built" class="wrap section" style="padding-top: 0" aria-labelledby="built-title">
+    <div class="split">
+      <h2 id="built-title" class="h2">Built with a team of coding agents</h2>
+      <p class="lede">About two weeks from the first commit to this page, by one engineer working with Claude Code. Most commits are co-authored by Claude, each task on its own branch. The speed comes from the agents; the trust comes from the rules around them.</p>
+    </div>
+    <div class="built">
+      <div class="card shadow"><h3>Written rules</h3><p>Every agent reads <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/AGENTS.md">AGENTS.md</a>: the architecture, the commands, the mistakes not to repeat.</p></div>
+      <div class="card shadow"><h3>CI on every change</h3><p>Lint, strict typing, tests, secret scan and a Docker build before anything merges.</p></div>
+      <div class="card shadow"><h3>About 2,000 tests</h3><p>Offline, with scripted models, so they run in seconds and cost nothing.</p></div>
+      <div class="card shadow"><h3>A frozen benchmark</h3><p>Quality changes are measured on fixed documents, never judged by eye.</p></div>
+    </div>
+    <p class="built-note">Baptiste designed the architecture and the evaluation, reviewed the work and made every decision, each written down with its reason in <a href="https://github.com/Bptmn/quiztonic/blob/HEAD/docs/decisions.md">the decision log</a>.</p>
+  </section>
+
   <!-- 9. Call to action -->
   <section class="wrap" style="padding-bottom: clamp(40px, 6vw, 64px)">
     <div class="cta">
@@ -475,9 +514,10 @@ thead .qt { background: var(--marker); }
         <h2 id="author-name" class="author-name">Baptiste Veyrard</h2>
         <p class="author-title">Freelance Automation &amp; AI Engineer</p>
         <p class="author-pitch">I design and ship LLM agents and workflows, from the first prototype to production.</p>
+        <p class="author-available">Available for freelance LLM and automation projects</p>
       </div>
       <ul class="author-links">
-        <li><a class="gh" href="https://www.linkedin.com/in/baptiste-veyrard-6315a5a0/" target="_blank" rel="noopener" aria-label="Baptiste Veyrard on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+        <li><a class="btn" href="https://www.linkedin.com/in/baptiste-veyrard-6315a5a0/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>Contact me on LinkedIn</a></li>
         <li><a class="gh" href="https://github.com/Bptmn" target="_blank" rel="noopener" aria-label="Baptiste Veyrard on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a></li>
       </ul>
     </div>
