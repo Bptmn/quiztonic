@@ -21,6 +21,9 @@ interface Props {
   problem: ProblemInfo | null;
 }
 
+// The quiz's language, shown as a tag beside its title: "FR" or "EN", read out in full.
+const LANGUAGE_NAMES: Record<QuizSummary["language"], string> = { fr: "French", en: "English" };
+
 function problemOf(error: unknown): ProblemInfo {
   if (error instanceof ApiError) return { title: error.message, detail: error.detail, code: error.code };
   return { title: "Something went wrong", detail: String(error) };
@@ -155,7 +158,13 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
       <ul className="library-list" aria-busy={loading}>
         {items.map((item) => (
           <li key={item.id} className="sheet library-item">
-            <h2>{item.title}</h2>
+            <div className="library-title">
+              <h2>{item.title}</h2>
+              <span className="pill lang-tag" title={LANGUAGE_NAMES[item.language]}>
+                <span aria-hidden="true">{item.language.toUpperCase()}</span>
+                <span className="sr-only">{LANGUAGE_NAMES[item.language]}</span>
+              </span>
+            </div>
             <div className="library-meta">
               <span>{dateText(item.created_at)}</span>
               <span>{plural(item.question_count, "question")}</span>

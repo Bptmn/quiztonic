@@ -235,7 +235,7 @@ describe("my quizzes", () => {
     const user = userEvent.setup();
     vi.spyOn(window, "confirm").mockReturnValue(true);
     const calls = mockFetch((call) => {
-      if (call.url.startsWith("/v1/quizzes?")) return { body: { items: [summary("q1", "Plants and planets", 1), summary("q2", "Volcanoes")], next_cursor: null, retention_days: null } };
+      if (call.url.startsWith("/v1/quizzes?")) return { body: { items: [summary("q1", "Plants and planets", 1), summary("q2", "Volcanoes", 0, "fr")], next_cursor: null, retention_days: null } };
       if (call.method === "DELETE") return { status: 204 };
       if (call.url === "/v1/quizzes/q1") return { body: storedQuiz("q1") };
       return { status: 404 };
@@ -243,6 +243,9 @@ describe("my quizzes", () => {
     openWithKey("/app/quizzes");
     const item = (await screen.findByText("Volcanoes")).closest("li")!;
     expect(within(item).getByText("Not taken yet")).toBeTruthy();
+    expect(within(item).getByText("FR")).toBeTruthy();
+    expect(within(item).getByText("French")).toBeTruthy();
+    expect(within(screen.getByText("Plants and planets").closest("li")!).getByText("EN")).toBeTruthy();
     await user.click(within(item).getByRole("button", { name: "Delete Volcanoes" }));
     await waitFor(() => expect(screen.queryByText("Volcanoes")).toBeNull());
     expect(calls.some((c) => c.method === "DELETE" && c.url === "/v1/quizzes/q2")).toBe(true);
