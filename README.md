@@ -16,6 +16,8 @@ Try it without installing anything: the [live demo](https://demo.quiztonic.bvela
 
 </div>
 
+![The web app on a real quiz: a document and its options, the quiz being made, a card answered right with the quote that proves it, one answered wrong, the score, My quizzes and the dark theme](site/demo.gif)
+
 ## ✨ Features
 
 Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, spreads the questions over the whole document, and tells you what each quiz cost.

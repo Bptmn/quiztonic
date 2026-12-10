@@ -35,6 +35,16 @@ def test_landing_page_fonts_match_the_web_app() -> None:
         assert copy.read_bytes() == font.read_bytes(), font.name
 
 
+def test_landing_page_images_are_next_to_it() -> None:
+    # The demo GIF (scripts/record_demo.py) and any other image: in site/, served with the page.
+    page = PAGE.read_text(encoding="utf-8")
+    images = re.findall(r'<img [^>]*src="([^"]+)"', page)
+    assert "demo.gif" in images
+    for image in images:
+        assert not image.startswith(("http:", "https:", "//")), image
+        assert (SITE / image).is_file(), image
+
+
 def test_link_preview_image_is_served_with_the_declared_size() -> None:
     # Link previews (Open Graph, X card) need an absolute URL to a file Pages serves from site/.
     page = PAGE.read_text(encoding="utf-8")
