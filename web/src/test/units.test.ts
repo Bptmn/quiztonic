@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { reportNotes, whereText } from "../lib/format";
 import { href, parse } from "../lib/router";
 import { INITIAL_SETUP, MissingInput, buildOptions, captureSource } from "../lib/setup";
+import { USUAL_DEFAULTS, readDefaults, saveDefaults } from "../lib/defaults";
 import { applyTheme, readTheme, saveTheme } from "../lib/theme";
 import { quizResponse } from "./fixtures";
 
@@ -76,5 +77,21 @@ describe("theme", () => {
     expect(document.documentElement.dataset.theme).toBe("light");
     setItem.mockRestore();
     applyTheme("device");
+  });
+});
+
+describe("new quiz defaults", () => {
+  it("start from the usual choices and keep what is saved", () => {
+    expect(readDefaults()).toEqual(USUAL_DEFAULTS);
+    const mine = { ...USUAL_DEFAULTS, count: "15", difficulty: "hard" as const, language: "fr" as const, multiple: false };
+    expect(saveDefaults(mine)).toBe(true);
+    expect(readDefaults()).toEqual(mine);
+  });
+
+  it("fall back field by field on a value the app no longer offers", () => {
+    localStorage.setItem("quiztonic.quizDefaults", JSON.stringify({ count: "12", countOther: "99", difficulty: "brutal", multiple: "yes", language: "en" }));
+    expect(readDefaults()).toEqual({ ...USUAL_DEFAULTS, language: "en" });
+    localStorage.setItem("quiztonic.quizDefaults", "not json");
+    expect(readDefaults()).toEqual(USUAL_DEFAULTS);
   });
 });
