@@ -1,26 +1,35 @@
 # Measurement results
 
-This folder keeps what QuizTonic's measurements produced: the raw reports of each run and the conclusion documents, each answering one question. It holds no code: the measurement code is in `evals/`.
+What QuizTonic's measurements produced: conclusion documents, each answering one question, and the raw reports behind them. The measurement code is in `evals/`.
 
-> **New here?** Read [`EVALUATION.md`](../../EVALUATION.md) first: the question, the method, three key results and the honest limits, in two minutes. The headline comparison with plain models is [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md); every benchmark run is one line of [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md). The rest of this page is a map for whoever digs into the raw reports, whose file names encode the date, the configuration and the run (see "How files are named").
+> **New here?** Read [`EVALUATION.md`](../../EVALUATION.md) first: the question, the method, three key results and the honest limits, in two minutes. Then the headline comparison with plain models, [`bench-v1/PLAIN_LLM.md`](bench-v1/PLAIN_LLM.md), and every benchmark run on one line each in [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md).
+
+## What is in this folder
+
+| Path | What it is |
+|---|---|
+| Upper-case `.md` files here and in `bench-v1/` | The conclusion documents: one question each, with a status line (table below) |
+| [`bench-v1/`](bench-v1/) | The quality bench: its runs, history, component measurements and baselines (details below) |
+| [`ocr/`](ocr/) | Raw reports of the OCR measurements (`quiztonic ocr-check`), summarized in [`OCR.md`](OCR.md) |
+| `mini/`, `fiction/`, `long/` | Raw reports of the retired eval suites, kept as history (below) |
+| `UNDETERMINED_sample.csv` | The sample of answers classified one by one for [`UNDETERMINED.md`](UNDETERMINED.md) |
 
 **Where the reference stands.** The latest `dev` reference is the three runs [`bench-v1/runs/2026-12-07_dev_801e2fcf_nojudge.md`](bench-v1/runs/2026-12-07_dev_801e2fcf_nojudge.md), `-2` and `-3`; the one before was [`2026-12-04_dev_f6d0da0a_nojudge-3`](bench-v1/runs/2026-12-04_dev_f6d0da0a_nojudge-3.md). References are marked in the `Ref.` column of [`bench-v1/HISTORY.md`](bench-v1/HISTORY.md), and [`docs/status.md`](../../docs/status.md) says which are valid for the current code. Older runs read a different text (OCR, C-36, changed one document of the `dev` split and two of the `test` split): do not compare them with it. The `test` split has no valid reference yet. The project's state is kept in [`docs/status.md`](../../docs/status.md).
 
-## What the folder contains
+### Inside `bench-v1/`
 
-- **The conclusion documents:** the upper-case files (`COST.md`, `OCR.md`…), here and in `bench-v1/`. Each opens with a "Status as of …" line saying whether it still holds (table below).
-- **The quality bench,** in `bench-v1/`:
-  - `runs/`: one report per run, readable (`.md`) and complete (`.json`);
-  - `components/`: measurements of separate parts, without generating quizzes: verifier replayed on errors slipped in on purpose, public Belebele questions, blind check, answer test without the document, judge calibration. Also:
-    - model-made references on whole runs: `easy-single-reference/` (easy questions) and `levels-reference/` (medium and hard questions, with each question's level; conclusions in [`docs/research/difficulty-levels.md`](../../docs/research/difficulty-levels.md));
-    - verifier replays judging faithfulness on quotes alone (`*_quotes_delivered*`, conclusions in [`docs/research/citation-support.md`](../../docs/research/citation-support.md));
-    - `quote-extension/` (quotes widened to their whole sentences, judged by Claude, same document);
-  - `baselines/`: the comparison with a plain model (see `PLAIN_LLM.md`);
-  - `HISTORY.md`: one line per run; the `Ref.` column marks the references. It is generated from `history.jsonl`: do not edit it by hand;
-  - `ingestion.json`: the fingerprint of the text read in each document, to see whether file reading changed (`make reading-bench-check`).
-- **Reports of the former suites,** kept as history: the `2026-*.md` and `.json` files at the root (`mini` suite), and the `fiction/` and `long/` folders. These are the runs of `quiztonic eval`, from 2026-11-27 to 2026-12-02. These suites are retired since 2026-12-04 and their documents are part of the quality bench's `dev` split. Their figures do not compare with bench runs.
-- **`ocr/`:** the raw reports of the OCR measurements (`quiztonic ocr-check`), summarized in `OCR.md`.
-- **`UNDETERMINED_sample.csv`:** the sample of answers classified one by one for `UNDETERMINED.md`.
+- `runs/`: one report per run, readable (`.md`) and complete (`.json`);
+- `components/`: measurements of separate parts, without generating quizzes: verifier replayed on errors slipped in on purpose, public Belebele questions, blind check, answer test without the document, judge calibration. Also:
+  - model-made references on whole runs: `easy-single-reference/` (easy questions) and `levels-reference/` (medium and hard questions, with each question's level; conclusions in [`docs/research/difficulty-levels.md`](../../docs/research/difficulty-levels.md));
+  - verifier replays judging faithfulness on quotes alone (`*_quotes_delivered*`, conclusions in [`docs/research/citation-support.md`](../../docs/research/citation-support.md));
+  - `quote-extension/` (quotes widened to their whole sentences, judged by Claude, same document);
+- `baselines/`: the comparison with a plain model (see `PLAIN_LLM.md`);
+- `HISTORY.md`: one line per run; the `Ref.` column marks the references. It is generated from `history.jsonl`: do not edit it by hand;
+- `ingestion.json`: the fingerprint of the text read in each document, to see whether file reading changed (`make reading-bench-check`).
+
+### The retired eval suites
+
+`mini/`, `fiction/` and `long/` hold the runs of the former `quiztonic eval` command, one folder per suite, from 2026-11-27 to 2026-12-02. These suites are retired since 2026-12-04 and their documents are part of the quality bench's `dev` split. Their figures do not compare with bench runs; the historical conclusion documents (`BENCHMARK.md`, `COST.md`, `TUNING.md`, `UNDETERMINED.md`, `RETRIEVAL.md`) cite them.
 
 ## The conclusion documents
 
@@ -54,7 +63,7 @@ What the status means:
   - `_nojudge`: the judge did not run.
   - `_rN`: N-th run of one command launched with `--repeat`.
   - `-2`, `-3`: a new run that would have had the same name as an existing run.
-- **Former suites:** `<date>_<config>[_nojudge][_rN | _xN]`, where `_xN` is the summary of N repeats.
+- **Former suites** (`mini/`, `fiction/`, `long/`): `<date>_<config>[_nojudge][_rN | _xN]`, where `_xN` is the summary of N repeats.
 - **Components and baselines:** the date, the measurement (`answer` for the answer test, `replay` for the replayed verifier, `judge-calibration`…), most often the model, then a fingerprint of the inputs.
 - Each report exists as `.md`, to read, and as `.json`, complete, which the comparison and replay commands read back.
 

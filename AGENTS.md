@@ -66,7 +66,7 @@ make web-build   # rebuild the committed web app into src/quiztonic/api/static/a
   | Generation model, prompt or settings | New run: `smoke` first, then one `dev`; a second `dev` run only if the first is `inconclusive`. Tier costs: `docs/quality-bench.md`, "Splits and tiers", or `make quality-estimate` |
   | Model swap or big prompt change (large effect expected) | Screening run first: `make quality-screen` (6 `dev` documents), compared free with `compare --subset screen` against a stored full `dev` run; full `dev` only if promoted (the cache replays the 6 documents). Rule and widths: `docs/quality-bench.md`, "Screening subset" |
 
-  Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, where `Ref.` marks references). Reports of the retired eval suites in `evals/results/*.md` are history only. Never re-run a baseline that already exists for that code.
+  Compare with a stored baseline of the same core and tier (`evals/results/bench-v1/runs/`, listed in `HISTORY.md`, where `Ref.` marks references). Reports of the retired eval suites (`evals/results/mini/`, `fiction/`, `long/`) are history only. Never re-run a baseline that already exists for that code.
 
 ## Secrets, Git and dependencies
 
