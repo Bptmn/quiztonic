@@ -1,6 +1,6 @@
 # Project status
 
-> Kept up to date by every pull request that changes a version, a default setting, a bench reference or a pending decision. Last updated: 2026-12-09.
+> Kept up to date by every pull request that changes a version, a default setting, a bench reference or a pending decision. Last updated: 2026-12-11.
 
 ## In short
 
@@ -24,8 +24,9 @@
 
 ## Versions
 
-| Document | Version | Latest change |
+| Item | Version | Latest change |
 |---|---|---|
+| QuizTonic app (`pyproject.toml`) | 1.0.0 | First release (2026-12-11); its notes are in [CHANGELOG.md](../CHANGELOG.md) |
 | Former PRD, now [product.md](product.md) | 0.31 (last, frozen) | Its history is in [history.md](history.md) |
 | Former DESIGN, now the topic pages | 0.54 (last, frozen) | Its history is in [history.md](history.md) |
 | Quality bench ([`evals/datasets/bench-v1/`](../evals/datasets/bench-v1/README.md)) | 1.2.1 | Docs translated to English, nothing a run measures changed (1.2.1). Frozen since 2026-12-03: 33 documents, `dev` and `test` splits; versions 1.1 and 1.2 add the verifier reference and the Belebele questions |

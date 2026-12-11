@@ -5,11 +5,13 @@ import httpx
 import pytest
 import structlog
 
+from quiztonic import __version__
+
 
 async def test_health_returns_ok(client: httpx.AsyncClient) -> None:
     r = await client.get("/v1/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "version": "0.1.0"}
+    assert r.json() == {"status": "ok", "version": __version__}
 
 
 async def test_cors_not_enabled_without_origins(client: httpx.AsyncClient) -> None:

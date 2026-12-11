@@ -5,4 +5,4 @@ answers before delivery. ``service.QuizService`` is the entry point; ``api`` exp
 HTTP and ``wiring`` builds its real dependencies.
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
