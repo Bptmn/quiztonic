@@ -1062,6 +1062,15 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
+            /** @description Refused on the public demo instance (demo_read_only). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
             /** @description No quiz with this id for this key (quiz_not_found), or the server keeps no quizzes (memory_disabled). */
             404: {
                 headers: {

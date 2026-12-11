@@ -78,24 +78,20 @@ Quality is measured, not asserted, and the unflattering results are published to
 - **Screening subset**: 6 `dev` documents, a cheap first filter for model swaps and big prompt changes.
 - **Reading bench**: every supported format read with no model, free, to catch any change in the extracted text ([corpus](evals/datasets/corpus/README.md)).
 
-Runs are compared with confidence intervals, and every conclusion has a dated report in [`evals/results/`](evals/results/README.md).
-
-**Current `dev` reference** (2026-12-07, 3 runs × 16 documents):
-
-| Questions delivered | Cost per question | Slowest quiz |
-|---|---|---|
-| 544 / 545 | about $0.002 | 81 s (target 90 s) |
+Runs are compared with confidence intervals, and every conclusion has a dated report in [`evals/results/`](evals/results/README.md). **The evaluation in two minutes: [EVALUATION.md](EVALUATION.md).**
 
 ### QuizTonic against a single LLM call
 
 Each plain model gets the whole document in one call, with the product's own rules. Same 16 documents, 182 questions ([full report](evals/results/bench-v1/PLAIN_LLM.md)).
+
+*Source: one run of QuizTonic's current default settings (2026-12-07) and one call per document for each plain model (2026-12-08). Other runs give other timings: [why](EVALUATION.md#why-you-may-see-other-numbers).*
 
 | | QuizTonic | Opus 5.5 | Haiku 5.5 | GPT-6 Luna | Gemini 3.8 Flash |
 |---|---|---|---|---|---|
 | Usable questions | **182 / 182** | 160 | 117 | 165 | 157 |
 | Document coverage | **94 %** | 86 % | 77 % | 80 % | 76 % |
 | Right answer = longest option | **33 %** | 41 % | 44 % | 47 % | 41 % |
-| Mean / slowest time | **43 s / 59 s** | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
+| Time per quiz, mean / 95th percentile | **43 s / 59 s** | 105 s / 215 s | 99 s / 140 s | 63 s / 93 s | 110 s / 181 s |
 | Cost per question | $0.0023 | $0.028 | $0.0013 | $0.0005 | $0.0060 |
 
 What the pipeline adds:
@@ -155,6 +151,7 @@ Start with the guide; the other pages are exhaustive on purpose, for the AI agen
 | [`docs/status.md`](docs/status.md) | Where the project stands: defaults, references, pending decisions |
 | [`docs/decisions.md`](docs/decisions.md) | Each lasting choice and its reason |
 | [`docs/deployment.md`](docs/deployment.md) | Installing QuizTonic: on your computer as a non-developer, or on a server |
+| [`EVALUATION.md`](EVALUATION.md) | How quality is measured and what it shows, in two minutes |
 | [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
 

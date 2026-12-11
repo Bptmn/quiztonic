@@ -15,57 +15,28 @@
     {
      "id": "q-01",
      "type": "single",
-     "difficulty": "hard",
-     "stem": "Why did the reef's coral birth rate drop sharply in 2018, and what does that imply for how repeated bleaching affects the reef's future coral supply?",
+     "difficulty": "medium",
+     "stem": "A reef zone with a permanent tourist platform has roughly ten times more diseased coral than a zone without one. Which mechanism best explains this gap?",
      "options": [
-      "Runoff of humanmade pollutants kills many mature breeding corals, which lowers later birth rates, and this is the reef's greatest threat.",
-      "Heat-driven bleaching kills many mature breeding corals, which lowers later birth rates, and recurring bleaching may repeat this before regrowth matures.",
-      "Fishing and tourism inside the marine park kill many mature breeding corals, which lowers later birth rates, and this is the reef's greatest threat.",
-      "Low coral birth rates come first and cause the mass death of mature breeding corals in bleaching events, so births drive the bleaching."
+      "Seabird droppings washed into the sea, carrying nitrogen, phosphorus and pollutants",
+      "Anchors dragged across the seabed chipping hard coral and stirring up sediment",
+      "Fishing by traditional owners removing dugongs and turtles from the reef area",
+      "Excessive wake from tour boats disturbing the reef ecosystem around the zone"
      ],
      "correct_indices": [
-      1
+      0
      ],
-     "explanation": "Bleaching in 2016–17 killed many mature breeding corals, which led to low coral birth rates, and the percentage of baby corals born fell sharply in 2018. Bleaching is expected to recur annually, so the same loss of breeders could repeat before regrowth matures. The other options reverse the order of cause and effect, or name threats that the Marine Park Authority does not consider the greatest, which it identifies as climate change.",
+     "explanation": "Seabirds land on the platforms and their droppings wash into the sea. These droppings carry nitrogen, phosphorus, and often DDT and mercury, which cause coral diseases, so the zones with platforms show more diseased coral. The other options describe real reef harms, but the passages tie them to physical damage or hunting, not to coral disease.",
      "citations": [
       {
-       "passage_id": "p-0005",
+       "passage_id": "p-0057",
        "page": null,
-       "char_start": 3496,
-       "char_end": 3605,
-       "quote": "Many of the mature breeding adults died in the bleaching events of 2016–17, leading to low coral birth rates.",
+       "char_start": 42891,
+       "char_end": 43121,
+       "quote": "Seabirds will land on the platforms and defecate which will eventually be washed into the sea. The feces carry nitrogen, phosphorus and often DDT and mercury, which cause aspergillosis, yellow-band disease, and black band disease.",
        "origin": "text_layer",
        "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0021",
-       "page": null,
-       "char_start": 16039,
-       "char_end": 16220,
-       "quote": "Mass coral bleaching events due to marine heatwaves occurred in the summers of 1998, 2002, 2006, 2016, 2017 and 2020, and coral bleaching is expected to become an annual occurrence.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0021",
-       "page": null,
-       "char_start": 15861,
-       "char_end": 16038,
-       "quote": "The Great Barrier Reef Marine Park Authority considers the greatest threat to the Great Barrier Reef to be climate change, causing ocean warming which increases coral bleaching.",
-       "origin": "text_layer",
-       "supports_options": [
-        0,
-        2
+        0
        ],
        "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
        "timestamp": null,
@@ -107,70 +78,6 @@
     },
     {
      "id": "q-03",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Which reef shape dominates the central part of the Great Barrier Reef?",
-     "options": [
-      "Lagoonal reefs",
-      "Crescentic reefs",
-      "Fringing reefs",
-      "Planar reefs"
-     ],
-     "correct_indices": [
-      1
-     ],
-     "explanation": "The passage states that crescentic reefs are the most common reef shape in the middle of the system, with the reefs around Lizard Island as an example. Fringing, lagoonal and planar reefs are attributed to other parts of the reef, mainly the south or the north.",
-     "citations": [
-      {
-       "passage_id": "p-0014",
-       "page": null,
-       "char_start": 10399,
-       "char_end": 10527,
-       "quote": "Crescentic reefs are the most common shape of reef in the middle of the system, for example the reefs surrounding Lizard Island.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-04",
-     "type": "single",
-     "difficulty": "easy",
-     "stem": "What percentage of the pollution reaching the Great Barrier Reef from north-eastern Australian rivers comes from farm runoff?",
-     "options": [
-      "Roughly 25%",
-      "Under 50%",
-      "About 40%",
-      "Over 90%"
-     ],
-     "correct_indices": [
-      3
-     ],
-     "explanation": "The passage on pollution states that over 90% of the pollution reaching the reef comes from farm runoff, so the option giving a figure above 90% is correct.",
-     "citations": [
-      {
-       "passage_id": "p-0024",
-       "page": null,
-       "char_start": 18308,
-       "char_end": 18443,
-       "quote": "The rivers of north-eastern Australia pollute the Reef during tropical flood events. Over 90% of this pollution comes from farm runoff.",
-       "origin": "text_layer",
-       "supports_options": [
-        3
-       ],
-       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-05",
      "type": "single",
      "difficulty": "hard",
      "stem": "Fertiliser runoff from nearby farms raises the amount of phytoplankton in reef waters. What is the most likely consequence for crown-of-thorns starfish and the coral reef?",
@@ -217,7 +124,7 @@
      ]
     },
     {
-     "id": "q-06",
+     "id": "q-04",
      "type": "single",
      "difficulty": "medium",
      "stem": "How was the Endeavour, captained by James Cook, saved after it ran aground on the Great Barrier Reef in 1770?",
@@ -249,7 +156,7 @@
      ]
     },
     {
-     "id": "q-07",
+     "id": "q-05",
      "type": "single",
      "difficulty": "medium",
      "stem": "Oil and litter from city streets run off into the Great Barrier Reef. How is this urban runoff handled in the reef water-quality efforts?",
@@ -282,30 +189,30 @@
      ]
     },
     {
-     "id": "q-08",
+     "id": "q-06",
      "type": "single",
      "difficulty": "medium",
-     "stem": "A research team collects new field measurements of reef water quality this year and wants them included in the next outlook report. What does the way these reports are prepared imply for those measurements?",
+     "stem": "Which reef shape dominates the central part of the Great Barrier Reef?",
      "options": [
-      "They would be included, because the report grades every new piece of evidence presented to it.",
-      "They would be included, because the report must be peer-reviewed before it is published.",
-      "They would be left out, because such reports use only information that is already readily available.",
-      "They would be left out, because the review barred any new research on the reef until 2013."
+      "Lagoonal reefs",
+      "Crescentic reefs",
+      "Fringing reefs",
+      "Planar reefs"
      ],
      "correct_indices": [
-      2
+      1
      ],
-     "explanation": "The 2006 review's outlook reports do no new research and draw only on readily available information, so measurements collected specifically for the report would not be featured in it. The other options misapply the grading, peer-review or zoning-timing rules the passages describe.",
+     "explanation": "The passage states that crescentic reefs are the most common reef shape in the middle of the system, with the reefs around Lizard Island as an example. Fringing, lagoonal and planar reefs are attributed to other parts of the reef, mainly the south or the north.",
      "citations": [
       {
-       "passage_id": "p-0049",
+       "passage_id": "p-0014",
        "page": null,
-       "char_start": 36850,
-       "char_end": 37039,
-       "quote": "No new research is done to produce the report. Only readily available information goes into the report so little of what is known about the Reef is actually featured in each outlook report.",
+       "char_start": 10399,
+       "char_end": 10527,
+       "quote": "Crescentic reefs are the most common shape of reef in the middle of the system, for example the reefs surrounding Lizard Island.",
        "origin": "text_layer",
        "supports_options": [
-        2
+        1
        ],
        "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
        "timestamp": null,
@@ -314,7 +221,39 @@
      ]
     },
     {
-     "id": "q-09",
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "What percentage of the pollution reaching the Great Barrier Reef from north-eastern Australian rivers comes from farm runoff?",
+     "options": [
+      "Roughly 25%",
+      "About 60%",
+      "About 40%",
+      "Over 90%"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage on pollution states that over 90% of the pollution reaching the reef comes from farm runoff, so the option giving a figure above 90% is correct.",
+     "citations": [
+      {
+       "passage_id": "p-0024",
+       "page": null,
+       "char_start": 18308,
+       "char_end": 18443,
+       "quote": "The rivers of north-eastern Australia pollute the Reef during tropical flood events. Over 90% of this pollution comes from farm runoff.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
      "type": "single",
      "difficulty": "easy",
      "stem": "What percentage of the Great Barrier Reef Marine Park's income comes from the daily fee levied on tourists?",
@@ -344,52 +283,20 @@
        "chapter": null
       }
      ]
-    },
-    {
-     "id": "q-10",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "A reef zone with a permanent tourist platform has roughly ten times more diseased coral than a zone without one. Which mechanism best explains this gap?",
-     "options": [
-      "Seabird droppings washed into the sea, carrying nitrogen, phosphorus and pollutants",
-      "Anchors dragged across the seabed chipping hard coral and stirring up sediment",
-      "Fishing by traditional owners removing dugongs and turtles from the reef area",
-      "Excessive wake from tour boats disturbing the reef ecosystem around the zone"
-     ],
-     "correct_indices": [
-      0
-     ],
-     "explanation": "Seabirds land on the platforms and their droppings wash into the sea. These droppings carry nitrogen, phosphorus, and often DDT and mercury, which cause coral diseases, so the zones with platforms show more diseased coral. The other options describe real reef harms, but the passages tie them to physical damage or hunting, not to coral disease.",
-     "citations": [
-      {
-       "passage_id": "p-0057",
-       "page": null,
-       "char_start": 42891,
-       "char_end": 43121,
-       "quote": "Seabirds will land on the platforms and defecate which will eventually be washed into the sea. The feces carry nitrogen, phosphorus and often DDT and mercury, which cause aspergillosis, yellow-band disease, and black band disease.",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
     }
    ]
   },
   "report": {
-   "requested": 10,
-   "delivered": 10,
+   "requested": 8,
+   "delivered": 8,
    "by_type": {
-    "single": 10,
+    "single": 8,
     "multiple": 0
    },
    "by_difficulty": {
     "easy": 3,
-    "medium": 5,
-    "hard": 2
+    "medium": 4,
+    "hard": 1
    },
    "attempts": 12,
    "regenerations": 2,
@@ -457,5 +364,37 @@
    "request_id": "demo-great-barrier-reef",
    "trace_id": "01a25ccc-ffa9-74fc-9b4c-1c96fdfa0e4b"
   }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-10",
+   "q-02": "q-02",
+   "q-03": "q-05",
+   "q-04": "q-06",
+   "q-05": "q-07",
+   "q-06": "q-03",
+   "q-07": "q-04",
+   "q-08": "q-09"
+  },
+  "removed": [
+   {
+    "id": "q-01",
+    "reason": "guessable from the options or the stem alone (two distractors are twins, the third reverses cause and effect)"
+   },
+   {
+    "id": "q-08",
+    "reason": "contrived scenario with a nonsense distractor"
+   }
+  ],
+  "edited": [
+   {
+    "id": "q-07",
+    "field": "options",
+    "reason": "'Under 50%' overlapped two other options"
+   }
+  ]
  }
 }

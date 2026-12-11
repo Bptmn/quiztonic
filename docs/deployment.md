@@ -251,9 +251,11 @@ A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase 
 **What a visitor gets:**
 
 - **The quizzes:** the files in [`src/quiztonic/api/demo_quizzes/`](../src/quiztonic/api/demo_quizzes/LICENSE.md), ten quizzes made once by QuizTonic itself from Wikipedia articles, five in French and five in English, each mixing the three levels. Their licence and sources are in that folder's `LICENSE.md`.
-- **Retaking:** a visitor's score is recorded and shared with every other visitor until the next reset (at most 200 attempts per quiz are kept).
-- **Refused, with a dialog that explains why and links to this guide:** making a quiz (it would cost money), deleting a quiz or all of them. The API refuses them too, with 403 `demo_read_only` ([api.md](api.md#a-demo-instance)), so a script gets no further than the page.
-- **A banner** on every screen says it is a demo, that the data resets every night, and links here.
+- **Curated by hand:** after generation, questions that could be answered from the options alone, that rest on a doubtful fact or that repeat another were removed (6 to 9 questions remain per quiz), the best are first, and a few got a light edit the cited quote still supports. Each file's `curation` entry lists what was removed or edited and why, the original question count, and the generated id of each question; the report counts the kept questions only ("8 of 8"), while its coverage, cost and time are those of the generation. The demo lists the quizzes in file-name order, so the `NN-` prefix sets the library order, strongest first.
+- **A sample quiz first:** "My quizzes" opens with a "Try a sample quiz" button on the first quiz of the list, and after each answer the quote that proves it is shown open.
+- **Retaking:** a visitor's rounds and scores stay in their own browser (`localStorage`), never on the server, so no visitor sees another's (C-75). "My quizzes" shows facts about the quizzes (how many, how many questions, what each cost to make) and the visitor's own rounds.
+- **Refused, with a dialog that explains why and links to this guide:** making a quiz (it would cost money). Deleting is not offered. The API refuses generation, deletion and recording an attempt with 403 `demo_read_only` ([api.md](api.md#a-demo-instance)), so a script gets no further than the page.
+- **A banner** on every screen says it is a demo, that scores stay in the browser and the quizzes reset every night, and links here.
 - **The reset:** at every start and every night at 03:00 UTC, the memory is emptied and the demo quizzes are written again, dated from the reset. A task inside the API does it; there is no cron.
 
 **What it refuses to start with:**
@@ -263,7 +265,7 @@ A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase 
 - a quiz memory that holds quizzes but is not a demo memory: the demo marks its file before writing to it, and refuses one without the mark, so it never wipes a real memory it was pointed at by mistake. Give it its own volume;
 - the memory or the web app turned off, or review mode on.
 
-**Update a quiz or add one** (paid, about $0.04 a quiz, untraced): add its article to `ARTICLES` in [`scripts/make_demo_quizzes.py`](../scripts/make_demo_quizzes.py), run `uv run --env-file .env python scripts/make_demo_quizzes.py <slug>`, and open a pull request with the new JSON file and the regenerated `LICENSE.md`. The script leaves out the article's reference sections (notes, bibliography, external links, "popular culture" lists) with the `focus` option, and checks every quote against the text QuizTonic read. Use openly licensed sources only (AGENTS.md, "Eval and test documents").
+**Update a quiz or add one** (paid, about $0.04 a quiz, untraced): add its article to `ARTICLES` in [`scripts/make_demo_quizzes.py`](../scripts/make_demo_quizzes.py), run `uv run --env-file .env python scripts/make_demo_quizzes.py <slug>`, curate the new file as above, and open a pull request with it and the regenerated `LICENSE.md`. The script leaves out the article's reference sections (notes, bibliography, external links, "popular culture" lists) with the `focus` option, and checks every quote against the text QuizTonic read. Use openly licensed sources only (AGENTS.md, "Eval and test documents").
 
 ### With Dokploy
 

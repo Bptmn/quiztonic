@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { INSTALL_URL } from "../components/Demo";
 import { QuizOptions, type QuizShape } from "../components/QuizOptions";
 import { USUAL_DEFAULTS, clearDefaults, readDefaults, saveDefaults } from "../lib/defaults";
 import { THEMES, readTheme, saveTheme, type Theme } from "../lib/theme";
@@ -71,7 +72,12 @@ export function Settings({ demo, onDefaults }: Props) {
           ))}
         </fieldset>
       </section>
-      {demo ? null : (
+      {demo ? (
+        <p className="note serif">
+          On your own QuizTonic, this page also sets what a new quiz opens with: how many questions, the level, several right answers, the language. The models, the budget and how long quizzes are kept are set on the server.{" "}
+          <a href={INSTALL_URL}>Install it yourself</a>
+        </p>
+      ) : (
         <section className="sheet settings-section" aria-labelledby="quiz-defaults">
           <div className="settings-section-head">
             <h2 id="quiz-defaults">New quiz, ready as you like it</h2>

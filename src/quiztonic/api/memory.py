@@ -47,6 +47,7 @@ _DELETE_ONE_PROBLEMS = problem_responses({**_UNAUTHORIZED, **_DEMO, 404: _MISSIN
 _ATTEMPT_PROBLEMS = problem_responses(
     {
         **_UNAUTHORIZED,
+        **_DEMO,
         404: _MISSING,
         413: "Request body above the limit.",
         422: "Invalid answers, or an answer to a question the quiz does not have.",
@@ -99,7 +100,7 @@ async def delete_quiz(
 
 @router.post("/{quiz_id}/attempts", status_code=201, responses=_ATTEMPT_PROBLEMS)
 async def add_attempt(
-    api_key_id: ApiKeyId, quiz_id: QuizId, body: AttemptIn, store: StoreDep
+    _demo: NotInDemo, api_key_id: ApiKeyId, quiz_id: QuizId, body: AttemptIn, store: StoreDep
 ) -> Attempt:
     """Record an attempt at a stored quiz; the server scores it against the right answers."""
     try:

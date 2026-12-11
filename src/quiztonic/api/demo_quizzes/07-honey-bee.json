@@ -1,0 +1,392 @@
+{
+ "title": "Honey bees",
+ "source_kind": "url",
+ "source": {
+  "url": "https://en.wikipedia.org/wiki/Honey_bee",
+  "site": "en.wikipedia.org",
+  "revision": 1390074737,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "en",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "A young worker bee has just finished clearing out the cell it hatched from. Which duty is it most likely to take up next as it ages?",
+     "options": [
+      "Foraging for food",
+      "Cleaning the hive",
+      "Receiving nectar",
+      "Feeding the brood"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Workers perform their duties in a fixed order as they age, starting with cleaning out their cell after hatching. The next duty in that sequence is feeding brood, so a worker that has just cleared its cell moves on to feeding brood before receiving nectar, cleaning the hive, guarding, or foraging.",
+     "citations": [
+      {
+       "passage_id": "p-0056",
+       "page": null,
+       "char_start": 34558,
+       "char_end": 34760,
+       "quote": "Their duties change with age in the following order (beginning with cleaning out their cell after eating through their capped brood cell): feed brood, receive nectar, clean hive, guard duty, and forage.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Drone bees, the males of a honey bee colony, develop from which kind of egg, and what is their chromosome state?",
+     "options": [
+      "A fertilised egg, which gives a diploid bee",
+      "An unfertilised egg, which gives a haploid bee",
+      "A fertilised egg, which gives a haploid bee",
+      "An unfertilised egg, which gives a diploid bee"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Drones develop from unfertilised eggs and are haploid, whereas queens and worker bees develop from fertilised eggs and are diploid.",
+     "citations": [
+      {
+       "passage_id": "p-0020",
+       "page": null,
+       "char_start": 14551,
+       "char_end": 14690,
+       "quote": "Drones develop from unfertilised eggs and are haploid, while females (queens and worker bees) develop from fertilised eggs and are diploid.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Two extant members of the genus Apis are compared: one builds a single comb in the open, while the other nests in a hollow and has several combs. Which conclusion about their evolutionary history is best supported?",
+     "options": [
+      "The cavity-nesting species is the older lineage, because multiple combs were present before exposed nesting appeared",
+      "Both species diverged from the same ancestor at the same time, so their nest types cannot be ranked by age",
+      "The cavity-nesting species is the newer lineage, because exposed single combs were a later innovation in the genus",
+      "The open-comb species is the older lineage, while the cavity-nesting species evolved later within the genus"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The passage states that the more basal extant species build single, exposed combs, while the more recently evolved species nest in cavities with multiple combs. So the open-comb species is the older lineage and the cavity-nesting species is the newer one.",
+     "citations": [
+      {
+       "passage_id": "p-0005",
+       "page": null,
+       "char_start": 4506,
+       "char_end": 4725,
+       "quote": "Among the extant members of *Apis*, the more basal species make single, exposed combs, while the more recently evolved species nest in cavities and have multiple combs, which has greatly facilitated their domestication.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Why would worker policing of worker-laid eggs be favoured in a honeybee colony where the queen mates many times?",
+     "options": [
+      "Because the queen mates with several drones she cannot control, the sons of the queen become more distinct from the sons of workers, so workers gain more by removing worker-laid eggs.",
+      "Because the queen mates with several drones she cannot control, workers become more closely related to each other, so workers gain more by rearing worker-laid eggs.",
+      "Because the queen mates only once during her nuptial flights, the sons of the queen become more distinct from the sons of workers, so workers gain more by removing worker-laid eggs.",
+      "Because the queen mates with several drones she cannot control, the sons of the queen become less distinct from the sons of workers, so workers gain more by rearing worker-laid eggs."
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Queens engage with multiple mates during nuptial flights and have little control over how many, and kin selection holds that policing is favoured when queens mate multiply, because the difference between the queen's sons and the sons of other workers grows. Workers then remove worker-laid eggs, since they are more related to the queen's sons. The other options reverse this chain: single mating, reduced differences, or greater relatedness among workers.",
+     "citations": [
+      {
+       "passage_id": "p-0062",
+       "page": null,
+       "char_start": 38737,
+       "char_end": 39023,
+       "quote": "According to the strategy of kin selection, worker policing is not favored if a queen does not mate multiple times. Workers would be related by three-quarters of their genes, and the difference in relationship between the sons of the queen and those of the other workers would decrease.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0064",
+       "page": null,
+       "char_start": 40409,
+       "char_end": 40537,
+       "quote": "Throughout their nuptial flights, queens engage with multiple mates and have little control over the number of times they do so.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0060",
+       "page": null,
+       "char_start": 37126,
+       "char_end": 37318,
+       "quote": "In these rare situations, other worker bees in the hive who are genetically more related to the queen's sons than those of the fertile workers will patrol the hive and remove worker-laid eggs.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Why do tracheal mites need to locate a bee soon after it hatches?",
+     "options": [
+      "Their mouthparts can only pierce the breathing-tube walls while the bee is still inside its pupa case.",
+      "Bristles at the breathing openings harden within days, shutting the mites out of the breathing tubes.",
+      "Silk lining the tunnels entangles bees, trapping the mites before any bristles can harden.",
+      "Honey leaking from damaged combs gives the mites the only food they are able to digest."
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage says that a newly emerged bee is needed because after about three days the bristles guarding the breathing openings become firm enough to stop mites from entering the breathing tubes. The other options attach mechanisms to the wrong entities or invent conditions the passages do not state.",
+     "citations": [
+      {
+       "passage_id": "p-0042",
+       "page": null,
+       "char_start": 28227,
+       "char_end": 28412,
+       "quote": "To infest new hosts, the mites must find newly emerged bees; after three days, the bristles (setae) guarding the spiracles are firm enough to prevent the mites' entry into the tracheae.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Which honey bee species is the Himalayan giant honey bee?",
+     "options": [
+      "Apis florea",
+      "Apis nigrocincta",
+      "Apis dorsata",
+      "Apis laboriosa"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "The Himalayan giant honey bee is Apis laboriosa, which the passage describes as essentially restricted to the Himalayas.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "page": null,
+       "char_start": 5143,
+       "char_end": 5233,
+       "quote": "*Apis laboriosa* (the Himalayan giant honey bee); *Apis mellifera* (the western honey bee)",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0009",
+       "page": null,
+       "char_start": 7459,
+       "char_end": 7554,
+       "quote": "*Apis laboriosa*, the Himalayan giant honey bee, was initially described as a distinct species.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Which emperor used the bee as a symbol of government?",
+     "options": [
+      "Emperor Charlemagne of the Franks",
+      "Emperor Napoleon I of France",
+      "Emperor Charles V of the Holy Roman Empire",
+      "Emperor Augustus of Rome"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "The passage states that the bee was used as a symbol of government by Emperor Napoleon I of France.",
+     "citations": [
+      {
+       "passage_id": "p-0074",
+       "page": null,
+       "char_start": 47585,
+       "char_end": 47660,
+       "quote": "The bee was used as a symbol of government by Emperor Napoleon I of France.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://en.wikipedia.org/wiki/Honey_bee",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 7,
+   "delivered": 7,
+   "by_type": {
+    "single": 7,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 1
+   },
+   "attempts": 11,
+   "regenerations": 1,
+   "replacements": 0,
+   "first_pass_rejections": 1,
+   "rejections": {
+    "difficulty_matches": 1
+   },
+   "blind_check": {
+    "checked": 2,
+    "rejected": 0,
+    "failed": 0
+   },
+   "coverage": 1.0,
+   "cost": {
+    "total_usd": 0.024193680999999998,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.00027404,
+      "input_tokens": 13702,
+      "output_tokens": 0,
+      "calls": 22,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.0185591,
+      "input_tokens": 69850,
+      "output_tokens": 21897,
+      "calls": 11,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.004839931,
+      "input_tokens": 23419,
+      "output_tokens": 12862,
+      "calls": 13,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00052061,
+      "input_tokens": 3406,
+      "output_tokens": 919,
+      "calls": 2,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.0185591
+   },
+   "latency_ms": 64850,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 2027696159,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-honey-bee",
+   "trace_id": "01a25ccb-4754-7086-a938-061ba9f436a4"
+  }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-07",
+   "q-02": "q-03",
+   "q-03": "q-01",
+   "q-04": "q-08",
+   "q-05": "q-06",
+   "q-06": "q-02",
+   "q-07": "q-10"
+  },
+  "removed": [
+   {
+    "id": "q-04",
+    "reason": "guessable from the options or the stem alone (only option saying honey bees add little; two others say the same)"
+   },
+   {
+    "id": "q-05",
+    "reason": "guessable from the options or the stem alone (only option that is a water source)"
+   },
+   {
+    "id": "q-09",
+    "reason": "dubious biology (drones die after mating) and a hedged right answer"
+   }
+  ],
+  "edited": []
+ }
+}

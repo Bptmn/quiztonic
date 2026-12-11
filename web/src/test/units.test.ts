@@ -5,6 +5,7 @@ import { INITIAL_SETUP, MissingInput, buildOptions, captureSource } from "../lib
 import { USUAL_DEFAULTS, readDefaults, saveDefaults } from "../lib/defaults";
 import { applyTheme, readTheme, saveTheme } from "../lib/theme";
 import { libraryNumbers, viewQuizzes, ALL_QUIZZES } from "../lib/library";
+import { recordRound, roundsOf, withLocalRounds } from "../lib/demoRounds";
 import { quizResponse, summary } from "./fixtures";
 
 describe("options", () => {
@@ -120,5 +121,18 @@ describe("my quizzes numbers and list", () => {
     expect(titles({ show: "fr" })).toEqual(["Révolution française"]);
     expect(titles({ sort: "lowest" })).toEqual(["Révolution française", "Volcanoes", "Apollo 11"]);
     expect(titles({ sort: "title" })).toEqual(["Apollo 11", "Révolution française", "Volcanoes"]);
+  });
+});
+
+describe("demo rounds in this browser", () => {
+  it("keep the count, last and best scores, and drop quizzes no longer listed", () => {
+    recordRound("q1", 2, [{ question_id: "a", chosen: [0] }]);
+    recordRound("q1", 1, []);
+    recordRound("gone", 1, []);
+    const [item] = withLocalRounds([summary("q1", "Plants", 5), summary("q2", "Planets", 3)]);
+    expect([item!.attempt_count, item!.last_score, item!.best_score]).toEqual([2, 1, 2]);
+    expect(withLocalRounds([summary("q2", "Planets", 3)])[0]!.attempt_count).toBe(0);
+    expect(roundsOf("gone")).toBeNull();
+    expect(roundsOf("q1")).toBeNull();
   });
 });

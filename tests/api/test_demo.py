@@ -14,7 +14,6 @@ from pydantic import ValidationError
 from quiztonic.api.app import create_app
 from quiztonic.api.demo import (
     DEMO_QUIZZES_DIR,
-    MAX_DEMO_ATTEMPTS,
     load_demo_quizzes,
     seconds_until_reset,
 )
@@ -117,6 +116,32 @@ def test_the_committed_demo_quizzes_load_and_mix_languages_and_levels() -> None:
                 assert citation.char_end - citation.char_start == len(citation.quote)
 
 
+def test_the_curated_demo_quizzes_keep_their_report_and_order_consistent() -> None:
+    paths = sorted(DEMO_QUIZZES_DIR.glob("*.json"))
+    # The NN- prefix sets the library order (file-name order), one quiz per position.
+    assert [path.name[:3] for path in paths] == [f"{n:02d}-" for n in range(1, len(paths) + 1)]
+    for path in paths:
+        record = json.loads(path.read_text("utf-8"))
+        questions = record["result"]["quiz"]["questions"]
+        report = record["result"]["report"]
+        ids = [question["id"] for question in questions]
+        assert ids == [f"q-{n:02d}" for n in range(1, len(ids) + 1)], path.name
+        # A curated quiz reports its kept questions ("8 of 8"); curation keeps the original count.
+        assert 6 <= len(questions) == report["delivered"] == report["requested"], path.name
+        assert report["by_difficulty"] == {
+            level: sum(q["difficulty"] == level for q in questions)
+            for level in report["by_difficulty"]
+        }, path.name
+        assert report["by_type"] == {
+            kind: sum(q["type"] == kind for q in questions) for kind in report["by_type"]
+        }, path.name
+        curation = record["curation"]
+        assert list(curation["generated_as"]) == ids, path.name
+        generated = set(curation["generated_as"].values()) | {r["id"] for r in curation["removed"]}
+        assert len(generated) == curation["requested_at_generation"] > len(ids), path.name
+        assert {e["id"] for e in curation["edited"]} <= set(ids), path.name
+
+
 def test_every_demo_quiz_names_its_source_and_licence() -> None:
     licence = (DEMO_QUIZZES_DIR / "LICENSE.md").read_text("utf-8")
     for path in sorted(DEMO_QUIZZES_DIR.glob("*.json")):
@@ -128,7 +153,9 @@ def test_every_demo_quiz_names_its_source_and_licence() -> None:
 # ── The running demo ──────────────────────────────────────────────────────────────────────────
 
 
-async def test_anyone_can_browse_and_retake_the_demo_quizzes(demo: httpx.AsyncClient) -> None:
+async def test_anyone_can_browse_the_demo_quizzes_but_not_record_a_round(
+    demo: httpx.AsyncClient,
+) -> None:
     state = (await demo.get("/v1/session")).json()
     assert state == {"password_login": False, "signed_in": False, "demo": True}
     page = (await demo.get("/v1/quizzes")).json()
@@ -138,9 +165,10 @@ async def test_anyone_can_browse_and_retake_the_demo_quizzes(demo: httpx.AsyncCl
     question = quiz["result"]["quiz"]["questions"][0]
     answers = {"answers": [{"question_id": question["id"], "chosen": [0]}]}
     attempt = await demo.post(f"/v1/quizzes/{quiz_id}/attempts", json=answers)
-    assert attempt.status_code == 201
-    # Shared by every visitor until the next reset.
-    assert (await demo.get(f"/v1/quizzes/{quiz_id}")).json()["summary"]["attempt_count"] == 1
+    # One visitor's round is never shown to the others: the web app keeps it in the browser.
+    assert attempt.status_code == 403
+    assert attempt.json()["code"] == "demo_read_only"
+    assert (await demo.get(f"/v1/quizzes/{quiz_id}")).json()["summary"]["attempt_count"] == 0
     assert (await demo.get("/v1/ready")).json() == {"status": "ready"}
 
 
@@ -211,19 +239,14 @@ async def test_a_demo_marks_its_memory_before_writing(
         assert conn.execute("PRAGMA application_id").fetchone()[0] == DEMO_APPLICATION_ID
 
 
-async def test_attempts_are_capped_per_quiz(tmp_path: Path) -> None:
-    store = QuizStore(tmp_path / "m.sqlite", shared=True, max_attempts=2)
-    store.open()
-    quiz = load_demo_quizzes()[0]
-    quiz_id = await store.save(quiz.result, owner="demo", title="t", source_kind="url")
-    answers = AttemptIn.model_validate(
-        {"answers": [{"question_id": quiz.result.quiz.questions[0].id, "chosen": [0]}]}
-    )
-    for _ in range(4):
-        await store.add_attempt(quiz_id, answers, owner="demo")
-    stored = await store.get(quiz_id, owner="demo")
-    assert stored is not None and len(stored.attempts) == 2
-    assert MAX_DEMO_ATTEMPTS >= 50
+async def test_a_demo_restarts_on_its_memory_given_a_relative_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    for _ in range(2):
+        app = create_app(demo_settings(Path("data") / "quiztonic.sqlite"))
+        async with app.router.lifespan_context(app):
+            assert len((await app.state.store.page(owner="demo")).items) == len(load_demo_quizzes())
 
 
 def test_the_reset_runs_at_three_in_the_morning_utc() -> None:
