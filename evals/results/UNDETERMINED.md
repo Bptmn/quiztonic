@@ -371,7 +371,7 @@ export QUIZTONIC_GENERATION__LLM_TIMEOUT_S=180
 Planted defects on `mini` and `fiction` (top-3), and `uncited_true_distractor` on `long`:
 
 ```bash
-uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/2026-12-02_4627ea8a_nojudge_r1.json --from evals/results/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/2026-12-02_4627ea8a_nojudge_r3.json --plant wrong_key --plant true_distractor --plant uncited_true_distractor --per-kind 50
+uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/mini/2026-12-02_4627ea8a_nojudge_r1.json --from evals/results/mini/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/mini/2026-12-02_4627ea8a_nojudge_r3.json --plant wrong_key --plant true_distractor --plant uncited_true_distractor --per-kind 50
 ```
 
 ```bash
@@ -384,7 +384,7 @@ uv run --env-file .env quiztonic replay-verifier --suite long --model openai/gpt
 
 The same with `--full-document` give the whole-document replays. On `mini`, there are two differences:
 - the whole-document replay covers the 6 older runs and the 3 `4627ea8a` runs, with `--per-kind 60`;
-- replay `ae17f0ae` covers only the older runs (`evals/results/2026-12-0[12]_*_nojudge_r[123].json`, excluding `4627ea8a`).
+- replay `ae17f0ae` covers only the older runs (`evals/results/mini/2026-12-0[12]_*_nojudge_r[123].json`, excluding `4627ea8a`).
 
 Blind solver (the `RUNS` and `REPS` variables list the 8 runs and the replays of the "Data" table):
 
@@ -399,7 +399,7 @@ uv run --env-file .env quiztonic blind-solve --model deepseek/deepseek-v4-flash-
 Whole-document replays of runs r2 and r3, for escalation on the runs (likewise on `fiction` with `--suite fiction`):
 
 ```bash
-uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/2026-12-02_4627ea8a_nojudge_r3.json --full-document
+uv run --env-file .env quiztonic replay-verifier --model openai/gpt-oss-120b --budget-usd 0.10 --from evals/results/mini/2026-12-02_4627ea8a_nojudge_r2.json --from evals/results/mini/2026-12-02_4627ea8a_nojudge_r3.json --full-document
 ```
 
 Recomputation of every rule and of escalation, offline:

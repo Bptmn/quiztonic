@@ -237,11 +237,11 @@ MVP exit criteria ([product.md](product.md) §10.2), checked on 2026-11-27 on th
 | Criterion | State | Evidence |
 |---|---|---|
 | Verified quiz from a text and from a PDF, in Docker, with `single` and `multiple` | ✅ | Docker image started by `docker compose`. Markdown (`plate_tectonics.md`): 200, 6/6 questions (3 `single`, 3 `multiple`), 65 s, $0.016; PDF (`photosynthese.pdf`): 200, 5/5 (3 `single`, 2 `multiple`), 106 s, $0.017. Full cost and citations present in both cases. |
-| 100% valid citations, no 500 error on the minimal evaluation | ✅ | 100% valid citations and no error on the 4 documents (`evals/results/2026-11-27_6e97ef0b.md`). |
+| 100% valid citations, no 500 error on the minimal evaluation | ✅ | 100% valid citations and no error on the 4 documents (`evals/results/mini/2026-11-27_6e97ef0b.md`). |
 | Real cost and latency in every report | ✅ | `report.cost` (total, per task, `complete`) and `report.latency_ms` in every response and every evaluation report. |
 | One LangSmith trace per generation | ⏳ | Tracing is wired (`trace_id` returned, root run `quiz_generation`), and an offline test checks that a generation gives exactly one trace, regenerations, blind check and replacements included. The check in real conditions remains to be done: the LangSmith free quota was exhausted on December 2 by the measurement tools, which no longer trace by default. |
 | Green CI (lint, typing, tests, Docker build, secret scan) | ⏳ | Local equivalent: `ruff check`, `ruff format --check`, `mypy --strict`, 391 tests and `docker build` pass. CI on GitHub: waiting for the first push. |
-| Versioned reference measurement | ✅ | `evals/results/2026-11-27_30d59308.{json,md}` (reference) and `2026-11-27_6e97ef0b.{json,md}` (final configuration). |
+| Versioned reference measurement | ✅ | `evals/results/mini/2026-11-27_30d59308.{json,md}` (reference) and `2026-11-27_6e97ef0b.{json,md}` (final configuration). |
 
 ### First measurements (`mini` suite)
 
