@@ -347,6 +347,11 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
 .library-actions .btn { min-height: 42px; font-size: 15px; padding: 0 16px; border-radius: 12px; }
 .library-actions .link-btn { margin-left: auto; font-size: 14px; }
 .memory-note { font-size: 14px; color: var(--muted); }
+.demo-start { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 20px 24px; background: var(--marker-soft); }
+.demo-start h2 { margin: 0 0 4px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.demo-start p { margin: 0; max-width: 560px; }
+.demo-start-btn { font-size: 19px; min-height: 58px; padding: 0 28px; }
+@media (max-width: 560px) { .demo-start { padding: 16px; } .demo-start-btn { width: 100%; } }
 .numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
 .number { padding: 14px 18px; display: grid; gap: 2px; border-radius: 18px; box-shadow: 4px 4px 0 var(--shadow); }
 .number b { font-size: 34px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
@@ -365,7 +370,7 @@ textarea.comment { width: 100%; min-height: 3rem; padding: 10px 12px; border-rad
 .sort select { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); }
 .library-count { color: var(--muted); }
 @media (max-width: 560px) {
-  .numbers { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+  .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .number { padding: 10px 12px; border-radius: 14px; box-shadow: 3px 3px 0 var(--shadow); }
   .number b { font-size: 24px; }
   .number span { font-size: 13px; line-height: 1.25; }

@@ -6,10 +6,11 @@ import type { ProblemInfo } from "./components/ProblemBox";
 import { ProblemBox } from "./components/ProblemBox";
 import { dateText } from "./lib/format";
 import { readDefaults } from "./lib/defaults";
+import { recordRound, roundsOf } from "./lib/demoRounds";
 import { readInitialKey, rememberKey } from "./lib/key";
 import { clearDraft, loadDraft, newReview, reviewModeOn, saveDraft, sha256Hex, submission, type QuestionReview } from "./lib/review";
 import { href, navigate, useRoute, type Route } from "./lib/router";
-import { attemptAnswers, newSession, restart, sourceName, type Session } from "./lib/session";
+import { attemptAnswers, isRight, newSession, restart, sourceName, type Session } from "./lib/session";
 import { INITIAL_SETUP, MissingInput, buildOptions, captureSource, type SetupState } from "./lib/setup";
 import { Library } from "./views/Library";
 import { Login } from "./views/Login";
@@ -43,14 +44,16 @@ function problemOf(error: unknown): ProblemInfo {
   return { title: "Something went wrong", detail: error instanceof Error ? error.message : String(error) };
 }
 
-/** A stored quiz opened for review: the answers of its last round, revealed. */
-function reviewSession(stored: StoredQuiz): Session {
+/** A stored quiz opened for review: the answers of its last round, revealed (on the demo, the
+ * last round kept in this browser). */
+function reviewSession(stored: StoredQuiz, demo: boolean): Session {
   const session = newSession(stored.result, {
     source: { kind: "stored", title: stored.summary.title },
     quizId: stored.summary.id,
     attempt: "done",
   });
-  const last = stored.attempts[0];
+  const mine = demo ? roundsOf(stored.summary.id) : null;
+  const last = demo ? (mine ? { created_at: mine.lastAt, answers: mine.answers } : undefined) : stored.attempts[0];
   const chosen = Object.fromEntries((last?.answers ?? []).map((a) => [a.question_id, a.chosen]));
   const answers = { ...session.answers };
   for (const question of stored.result.quiz.questions) {
@@ -92,6 +95,7 @@ export function App() {
   // On the demo, anyone passes: the calls go without a key or a cookie.
   const open = auth.signedIn || auth.demo;
   const authed = Boolean(apiKey) || open;
+  const demo = auth.demo;
 
   // Does this server sign browsers in with a password, and is this one signed in?
   useEffect(() => {
@@ -159,7 +163,7 @@ export function App() {
     getQuiz(apiKey, storedId).then(
       (quiz) => {
         if (cancelled) return;
-        setSession(reviewSession(quiz));
+        setSession(reviewSession(quiz, demo));
         setReviewStatus(null);
         setStored({ id: storedId, problem: null });
       },
@@ -170,7 +174,7 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [storedId, apiKey, authed, sessionEnded]);
+  }, [storedId, apiKey, authed, sessionEnded, demo]);
 
   const unsavedReview = Boolean(reviewMode && session?.review && !session.saved);
 
@@ -250,7 +254,14 @@ export function App() {
   function showResults() {
     if (!session) return;
     navigate({ name: "results" });
-    if (session.quizId && session.attempt === "pending") {
+    if (session.quizId && session.attempt === "pending" && demo) {
+      // The demo records nothing on the server: the round stays in this browser (C-75).
+      const questions = session.result.quiz.questions;
+      const score = questions.filter((q) => isRight(q, session.answers[q.id])).length;
+      const kept = recordRound(session.quizId, score, attemptAnswers(session));
+      const memoryNote = kept ? `Kept in this browser only, with this score (${score} out of ${questions.length}).` : "This browser does not keep scores (private window or storage turned off).";
+      setSession({ ...session, attempt: "done", memoryNote });
+    } else if (session.quizId && session.attempt === "pending") {
       const id = session.quizId;
       const answers = attemptAnswers(session);
       setSession({ ...session, attempt: "done", memoryNote: "" });
@@ -339,6 +350,7 @@ export function App() {
       <Results
         session={session}
         reviewMode={reviewMode}
+        demo={demo}
         review={reviewPanel}
         onReplay={(indices) => {
           setSession(restart(session, indices));
@@ -384,6 +396,7 @@ export function App() {
         <Quiz
           session={session}
           reviewMode={reviewMode}
+          demo={demo}
           onChoose={choose}
           onCheck={check}
           onGo={(pos) => setSession((s) => (s && pos >= 0 && pos < s.order.length ? { ...s, pos } : s))}
@@ -400,8 +413,7 @@ export function App() {
         <Library
           apiKey={apiKey}
           signedIn={open}
-          demo={auth.demo}
-          onDemoBlocked={() => setDemoAction("delete")}
+          demo={demo}
           problem={libraryProblem}
           onNew={() => go({ name: "setup" })}
           onReview={(id) => {

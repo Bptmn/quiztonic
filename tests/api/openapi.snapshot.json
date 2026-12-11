@@ -1724,6 +1724,16 @@
             },
             "description": "Missing or invalid API key."
           },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Refused on the public demo instance (demo_read_only)."
+          },
           "404": {
             "content": {
               "application/problem+json": {

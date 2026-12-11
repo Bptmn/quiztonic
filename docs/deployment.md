@@ -252,9 +252,10 @@ A demo instance is the same image with `QUIZTONIC_DEMO=true`: a public showcase 
 
 - **The quizzes:** the files in [`src/quiztonic/api/demo_quizzes/`](../src/quiztonic/api/demo_quizzes/LICENSE.md), ten quizzes made once by QuizTonic itself from Wikipedia articles, five in French and five in English, each mixing the three levels. Their licence and sources are in that folder's `LICENSE.md`.
 - **Curated by hand:** after generation, questions that could be answered from the options alone, that rest on a doubtful fact or that repeat another were removed (6 to 9 questions remain per quiz), the best are first, and a few got a light edit the cited quote still supports. Each file's `curation` entry lists what was removed or edited and why, the original question count, and the generated id of each question; the report counts the kept questions only ("8 of 8"), while its coverage, cost and time are those of the generation. The demo lists the quizzes in file-name order, so the `NN-` prefix sets the library order, strongest first.
-- **Retaking:** a visitor's score is recorded and shared with every other visitor until the next reset (at most 200 attempts per quiz are kept).
-- **Refused, with a dialog that explains why and links to this guide:** making a quiz (it would cost money), deleting a quiz or all of them. The API refuses them too, with 403 `demo_read_only` ([api.md](api.md#a-demo-instance)), so a script gets no further than the page.
-- **A banner** on every screen says it is a demo, that the data resets every night, and links here.
+- **A sample quiz first:** "My quizzes" opens with a "Try a sample quiz" button on the first quiz of the list, and after each answer the quote that proves it is shown open.
+- **Retaking:** a visitor's rounds and scores stay in their own browser (`localStorage`), never on the server, so no visitor sees another's (C-75). "My quizzes" shows facts about the quizzes (how many, how many questions, what each cost to make) and the visitor's own rounds.
+- **Refused, with a dialog that explains why and links to this guide:** making a quiz (it would cost money). Deleting is not offered. The API refuses generation, deletion and recording an attempt with 403 `demo_read_only` ([api.md](api.md#a-demo-instance)), so a script gets no further than the page.
+- **A banner** on every screen says it is a demo, that scores stay in the browser and the quizzes reset every night, and links here.
 - **The reset:** at every start and every night at 03:00 UTC, the memory is emptied and the demo quizzes are written again, dated from the reset. A task inside the API does it; there is no cron.
 
 **What it refuses to start with:**

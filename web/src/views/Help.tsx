@@ -56,7 +56,7 @@ export function Help({ demo, memory }: { demo: boolean; memory: boolean }) {
             <summary>Is my document kept?</summary>
             <p>
               {demo
-                ? "This public demo makes no quiz: it shows quizzes made beforehand from Wikipedia articles, and everyone's scores reset every night."
+                ? "This public demo makes no quiz: it shows quizzes made beforehand from Wikipedia articles. Your scores stay in this browser, never on the server."
                 : memory
                   ? "No: the document is read for the quiz, then forgotten. The quiz and your scores are kept on this server, so that you can review or retake it; My quizzes deletes them whenever you want."
                   : "No: the document is read for the quiz, then forgotten, and this server keeps no quiz either."}

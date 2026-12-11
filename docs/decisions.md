@@ -1785,10 +1785,10 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 
 - **One strict flag:** only `true` or `false`, so a typo neither opens nor closes a public instance by surprise.
 - **Fail closed on secrets:** a demo refuses to start with `OPENROUTER_API_KEY`, client key hashes, the instance password or a LangSmith key. It needs none (it calls no model), and anything set on an instance open to anyone would be exposed. The OpenRouter key stays required everywhere else.
-- **One gate:** every request passes as the key id `demo`; the gate answers 403 `demo_read_only` to every POST but an attempt, before the body is read, and the generation and deletion routes refuse again on their own. The web app explains the refusal in a dialog, but the API is what refuses.
+- **One gate:** every request passes as the key id `demo`; the gate answers 403 `demo_read_only` to every POST (attempts included since C-75), before the body is read, and the generation, deletion and attempt routes refuse again on their own. The web app explains the refusal in a dialog, but the API is what refuses.
 - **Real quizzes, committed as data:** ten quizzes made once by QuizTonic from Wikipedia articles (five French, five English, every level), by `scripts/make_demo_quizzes.py`, which focuses each quiz on the article's own sections (not its references, bibliography or "popular culture" lists) and checks each quote against the text it read; then curated by hand, since a showcase's first cards must show the product at its best: questions answerable from the options alone, resting on a doubtful fact or repeating another are removed and the best come first, each file recording what changed and the original count (`curation`) while its report counts the kept questions; stored as `QuizResult` JSON in `src/quiztonic/api/demo_quizzes/` under CC BY-SA 4.0, like their sources. Not the bench-v1 documents: those are measurement data, and a showcase should be general-interest.
 - **The memory is guarded and reset:** the demo writes its mark in the SQLite header (`application_id`) before any quiz, and refuses a file that holds quizzes without it. At startup and every night at 03:00 UTC, a task inside the API empties the memory and writes the quizzes again through `QuizStore.save`, dated from the reset.
-- **Shared attempts:** every visitor sees the scores of the others until the reset, which shows that the quizzes are played; at most 200 attempts per quiz are kept.
+- **Attempts:** replaced by C-75: each visitor's rounds stay in their browser.
 - **Deployment:** a second Dokploy application from `main`, with its own volume and domain (`demo.quiztonic.bvelabs.dev`) and no secret, so the demo always shows the current code.
 
 **Alternatives set aside:**
@@ -1797,12 +1797,10 @@ The interface served next to the API is the product's app, not a demo ([api.md](
 - A SQL dump of a real memory: it bypasses the app's own write paths and its schema migrations, and would carry dates and owners from another instance.
 - Generation on a capped key: every visitor would spend the maintainer's money, and the instance would need the rate limits and egress firewall a shared instance needs ([operations.md](operations.md#deploying-a-shared-instance-not-decided-yet)).
 - Refusals made in the web app only: a script calls the API directly.
-- Attempts kept in the browser only: more code in the app for a showcase whose data resets every night anyway.
+- Attempts kept in the browser only: set aside at first, adopted by C-75.
 
 **Limits accepted:**
 
-- Anyone can post attempts, with no rate limit: the scores shown can be skewed until the next reset; the 64 KiB body cap and the 200 attempts kept per quiz bound what is written.
-- A visitor sees the answers other visitors ticked (the last attempt of a quiz); attempts carry no name, address or other personal data.
 - Reads have no rate limit of their own: the reverse proxy is the protection against floods.
 - The nightly reset runs in the API process, so the demo runs a single process, as the image does by default.
 - The quizzes show the articles as they were on the day they were generated.
@@ -1822,3 +1820,20 @@ The web app's Settings page (`/app/settings`) holds choices that belong to one p
 - Preferences stored on the server per key: a single shared memory has no notion of person, and the demo would share them between visitors.
 - A theme switch with no stored choice: it would reset at every visit.
 
+#### C-75 — The demo records no round: each visitor's scores stay in their browser
+
+*Decided 2026-12-11, from an outside review of the demo as a recruiter would see it.*
+
+On a demo instance (C-72) the API refuses `POST /v1/quizzes/{id}/attempts` with 403 `demo_read_only`, like every other POST, and the web app keeps each visitor's rounds in `localStorage` (`web/src/lib/demoRounds.ts`): count, last and best score, and the last answers for Review. "My quizzes" shows facts about the quizzes (how many, how many questions, the model cost per quiz) and the visitor's own rounds, never another visitor's ([api.md](api.md#a-demo-instance)).
+
+**Why:** shared scores worked against the showcase. A visitor who answered one question and opened the results recorded 1 out of 10, and every later visitor saw "10 % best score, on average" until the nightly reset; before any round, "0 rounds played" suggested nobody came. Anyone with a script could also write what all visitors see.
+
+- **The demo writes nothing for its visitors:** the memory changes only at the reset, so the attempt cap C-72 needed is gone from `QuizStore`.
+- **Rounds follow the quiz ids,** which change at every reset: rounds of quizzes no longer listed are dropped, as the banner says ("the quizzes reset every night").
+
+**Alternatives set aside:**
+
+- Count only full rounds on the server: still one visitor's score shown to all, and still writable by a script.
+- Remove the numbers from the demo: "My quizzes" would lose the facts that sell the product (questions checked, cost per quiz).
+
+**Limits accepted:** a visitor's rounds do not follow them to another browser, and a private window keeps them until it closes (the results say so when the browser refuses storage).

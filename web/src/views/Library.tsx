@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ApiError, deleteAllQuizzes, deleteQuiz, listAllQuizzes, listQuizzes } from "../api/client";
 import type { QuizSummary } from "../api/types";
 import { ProblemBox, type ProblemInfo } from "../components/ProblemBox";
+import { withLocalRounds } from "../lib/demoRounds";
 import { dateText, plural } from "../lib/format";
 import { ALL_QUIZZES, libraryNumbers, viewQuizzes, type ListView, type Show, type Sort } from "../lib/library";
 
@@ -11,9 +12,8 @@ interface Props {
   apiKey: string;
   /** Signed in with the instance password: the calls go with the session cookie. */
   signedIn: boolean;
-  /** The public demo: deleting is refused, so the buttons explain why instead. */
+  /** The public demo: a sample quiz first, rounds from this browser, no delete buttons (C-75). */
   demo?: boolean;
-  onDemoBlocked?: () => void;
   onNew: () => void;
   onReview: (id: string) => void;
   onRetake: (id: string) => void;
@@ -35,7 +35,7 @@ function privacyText(days: number | null): string {
   return `Your quizzes are kept on this QuizTonic server ${kept}: the questions, the answers, the quotes from your document and your scores. The document itself is never kept.`;
 }
 
-export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
+export function Library({ apiKey, signedIn, demo = false, onNew, onReview, onRetake, onDeleted, onMemoryDisabled, problem: outside }: Props) {
   const [items, setItems] = useState<QuizSummary[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [retention, setRetention] = useState<number | null | undefined>(undefined);
@@ -50,7 +50,7 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
     setProblem(null);
     try {
       const page = await listQuizzes(apiKey, from);
-      setItems((current) => [...current, ...page.items]);
+      setItems((current) => [...current, ...(demo ? withLocalRounds(page.items) : page.items)]);
       setCursor(page.next_cursor);
     } catch (error) {
       setProblem(problemOf(error));
@@ -74,7 +74,7 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
     listAllQuizzes(apiKey).then(
       (page) => {
         if (cancelled) return;
-        setItems(page.items);
+        setItems(demo ? withLocalRounds(page.items) : page.items);
         setCursor(page.next_cursor);
         setRetention(page.retention_days);
         setLoading(false);
@@ -89,13 +89,9 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
     return () => {
       cancelled = true;
     };
-  }, [apiKey, authed]);
+  }, [apiKey, authed, demo]);
 
   async function remove(item: QuizSummary) {
-    if (demo) {
-      onDemoBlocked?.();
-      return;
-    }
     if (!window.confirm(`Delete "${item.title}" and its scores? This cannot be undone.`)) return;
     try {
       await deleteQuiz(apiKey, item.id);
@@ -107,10 +103,6 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
   }
 
   async function removeAll() {
-    if (demo) {
-      onDemoBlocked?.();
-      return;
-    }
     if (!window.confirm("Delete every quiz kept on this server, with their scores? This cannot be undone.")) return;
     try {
       await deleteAllQuizzes(apiKey);
@@ -129,6 +121,8 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
   const empty = !loading && !problem && authed && items.length === 0;
   const shownItems = viewQuizzes(items, view);
   const filtered = view.query.trim() !== "" || view.show !== "all";
+  // The demo's sample: the first quiz in the order the server lists them.
+  const sample = items[0];
 
   return (
     <div className="library">
@@ -136,12 +130,25 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
         <h1 ref={heading} className="headline" tabIndex={-1}>
           My <mark>quizzes</mark>
         </h1>
-        {items.length > 0 ? (
+        {items.length > 0 && !demo ? (
           <button type="button" className="btn btn-primary" onClick={onNew}>
             Make a new quiz
           </button>
         ) : null}
       </div>
+      {demo && sample && !loading ? (
+        <section className="sheet demo-start" aria-labelledby="demo-start-title">
+          <div>
+            <h2 id="demo-start-title">New here? Start with one quiz</h2>
+            <p className="muted">
+              {plural(sample.question_count, "question")} on <strong>{sample.title}</strong>. After each answer, the quote from the article that proves it.
+            </p>
+          </div>
+          <button type="button" className="btn btn-primary demo-start-btn" onClick={() => onRetake(sample.id)}>
+            Try a sample quiz
+          </button>
+        </section>
+      ) : null}
       {items.length > 0 && !loading ? <Numbers items={items} demo={demo} /> : null}
       {retention !== undefined && !demo ? <p className="note serif">{privacyText(retention)}</p> : null}
       {shown ? <ProblemBox problem={shown} /> : null}
@@ -205,9 +212,11 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
               <button type="button" className="btn btn-primary" onClick={() => onRetake(item.id)} aria-label={`Retake ${item.title}`}>
                 Retake
               </button>
-              <button type="button" className="link-btn" onClick={() => void remove(item)} aria-label={`Delete ${item.title}`}>
-                Delete
-              </button>
+              {demo ? null : (
+                <button type="button" className="link-btn" onClick={() => void remove(item)} aria-label={`Delete ${item.title}`}>
+                  Delete
+                </button>
+              )}
             </div>
           </li>
         ))}
@@ -227,7 +236,7 @@ export function Library({ apiKey, signedIn, demo = false, onDemoBlocked, onNew, 
             Show older quizzes
           </button>
         ) : null}
-        {items.length > 0 && !loading ? (
+        {items.length > 0 && !loading && !demo ? (
           <button type="button" className="link-btn danger" onClick={() => void removeAll()}>
             Delete every quiz
           </button>
@@ -249,13 +258,14 @@ function dollars(amount: number, digits: number): string {
   return `$${amount.toFixed(digits)}`;
 }
 
-/** The numbers over every kept quiz; on the demo, those of every visitor. */
+/** The numbers over every kept quiz; on the demo, what the quizzes are and this browser's rounds. */
 function Numbers({ items, demo }: { items: QuizSummary[]; demo: boolean }) {
+  if (demo) return <DemoNumbers items={items} />;
   const n = libraryNumbers(items);
   return (
     <section className="numbers" aria-labelledby="numbers-title">
       <h2 id="numbers-title" className="sr-only">
-        {demo ? "This demo's numbers, shared by every visitor" : "Your numbers"}
+        Your numbers
       </h2>
       <div className="sheet number">
         <b>{n.quizzes}</b>
@@ -274,13 +284,49 @@ function Numbers({ items, demo }: { items: QuizSummary[]; demo: boolean }) {
         <span>best score, on average</span>
         <small>{n.perfect ? `${quizCount(n.perfect)} at 100 %` : "None at 100 % yet"}</small>
       </div>
-      {demo ? null : (
-        <div className="sheet number">
-          <b>{dollars(n.costUsd, 2)}</b>
-          <span>spent on AI models</span>
-          <small>about {dollars(n.costUsd / n.quizzes, 3)} a quiz</small>
-        </div>
-      )}
+      <div className="sheet number">
+        <b>{dollars(n.costUsd, 2)}</b>
+        <span>spent on AI models</span>
+        <small>about {dollars(n.costUsd / n.quizzes, 3)} a quiz</small>
+      </div>
+    </section>
+  );
+}
+
+/** The demo's numbers: facts about its quizzes, and the rounds kept in this browser (C-75),
+ * never another visitor's. */
+function DemoNumbers({ items }: { items: QuizSummary[] }) {
+  const n = libraryNumbers(items);
+  const questions = items.reduce((sum, item) => sum + item.question_count, 0);
+  return (
+    <section className="numbers" aria-labelledby="numbers-title">
+      <h2 id="numbers-title" className="sr-only">
+        These quizzes, and your rounds in this browser
+      </h2>
+      <div className="sheet number">
+        <b>{n.quizzes}</b>
+        <span>{n.quizzes === 1 ? "quiz made" : "quizzes made"}</span>
+        <small>
+          {n.french} French · {n.english} English
+        </small>
+      </div>
+      <div className="sheet number">
+        <b>{questions}</b>
+        <span>questions, each one checked</span>
+        <small>by a second AI model, against the article</small>
+      </div>
+      <div className="sheet number">
+        <b>{dollars(n.costUsd / n.quizzes, 3)}</b>
+        <span>in AI models per quiz</span>
+        <small>
+          {dollars(n.costUsd, 2)} for all {n.quizzes}
+        </small>
+      </div>
+      <div className="sheet number number-marker">
+        <b>{n.rounds}</b>
+        <span>{n.rounds === 1 ? "round you played" : "rounds you played"}</span>
+        <small>{n.averageBest === null ? "Kept in this browser only" : `Best score ${percent(n.averageBest)} on average`}</small>
+      </div>
     </section>
   );
 }

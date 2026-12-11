@@ -50,6 +50,15 @@ async def test_app_page_loads_its_built_script_and_styles(api_client: httpx.Asyn
         assert r.headers["content-type"].startswith(expected)
 
 
+async def test_app_page_has_a_link_preview(api_client: httpx.AsyncClient) -> None:
+    page = (await api_client.get("/app")).text
+    # Shared links show the landing page's image: an absolute URL, since crawlers fetch it
+    # from anywhere, and a <meta> the page itself never loads, so the CSP is unchanged.
+    for tag in ("og:title", "og:description", "og:image", "twitter:card", "twitter:image"):
+        assert re.search(rf'<meta (?:property|name)="{tag}" content="[^"]+"', page), tag
+    assert '"https://quiztonic.bvelabs.dev/og.png"' in page
+
+
 async def test_app_page_is_self_contained(api_client: httpx.AsyncClient) -> None:
     r = await api_client.get("/app")
     page = r.text

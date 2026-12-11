@@ -8,6 +8,8 @@ import { isRight, type Session } from "../lib/session";
 interface Props {
   session: Session;
   reviewMode: boolean;
+  /** The public demo: no trace id, which means nothing to a visitor. */
+  demo?: boolean;
   onReplay: (indices: number[]) => void;
   onRetake: () => void;
   onNewDocument: () => void;
@@ -22,7 +24,7 @@ function scoreTitle(ratio: number): string {
   return "Let's look again";
 }
 
-export function Results({ session, reviewMode, onReplay, onRetake, onNewDocument, onOpenCard, review }: Props) {
+export function Results({ session, reviewMode, demo = false, onReplay, onRetake, onNewDocument, onOpenCard, review }: Props) {
   const questions = session.result.quiz.questions;
   const right = questions.filter((q) => isRight(q, session.answers[q.id])).length;
   const ratio = questions.length ? right / questions.length : 0;
@@ -97,7 +99,7 @@ export function Results({ session, reviewMode, onReplay, onRetake, onNewDocument
         </section>
         {reviewMode && review ? <ReviewPanel {...review} /> : null}
       </div>
-      <About result={session.result} />
+      <About result={session.result} demo={demo} />
     </div>
   );
 }
@@ -150,7 +152,7 @@ function AnswerRow({ question, session, onOpen }: { question: Question; session:
   );
 }
 
-function About({ result }: { result: QuizResult }) {
+function About({ result, demo }: { result: QuizResult; demo: boolean }) {
   const report = result.report;
   const fixed = report.regenerations + report.replacements;
   const notes = reportNotes(report);
@@ -209,7 +211,7 @@ function About({ result }: { result: QuizResult }) {
       <a className="download" href={download} download="quiz.json">
         Download the quiz (JSON)
       </a>
-      {report.trace_id ? <p className="trace">trace {report.trace_id}</p> : null}
+      {report.trace_id && !demo ? <p className="trace">trace {report.trace_id}</p> : null}
     </aside>
   );
 }
