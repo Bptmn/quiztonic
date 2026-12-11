@@ -12,7 +12,7 @@ A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitle
 
 Try it without installing anything: the [live demo](https://demo.quiztonic.bvelabs.dev) holds ready-made quizzes to take, with nothing to sign up for.
 
-**[Live demo →](https://demo.quiztonic.bvelabs.dev)** · [Website](https://quiztonic.bvelabs.dev) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation) · [How this was built](#-how-this-was-built) · [Author](#-author)
+**[Live demo →](https://demo.quiztonic.bvelabs.dev)** · [Website](https://quiztonic.bvelabs.dev) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation) · [Author](#-author)
 
 </div>
 
@@ -155,19 +155,6 @@ Start with the guide; the other pages are exhaustive on purpose, for the AI agen
 | [`evals/results/`](evals/results/README.md) | Every measurement and its conclusion |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) | Contributing, with or without a coding agent |
 
-## 🤖 How this was built
-
-QuizTonic went from first commit to public demo in about two weeks, built by one engineer with [Claude Code](https://claude.com/claude-code) working as a team of coding agents. Most commits are co-authored by Claude, and each task ran on its own `claude/…` branch; that is why `AGENTS.md`, `CLAUDE.md` and `.claude/` sit at the root.
-
-The speed comes from the agents; the trust comes from the rules around them:
-
-- **Written rules**: every agent reads [`AGENTS.md`](AGENTS.md), the architecture, the commands and the mistakes not to repeat.
-- **CI on every change**: lint, `mypy --strict`, tests, gitleaks and a Docker build before anything merges.
-- **About 2,000 offline tests** with scripted models, so they run in seconds and cost nothing.
-- **A frozen benchmark**: quality changes are measured on fixed documents, never judged by eye.
-
-Baptiste designed the architecture and the evaluation, reviewed the work and made every decision, each recorded with its reason in [`docs/decisions.md`](docs/decisions.md).
-
 ## 📝 License
 
 Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC0, CC BY, CC BY-SA for some data files, Licence Ouverte, public domain), with attribution in each dataset's `LICENSE.md`.
@@ -175,5 +162,7 @@ Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC
 ## 👋 Author
 
 **Baptiste Veyrard**, freelance AI engineer: LLM agents and workflows, from the first prototype to production.
+
+I built QuizTonic with [Claude Code](https://claude.com/claude-code) used as a team of coding agents (hence the `claude/…` branches and [`AGENTS.md`](AGENTS.md)/`CLAUDE.md` at the root), framed by written rules, CI, about 2,000 offline tests and a frozen benchmark.
 
 Available for freelance LLM and automation projects: [contact me on LinkedIn](https://www.linkedin.com/in/baptiste-veyrard-6315a5a0/) · [GitHub](https://github.com/Bptmn)

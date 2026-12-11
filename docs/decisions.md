@@ -1822,7 +1822,7 @@ The web app's Settings page (`/app/settings`) holds choices that belong to one p
 
 #### C-75 — The demo records no round: each visitor's scores stay in their browser
 
-*Decided 2026-12-11, from an outside review of the demo as a recruiter would see it.*
+*Decided 2026-12-11, to make the public demo clearer for first-time visitors.*
 
 On a demo instance (C-72) the API refuses `POST /v1/quizzes/{id}/attempts` with 403 `demo_read_only`, like every other POST, and the web app keeps each visitor's rounds in `localStorage` (`web/src/lib/demoRounds.ts`): count, last and best score, and the last answers for Review. "My quizzes" shows facts about the quizzes (how many, how many questions, the model cost per quiz) and the visitor's own rounds, never another visitor's ([api.md](api.md#a-demo-instance)).
 
