@@ -1,0 +1,439 @@
+{
+ "title": "Le Système solaire",
+ "source_kind": "url",
+ "source": {
+  "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+  "site": "fr.wikipedia.org",
+  "revision": 241086204,
+  "retrieved": "2026-12-09",
+  "licence": "CC BY-SA 4.0"
+ },
+ "result": {
+  "quiz": {
+   "language": "fr",
+   "questions": [
+    {
+     "id": "q-01",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Une planète géante a une masse d'environ 17 fois celle de la Terre, mais un diamètre équatorial plus petit que celui d'Uranus. De quelle planète s'agit-il ?",
+     "options": [
+      "Neptune",
+      "Saturne",
+      "Jupiter",
+      "Uranus"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Neptune pèse environ 17 masses terrestres et son diamètre est plus petit que celui d'Uranus, par compression gravitationnelle. Saturne, Jupiter et Uranus ne correspondent pas à ces deux caractéristiques combinées.",
+     "citations": [
+      {
+       "passage_id": "p-0065",
+       "page": null,
+       "char_start": 49321,
+       "char_end": 49579,
+       "quote": "Légèrement plus massive qu'Uranus par ses 17 masses terrestres, mais plus petite, son diamètre équatorial étant d'environ 49 500 kilomètres par compression gravitationnelle, elle est en conséquence plus dense — faisant d'elle la planète géante la plus dense.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-02",
+     "type": "single",
+     "difficulty": "hard",
+     "stem": "Quel corps situé au-delà de l'orbite de Neptune est officiellement classé comme planète naine ?",
+     "options": [
+      "Charon",
+      "Triton",
+      "Cérès",
+      "Éris"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Éris se trouve dans la région transneptunienne, au-delà de Neptune, et fait partie des cinq planètes naines officiellement désignées. Cérès est bien une planète naine, mais elle appartient à la ceinture d'astéroïdes, située entre Mars et Jupiter. Charon et Triton sont des satellites naturels, non des planètes naines.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "page": null,
+       "char_start": 4251,
+       "char_end": 4435,
+       "quote": "Quatre planètes naines glacées se trouvent dans la région transneptunienne et sont également appelées plutoïdes : Pluton — auparavant classée comme planète —, Hauméa, Makémaké et Éris.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0009",
+       "page": null,
+       "char_start": 6634,
+       "char_end": 6737,
+       "quote": "En 2021, cinq corps sont officiellement désignés de la sorte : Cérès, Pluton, Éris, Makémaké et Hauméa.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-03",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Un petit satellite naturel en rotation synchrone voit son orbite se rapprocher de sa planète sous l'effet des forces de marée. Que va-t-il finalement lui arriver ?",
+     "options": [
+      "Il se fragmentera une fois passée la limite de Roche",
+      "Il s'éloignera peu à peu de la planète, comme Déimos",
+      "Il gardera une orbite stable grâce à sa rotation synchrone",
+      "Il présentera successivement toutes ses faces à la planète"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Les forces de marée font diminuer l'orbite de Phobos : le satellite se décomposera lorsqu'il aura franchi la limite de Roche. L'éloignement progressif concerne Déimos, et la rotation synchrone signifie au contraire qu'il montre toujours la même face à la planète, sans stabiliser l'orbite.",
+     "citations": [
+      {
+       "passage_id": "p-0044",
+       "page": null,
+       "char_start": 34249,
+       "char_end": 34445,
+       "quote": "mais, du fait des forces de marée avec la planète, l'orbite de Phobos diminue et le satellite se décomposera lorsqu'il aura franchi la limite de Roche, tandis que Déimos s'éloigne progressivement.",
+       "origin": "text_layer",
+       "supports_options": [
+        0,
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      },
+      {
+       "passage_id": "p-0044",
+       "page": null,
+       "char_start": 34161,
+       "char_end": 34326,
+       "quote": "Ceux-ci sont en rotation synchrone — montrant donc toujours la même face à la planète — mais, du fait des forces de marée avec la planète, l'orbite de Phobos diminue",
+       "origin": "text_layer",
+       "supports_options": [
+        2,
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Un planétésimal se forme au-delà de la ligne des glaces, à une distance où l'eau reste à l'état solide. Quelle évolution est la plus probable pour la matière qui le constitue ?",
+     "options": [
+      "Être dispersé par Jupiter, qui empêche son accrétion en ceinture d'astéroïdes",
+      "Devenir une planète rocheuse composée surtout de silicates et de métaux",
+      "Rester un petit corps, faute de pouvoir condenser des glaces",
+      "Croître jusqu'à devenir une planète géante gazeuse qui capture l'hydrogène"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Au-delà de la ligne des glaces, les composés glacés restent solides et permettent la formation de corps assez massifs pour capturer l'hydrogène et l'hélium de la nébuleuse, ce qui conduit à des géantes gazeuses comme Jupiter et Saturne. Les autres issues correspondent au Système solaire interne ou à des effets qui ne concernent pas cette zone.",
+     "citations": [
+      {
+       "passage_id": "p-0110",
+       "page": null,
+       "char_start": 83126,
+       "char_end": 83386,
+       "quote": "Encore plus loin après la ligne des glaces, là où les composés glacés volatils peuvent rester solides, Jupiter et Saturne deviennent des géantes gazeuses et deviennent suffisamment massives pour capturer directement l'hydrogène et l'hélium depuis la nébuleuse.",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Un astronome découvre en 1801 un petit corps situé entre Mars et Jupiter, qu'il prend d'abord pour une planète. Qu'est-ce qui conduit finalement à le reclasser parmi les astéroïdes ?",
+     "options": [
+      "La découverte d'un satellite naturel qui tourne autour de lui",
+      "L'observation de milliers d'objets semblables dans sa zone",
+      "La détection d'une planète plus lointaine qui perturbe son mouvement",
+      "Le calcul montrant qu'il est trop petit pour perturber les planètes géantes"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Des observations ultérieures montrent que de très nombreux objets semblables existent dans la même zone entre Mars et Jupiter, ce qui fait basculer ce corps dans la catégorie des astéroïdes. Les autres réponses correspondent à des raisonnements ou à des objets liés à d'autres corps, comme Pluton ou Uranus, et non à ce cas.",
+     "citations": [
+      {
+       "passage_id": "p-0131",
+       "page": null,
+       "char_start": 98818,
+       "char_end": 98983,
+       "quote": "Des observations ultérieures révèlent qu'en réalité des milliers d'autres objets existent dans cette région, ce qui conduit à leur reclassification comme astéroïdes.",
+       "origin": "text_layer",
+       "supports_options": [
+        1
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Pourquoi la surface de Vénus est-elle, en moyenne, plus chaude que celle des autres planètes du Système solaire, alors que Vénus n'est pas la planète la plus proche du Soleil ?",
+     "options": [
+      "Une couche de nuages qui laisse passer la lumière et réchauffe le sol",
+      "Un champ magnétique qui piège la chaleur émise par le Soleil",
+      "Une rotation très rapide qui répartit uniformément la chaleur solaire",
+      "Une atmosphère épaisse et riche en dioxyde de carbone qui retient la chaleur"
+     ],
+     "correct_indices": [
+      3
+     ],
+     "explanation": "Vénus est la planète la plus chaude parce que son atmosphère très épaisse, composée à plus de 96 % de dioxyde de carbone, produit un effet de serre très intense. Un champ magnétique n'existe pas sur Vénus, sa rotation est lente et ses nuages réfléchissent la lumière au lieu de la laisser atteindre le sol.",
+     "citations": [
+      {
+       "passage_id": "p-0034",
+       "page": null,
+       "char_start": 26773,
+       "char_end": 26994,
+       "quote": "Son importante atmosphère, composée à plus de 96 % de dioxyde de carbone, crée un très grand effet de serre qui en fait la planète la plus chaude du Système solaire par sa température de surface moyenne de 735 K (462 °C).",
+       "origin": "text_layer",
+       "supports_options": [
+        3
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-07",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Quelle est la période commune à laquelle Pluton et Charon tournent autour de leur barycentre ?",
+     "options": [
+      "Environ 6,39 jours",
+      "Moins de quatre heures",
+      "Un peu plus de 300 ans",
+      "Environ 250 ans"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "Pluton et Charon forment un système binaire : chacun des deux objets orbite autour de leur barycentre commun avec une période d'environ 6,39 jours. Les autres durées citées concernent d'autres objets (la révolution de Pluton autour du Soleil, celle de Makémaké, la rotation de Hauméa).",
+     "citations": [
+      {
+       "passage_id": "p-0085",
+       "page": null,
+       "char_start": 65936,
+       "char_end": 66192,
+       "quote": "Ainsi, elle forme en réalité un système binaire avec Pluton, étant donné que le barycentre de leurs orbites ne se situe pas à l'intérieur d'un des deux corps et que chacun des deux objets orbite autour de celui-ci avec la même période d'environ 6,39 jours.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-08",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Quelle sonde a été la première à survoler Jupiter, en 1973 ?",
+     "options": [
+      "Pioneer 10",
+      "Pioneer 11",
+      "Voyager 1",
+      "Galileo"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La sonde Pioneer 10 survole Jupiter en 1973, tandis que Pioneer 11 visite Saturne pour la première fois en 1979.",
+     "citations": [
+      {
+       "passage_id": "p-0137",
+       "page": null,
+       "char_start": 102929,
+       "char_end": 103126,
+       "quote": "La première sonde à explorer les planètes externes et leur système de satellites est *Pioneer 10*, qui survole Jupiter en 1973, tandis que *Pioneer 11* visite Saturne pour la première fois en 1979.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-09",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "Quelle est la distance moyenne entre la Terre et le Soleil qui sert de définition à l'unité astronomique ?",
+     "options": [
+      "Près de 150 millions de kilomètres",
+      "Près de 700 millions de kilomètres",
+      "Près de 15 millions de kilomètres",
+      "Près de 1,5 milliard de kilomètres"
+     ],
+     "correct_indices": [
+      0
+     ],
+     "explanation": "La distance moyenne entre la Terre et le Soleil définit l'unité astronomique, qui vaut par convention près de 150 millions de kilomètres.",
+     "citations": [
+      {
+       "passage_id": "p-0021",
+       "page": null,
+       "char_start": 14917,
+       "char_end": 15054,
+       "quote": "La distance moyenne entre la Terre et le Soleil définit l'unité astronomique, qui vaut par convention près de 150 millions de kilomètres.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Syst%C3%A8me_solaire",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    }
+   ]
+  },
+  "report": {
+   "requested": 9,
+   "delivered": 9,
+   "by_type": {
+    "single": 9,
+    "multiple": 0
+   },
+   "by_difficulty": {
+    "easy": 3,
+    "medium": 5,
+    "hard": 1
+   },
+   "attempts": 12,
+   "regenerations": 2,
+   "replacements": 0,
+   "first_pass_rejections": 2,
+   "rejections": {
+    "blind_defensible": 1,
+    "difficulty_matches": 1
+   },
+   "blind_check": {
+    "checked": 3,
+    "rejected": 1,
+    "failed": 0
+   },
+   "coverage": 1.0,
+   "cost": {
+    "total_usd": 0.027877384000000005,
+    "complete": false,
+    "by_task": {
+     "embeddings": {
+      "cost_usd": 0.0007323999999999997,
+      "input_tokens": 36620,
+      "output_tokens": 0,
+      "calls": 24,
+      "estimated": false
+     },
+     "generation": {
+      "cost_usd": 0.018565180000000004,
+      "input_tokens": 113113,
+      "output_tokens": 22962,
+      "calls": 12,
+      "estimated": false
+     },
+     "verification": {
+      "cost_usd": 0.006930864,
+      "input_tokens": 27952,
+      "output_tokens": 14306,
+      "calls": 15,
+      "estimated": false
+     },
+     "blind": {
+      "cost_usd": 0.00164894,
+      "input_tokens": 5728,
+      "output_tokens": 4410,
+      "calls": 3,
+      "estimated": false
+     }
+    },
+    "provider_billed_usd": 0.018565180000000004
+   },
+   "latency_ms": 53807,
+   "models": {
+    "generation": "anthropic/claude-haiku-5.5",
+    "verification": "openai/gpt-oss-120b",
+    "blind": "deepseek/deepseek-v4-flash-0731",
+    "embeddings": "openai/text-embedding-3-small"
+   },
+   "seed": 884312539,
+   "partial_reason": null,
+   "warnings": [
+    "cost_incomplete"
+   ],
+   "skipped_pages": [],
+   "damaged_pages": [],
+   "ocr_pages": [],
+   "ocr_failed_pages": [],
+   "request_id": "demo-systeme-solaire",
+   "trace_id": "01a25cc7-ae83-762a-aab7-33a84cd8bcb8"
+  }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-05",
+   "q-02": "q-01",
+   "q-03": "q-04",
+   "q-04": "q-08",
+   "q-05": "q-09",
+   "q-06": "q-03",
+   "q-07": "q-06",
+   "q-08": "q-10",
+   "q-09": "q-02"
+  },
+  "removed": [
+   {
+    "id": "q-07",
+    "reason": "jargon-heavy and a second question on Eris"
+   }
+  ],
+  "edited": []
+ }
+}

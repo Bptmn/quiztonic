@@ -62,38 +62,6 @@
      "id": "q-02",
      "type": "single",
      "difficulty": "medium",
-     "stem": "Après la mort de sa sœur Zofia puis de sa mère, quelle a été l'évolution des convictions religieuses de Maria Skłodowska ?",
-     "options": [
-      "Elle a renforcé sa foi catholique, en se tournant vers la pratique religieuse de sa mère.",
-      "Elle est devenue athée, comme son père, et a cessé toute réflexion religieuse.",
-      "Elle a perdu sa foi catholique et est devenue agnostique.",
-      "Elle a gardé sa foi catholique, tout en rejetant la religion de son père."
-     ],
-     "correct_indices": [
-      2
-     ],
-     "explanation": "Les deuils successifs de Maria lui font perdre sa foi catholique et la conduisent à l'agnosticisme, position distincte de l'athéisme de son père.",
-     "citations": [
-      {
-       "passage_id": "p-0005",
-       "page": null,
-       "char_start": 3413,
-       "char_end": 3596,
-       "quote": "Le père de Maria est athée, sa mère catholique fervente. Les décès de sa sœur Zofia puis de sa mère lui font perdre sa foi dans la religion catholique et l'amène à devenir agnostique.",
-       "origin": "text_layer",
-       "supports_options": [
-        2
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-03",
-     "type": "single",
-     "difficulty": "medium",
      "stem": "Deux échantillons contiennent la même quantité d'uranium, l'un sous forme de poudre fine et l'autre sous forme de bloc compact. Que peut-on conclure de leurs activités radioactives mesurées par Marie Curie ?",
      "options": [
       "Leur activité sera identique, car elle ne dépend pas de l'état physique du matériau.",
@@ -123,73 +91,27 @@
      ]
     },
     {
-     "id": "q-04",
+     "id": "q-03",
      "type": "single",
-     "difficulty": "easy",
-     "stem": "À quoi le nom du polonium, élément découvert par Marie et Pierre Curie, fait-il référence ?",
+     "difficulty": "medium",
+     "stem": "Après la mort de sa sœur Zofia puis de sa mère, quelle a été l'évolution des convictions religieuses de Maria Skłodowska ?",
      "options": [
-      "Le nom de Henri Becquerel, pionnier des radiations",
-      "La région de Bohême, d'où vient la pechblende",
-      "La ville de Sèvres, où Marie Curie enseigne",
-      "Le pays d'origine de l'élément, la Pologne"
-     ],
-     "correct_indices": [
-      3
-     ],
-     "explanation": "Le polonium est nommé par l'Académie des sciences en référence à son pays d'origine, la Pologne. Les autres réponses renvoient à des éléments du texte (la Bohême, Becquerel, Sèvres) qui ne sont pas à l'origine du nom de l'élément.",
-     "citations": [
-      {
-       "passage_id": "p-0013",
-       "page": null,
-       "char_start": 9746,
-       "char_end": 9846,
-       "quote": "L'élément est nommé ainsi par l'Académie des sciences en référence à son pays d'origine, la Pologne.",
-       "origin": "text_layer",
-       "supports_options": [
-        3
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-05",
-     "type": "single",
-     "difficulty": "hard",
-     "stem": "Pourquoi Marie Curie a-t-elle fait don à l'université de Varsovie du gramme de radium qu'elle a reçu en 1929 ?",
-     "options": [
-      "Parce que la collecte de 1921 avait été organisée au profit de l'université de Varsovie",
-      "Parce qu'elle avait été naturalisée française par son mariage avec Pierre Curie",
-      "Parce qu'elle voulait faire profiter la Pologne, son pays natal, du radium obtenu grâce aux dons américains",
-      "Parce que l'usine de Pittsburgh lui avait cédé ce gramme sans contrepartie"
+      "Elle a renforcé sa foi catholique, en se tournant vers la pratique religieuse de sa mère.",
+      "Elle est devenue athée, comme son père, et a cessé toute réflexion religieuse.",
+      "Elle a perdu sa foi catholique et est devenue agnostique.",
+      "Elle a gardé sa foi catholique, tout en rejetant la religion de son père."
      ],
      "correct_indices": [
       2
      ],
-     "explanation": "Le gramme de 1929 a été obtenu grâce aux femmes américaines, puis donné à l'université de Varsovie. Marie Curie, qui n'a jamais perdu son sentiment d'identité polonaise, a ainsi choisi d'en faire bénéficier son pays d'origine. Le don relie donc deux faits situés dans des passages distincts : l'origine du radium et son attachement à la Pologne.",
+     "explanation": "Les deuils successifs de Maria lui font perdre sa foi catholique et la conduisent à l'agnosticisme, position distincte de l'athéisme de son père.",
      "citations": [
       {
-       "passage_id": "p-0027",
+       "passage_id": "p-0005",
        "page": null,
-       "char_start": 21309,
-       "char_end": 21444,
-       "quote": "En 1929, toujours grâce aux femmes américaines, elle reçoit un nouveau gramme de radium, dont elle fait don à l'université de Varsovie.",
-       "origin": "text_layer",
-       "supports_options": [
-        2
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0028",
-       "page": null,
-       "char_start": 21642,
-       "char_end": 21765,
-       "quote": "Malgré sa naturalisation française liée à son mariage, Marie Curie n'a jamais perdu le sentiment de son identité polonaise.",
+       "char_start": 3413,
+       "char_end": 3596,
+       "quote": "Le père de Maria est athée, sa mère catholique fervente. Les décès de sa sœur Zofia puis de sa mère lui font perdre sa foi dans la religion catholique et l'amène à devenir agnostique.",
        "origin": "text_layer",
        "supports_options": [
         2
@@ -201,39 +123,7 @@
      ]
     },
     {
-     "id": "q-06",
-     "type": "single",
-     "difficulty": "easy",
-     "stem": "Dans quel établissement Marie Curie est-elle hospitalisée à la fin de sa vie ?",
-     "options": [
-      "Le siège de l'Académie des sciences, à Paris",
-      "Le sanatorium de Sancellemoz, à Passy",
-      "Une mine d'uranium en Bohême",
-      "Un laboratoire de recherche en Pologne"
-     ],
-     "correct_indices": [
-      1
-     ],
-     "explanation": "Le passage indique que Marie Curie, atteinte d'une leucémie radio-induite, se rend au sanatorium de Sancellemoz à Passy pour y être hospitalisée. Les autres lieux sont liés à d'autres moments de sa carrière : son voyage en Pologne pour trouver un sujet de recherche, l'approvisionnement en minerai de Bohême, et les présentations de ses travaux à l'Académie des sciences.",
-     "citations": [
-      {
-       "passage_id": "p-0030",
-       "page": null,
-       "char_start": 23287,
-       "char_end": 23441,
-       "quote": "Atteinte d'une leucémie radio-induite ayant déclenché une anémie aplasique, elle se rend le au sanatorium de Sancellemoz à Passy pour y être hospitalisée.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-07",
+     "id": "q-04",
      "type": "single",
      "difficulty": "medium",
      "stem": "Que peut-on conclure de la comparaison des demi-vies biologiques du radium dans le corps entier et dans les os ?",
@@ -265,30 +155,30 @@
      ]
     },
     {
-     "id": "q-08",
+     "id": "q-05",
      "type": "single",
-     "difficulty": "medium",
-     "stem": "Un timbre-poste français paru en 1998 célèbre le centenaire d'une découverte de Marie Curie. En quelle année cette découverte a-t-elle été faite ?",
+     "difficulty": "easy",
+     "stem": "Dans quel établissement Marie Curie est-elle hospitalisée à la fin de sa vie ?",
      "options": [
-      "1938",
-      "1867",
-      "1948",
-      "1898"
+      "Le siège de l'Académie des sciences, à Paris",
+      "Le sanatorium de Sancellemoz, à Passy",
+      "Une mine d'uranium en Bohême",
+      "Un laboratoire de recherche en Pologne"
      ],
      "correct_indices": [
-      3
+      1
      ],
-     "explanation": "Un centenaire se compte à partir de l'événement : si le timbre de 1998 marque cent ans après la découverte, celle-ci remonte à 1898, année de la découverte du radium par Pierre et Marie Curie. 1867 est l'année de naissance de Marie Curie, 1938 correspond aux 40 ans de la découverte, et 1948 ne correspond à aucun événement mentionné.",
+     "explanation": "Le passage indique que Marie Curie, atteinte d'une leucémie radio-induite, se rend au sanatorium de Sancellemoz à Passy pour y être hospitalisée. Les autres lieux sont liés à d'autres moments de sa carrière : son voyage en Pologne pour trouver un sujet de recherche, l'approvisionnement en minerai de Bohême, et les présentations de ses travaux à l'Académie des sciences.",
      "citations": [
       {
-       "passage_id": "p-0053",
+       "passage_id": "p-0030",
        "page": null,
-       "char_start": 36202,
-       "char_end": 36318,
-       "quote": "Un timbre-poste a été émis en 1998 (catalogue Yvert-Tellier no 3210), pour le centenaire de la découverte du radium.",
+       "char_start": 23287,
+       "char_end": 23441,
+       "quote": "Atteinte d'une leucémie radio-induite ayant déclenché une anémie aplasique, elle se rend le au sanatorium de Sancellemoz à Passy pour y être hospitalisée.",
        "origin": "text_layer",
        "supports_options": [
-        3
+        1
        ],
        "url": "https://fr.wikipedia.org/wiki/Marie_Curie",
        "timestamp": null,
@@ -297,7 +187,7 @@
      ]
     },
     {
-     "id": "q-09",
+     "id": "q-06",
      "type": "single",
      "difficulty": "easy",
      "stem": "Dans quelle ville le Mémorial de la radiologie, qui rend hommage aux pionniers et aux victimes de la radioactivité, a-t-il été érigé à l'origine ?",
@@ -329,7 +219,7 @@
      ]
     },
     {
-     "id": "q-10",
+     "id": "q-07",
      "type": "single",
      "difficulty": "medium",
      "stem": "Quels deux organismes décernent conjointement le grand prix franco-polonais qui porte le nom de Marie Sklodowska Curie et Pierre Curie ?",
@@ -363,16 +253,16 @@
    ]
   },
   "report": {
-   "requested": 10,
-   "delivered": 10,
+   "requested": 7,
+   "delivered": 7,
    "by_type": {
-    "single": 10,
+    "single": 7,
     "multiple": 0
    },
    "by_difficulty": {
-    "easy": 3,
-    "medium": 5,
-    "hard": 2
+    "easy": 2,
+    "medium": 4,
+    "hard": 1
    },
    "attempts": 12,
    "regenerations": 2,
@@ -442,5 +332,34 @@
    "request_id": "demo-marie-curie",
    "trace_id": "01a25cca-2e89-70f3-bf52-779288224a4c"
   }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-01",
+   "q-02": "q-03",
+   "q-03": "q-02",
+   "q-04": "q-07",
+   "q-05": "q-06",
+   "q-06": "q-09",
+   "q-07": "q-10"
+  },
+  "removed": [
+   {
+    "id": "q-04",
+    "reason": "guessable from the options or the stem alone (polonium, named after Poland)"
+   },
+   {
+    "id": "q-05",
+    "reason": "guessable from the options or the stem alone (the only flattering, longest option)"
+   },
+   {
+    "id": "q-08",
+    "reason": "guessable from the options or the stem alone (a 1998 centenary gives 1898)"
+   }
+  ],
+  "edited": []
  }
 }

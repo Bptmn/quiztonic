@@ -8,6 +8,10 @@ QuizTonic read before the file is written. About $0.02 a quiz; untraced.
     uv run --env-file .env python scripts/make_demo_quizzes.py [slug ...]
 
 With slugs, only those quizzes are (re)generated; the others stay as they are.
+
+The committed quizzes are then curated by hand (docs/deployment.md#a-demo-instance): weak questions
+removed, the best first, each file's ``curation`` entry saying what changed and why. A regenerated
+quiz starts uncurated, so curate it again before committing it.
 """
 
 import asyncio
@@ -33,18 +37,20 @@ from quiztonic.wiring import open_wiring
 
 OUT = Path(__file__).resolve().parents[1] / "src/quiztonic/api/demo_quizzes"
 
-# slug, language, article title on its Wikipedia, the title the demo lists it under
+# slug, language, article title on its Wikipedia, the title the demo lists it under; in the
+# order the demo lists them (the file of the n-th is ``NN-slug.json``, and the demo lists files in
+# name order), English and French alternating, the strongest quiz first.
 ARTICLES: list[tuple[str, str, str, str]] = [
-    ("systeme-solaire", "fr", "Système solaire", "Le Système solaire"),
-    ("revolution-francaise", "fr", "Révolution française", "La Révolution française"),
+    ("apollo-11", "en", "Apollo 11", "Apollo 11"),
     ("photosynthese", "fr", "Photosynthèse", "La photosynthèse"),
-    ("marie-curie", "fr", "Marie Curie", "Marie Curie"),
+    ("great-barrier-reef", "en", "Great Barrier Reef", "The Great Barrier Reef"),
+    ("systeme-solaire", "fr", "Système solaire", "Le Système solaire"),
+    ("ada-lovelace", "en", "Ada Lovelace", "Ada Lovelace"),
     ("tour-eiffel", "fr", "Tour Eiffel", "La tour Eiffel"),
     ("honey-bee", "en", "Honey bee", "Honey bees"),
-    ("apollo-11", "en", "Apollo 11", "Apollo 11"),
-    ("great-barrier-reef", "en", "Great Barrier Reef", "The Great Barrier Reef"),
-    ("ada-lovelace", "en", "Ada Lovelace", "Ada Lovelace"),
+    ("revolution-francaise", "fr", "Révolution française", "La Révolution française"),
     ("volcano", "en", "Volcano", "Volcanoes"),
+    ("marie-curie", "fr", "Marie Curie", "Marie Curie"),
 ]
 
 
@@ -126,7 +132,7 @@ async def main(selected: set[str]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     total = 0.0
     async with open_wiring(settings) as wiring, httpx.AsyncClient(timeout=20) as client:
-        for slug, language, article, title in ARTICLES:
+        for position, (slug, language, article, title) in enumerate(ARTICLES, start=1):
             if selected and slug not in selected:
                 continue
             url = page_url(language, article)
@@ -168,7 +174,9 @@ async def main(selected: set[str]) -> None:
                 },
                 "result": result.model_dump(mode="json"),
             }
-            path = OUT / f"{slug}.json"
+            for stale in OUT.glob(f"[0-9][0-9]-{slug}.json"):
+                stale.unlink()  # its place in ARTICLES may have changed
+            path = OUT / f"{position:02d}-{slug}.json"
             path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", "utf-8")
             print(
                 f"{slug}: {len(result.quiz.questions)} questions, levels {levels}, "

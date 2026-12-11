@@ -15,38 +15,6 @@
     {
      "id": "q-01",
      "type": "single",
-     "difficulty": "easy",
-     "stem": "En quelle année la tour Eiffel a-t-elle perdu le titre de « plus haute structure du monde » au profit du Chrysler Building à New York ?",
-     "options": [
-      "1991",
-      "1930",
-      "1889",
-      "1957"
-     ],
-     "correct_indices": [
-      1
-     ],
-     "explanation": "Le texte indique que la tour Eiffel a porté le titre de « plus haute structure du monde » jusqu'à la construction du Chrysler Building à New York, en 1930.",
-     "citations": [
-      {
-       "passage_id": "p-0006",
-       "page": null,
-       "char_start": 3930,
-       "char_end": 4074,
-       "quote": "Sa hauteur lui a permis de porter le titre de « plus haute structure du monde » jusqu'à la construction en 1930 du Chrysler Building à New York.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-02",
-     "type": "single",
      "difficulty": "hard",
      "stem": "Un client ayant réservé une table au restaurant du deuxième étage arrive au pied de la tour par le pilier nord. Quelle solution lui permet de rejoindre ce restaurant ?",
      "options": [
@@ -91,163 +59,7 @@
      ]
     },
     {
-     "id": "q-03",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Un architecte projette une tour de 300 mètres bâtie uniquement en maçonnerie massive. Que permet de conclure l'exemple de l'obélisque de Washington sur la faisabilité de ce projet ?",
-     "options": [
-      "Le problème vient du financement, car la résistance de la pierre n'est pas en cause dans ce type de projet",
-      "La pierre impose une hauteur maximale que la tour ne peut pas dépasser, ce que l'obélisque de Washington illustre",
-      "La pierre convient à cette hauteur, puisque l'obélisque de Washington a atteint la hauteur initialement prévue",
-      "Le fer serait moins adapté, car il ne permet pas d'atteindre la hauteur d'environ 300 mètres visée"
-     ],
-     "correct_indices": [
-      1
-     ],
-     "explanation": "La pierre ne permet pas de dépasser une certaine hauteur, et l'obélisque de Washington le prouve : prévu à 180 mètres, il n'en mesure que 169. Les autres options contredisent le texte, qui fait de la résistance des matériaux le problème majeur et présente le fer comme la technique qui permet de dépasser cette limite.",
-     "citations": [
-      {
-       "passage_id": "p-0029",
-       "page": null,
-       "char_start": 18124,
-       "char_end": 18235,
-       "quote": "En effet, la pierre ne permet pas de dépasser une certaine hauteur. L'obélisque de Washington en est la preuve.",
-       "origin": "text_layer",
-       "supports_options": [
-        1
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-04",
-     "type": "single",
-     "difficulty": "hard",
-     "stem": "Quel est le rapport approximatif entre le coût final de la tour Eiffel et le devis initial présenté à la Société des ingénieurs civils en 1885 ?",
-     "options": [
-      "environ 2,5 fois ce devis",
-      "environ 1,5 fois ce devis",
-      "environ 4 fois ce devis",
-      "environ 2 fois ce devis"
-     ],
-     "correct_indices": [
-      0
-     ],
-     "explanation": "Le devis initial présenté en 1885 était de 3 155 000 francs, et la tour a finalement coûté 7 799 401,31 francs. Le rapport est donc d'environ 2,5 (7,8 millions divisés par 3,155 millions), soit plus du double sans atteindre le triple. L'écart d'environ 1,5 million de francs entre le coût final et le coût prévu ne représente pas un rapport entre ces deux montants.",
-     "citations": [
-      {
-       "passage_id": "p-0047",
-       "page": null,
-       "char_start": 31249,
-       "char_end": 31344,
-       "quote": "La tour Eiffel a coûté 7 799 401,31 francs soit environ 1,5 million de francs de plus que prévu",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0033",
-       "page": null,
-       "char_start": 21967,
-       "char_end": 22132,
-       "quote": "En 1885, le projet est présenté à la Société des ingénieurs civils, pour un devis initial total de 3 155 000 francs incluant fondations, ascenseurs et leurs moteurs.",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-05",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Environ quelle part de la consommation électrique annuelle de la tour Eiffel les deux éoliennes installées au deuxième étage peuvent-elles couvrir ?",
-     "options": [
-      "Environ 0,15 % de la consommation annuelle de la tour",
-      "Environ 1,5 % de la consommation annuelle de la tour",
-      "Environ 0,015 % de la consommation annuelle de la tour",
-      "Environ 15 % de la consommation annuelle de la tour"
-     ],
-     "correct_indices": [
-      0
-     ],
-     "explanation": "Les deux éoliennes produisent 10 MWh par an, soit 0,01 GWh, alors que la tour consomme 6,7 GWh par an. Le rapport 0,01 / 6,7 correspond à environ 0,15 % de la consommation annuelle.",
-     "citations": [
-      {
-       "passage_id": "p-0057",
-       "page": null,
-       "char_start": 38979,
-       "char_end": 39084,
-       "quote": "En , le deuxième étage de la tour Eiffel est équipé de deux éoliennes capables de produire 10 MWh par an.",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      },
-      {
-       "passage_id": "p-0057",
-       "page": null,
-       "char_start": 39085,
-       "char_end": 39166,
-       "quote": "En comparaison, la consommation électrique annuelle de la tour s'élève à 6,7 GWh.",
-       "origin": "text_layer",
-       "supports_options": [
-        0
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-06",
-     "type": "single",
-     "difficulty": "medium",
-     "stem": "Qu'est-ce qui a le plus probablement conduit Sully Prudhomme, signataire de la protestation des artistes contre la tour, à prononcer deux ans plus tard un discours favorable à la tour Eiffel ?",
-     "options": [
-      "La réponse ironique du ministre Lockroy à la protestation des artistes, transmise à Alphand",
-      "Les vers de François Coppée, qui ont transformé ses critiques en hommage à la tour",
-      "La popularité croissante de la tour auprès du grand public, qui a dissipé les critiques",
-      "La parution de textes pamphlétaires dans la presse tout au long de l'année 1886, avant le début des travaux"
-     ],
-     "correct_indices": [
-      2
-     ],
-     "explanation": "Le texte indique que la tour a attiré les foules après son inauguration, ce qui a peu à peu fait taire les réticences ; deux ans après avoir signé la protestation, Sully Prudhomme a prononcé un discours favorable. Les autres réponses concernent d'autres épisodes ou contredisent le texte, notamment les poèmes de Coppée, qui critiquaient la tour.",
-     "citations": [
-      {
-       "passage_id": "p-0065",
-       "page": null,
-       "char_start": 45142,
-       "char_end": 45372,
-       "quote": "La tour Eiffel a attiré les foules après son inauguration, faisant, petit à petit, taire les réticences. Ainsi, deux ans après avoir signé la « protestation des artistes », Sully Prudhomme prononce un discours favorable à la tour.",
-       "origin": "text_layer",
-       "supports_options": [
-        2
-       ],
-       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
-       "timestamp": null,
-       "chapter": null
-      }
-     ]
-    },
-    {
-     "id": "q-07",
+     "id": "q-02",
      "type": "single",
      "difficulty": "medium",
      "stem": "Au total, pendant combien d'années la tour Eiffel a-t-elle été fermée au public entre 1901 et 1945 ?",
@@ -293,41 +105,73 @@
      ]
     },
     {
-     "id": "q-08",
+     "id": "q-03",
      "type": "single",
      "difficulty": "medium",
-     "stem": "Pourquoi les travaux de rénovation lancés en 2018 sur la tour Eiffel, d'un montant de 60 millions d'euros, ont-ils été qualifiés de « cache-misère » ?",
+     "stem": "Environ quelle part de la consommation électrique annuelle de la tour Eiffel les deux éoliennes installées au deuxième étage peuvent-elles couvrir ?",
      "options": [
-      "Parce qu'ils ont été conduits sans aucun audit technique préalable de la structure de la tour",
-      "Parce qu'ils masquaient les défauts structurels relevés par des audits, sans traiter le fond du problème",
-      "Parce qu'ils visaient surtout à attirer davantage de visiteurs vers le premier étage",
-      "Parce qu'ils remplaçaient l'ascenseur du pilier ouest, dont la rénovation avait coûté 36 millions d'euros"
+      "Environ 0,15 % de la consommation annuelle de la tour",
+      "Environ 1,5 % de la consommation annuelle de la tour",
+      "Environ 0,015 % de la consommation annuelle de la tour",
+      "Environ 15 % de la consommation annuelle de la tour"
      ],
      "correct_indices": [
-      1
+      0
      ],
-     "explanation": "Le magazine Marianne qualifie ces travaux de « cache-misère » parce que plusieurs rapports d'audit dénoncent une structure vieillissante, des craquelures, de la rouille et de nombreux défauts. Les travaux ne règlent donc pas les problèmes de fond, ce qui justifie l'expression.",
+     "explanation": "Les deux éoliennes produisent 10 MWh par an, soit 0,01 GWh, alors que la tour consomme 6,7 GWh par an. Le rapport 0,01 / 6,7 correspond à environ 0,15 % de la consommation annuelle.",
      "citations": [
       {
-       "passage_id": "p-0088",
+       "passage_id": "p-0057",
        "page": null,
-       "char_start": 63509,
-       "char_end": 63715,
-       "quote": "En vue des Jeux Olympiques de 2024, la tour Eiffel bénéficie d'autres rénovations lancées en 2018, d'un montant de 60 millions d'euros, que le magazine *Marianne* désigne comme des travaux « cache-misère ».",
+       "char_start": 38979,
+       "char_end": 39084,
+       "quote": "En , le deuxième étage de la tour Eiffel est équipé de deux éoliennes capables de produire 10 MWh par an.",
        "origin": "text_layer",
        "supports_options": [
-        1
+        0
        ],
        "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
        "timestamp": null,
        "chapter": null
       },
       {
-       "passage_id": "p-0088",
+       "passage_id": "p-0057",
        "page": null,
-       "char_start": 63716,
-       "char_end": 64171,
-       "quote": "En effet, différents rapports d'audit établis les dernières années dénoncent une « structure métallique vieillissante » (société Dekra), des « phénomènes de craquelage et d'enrouillement » ne permettant pas de « prévoir une nouvelle application de couche de peinture » (société Expiris) et il est recensé en outre « 884 défauts » dont un grand nombre concernent une « modification de la structure qui met en cause sa durabilité » (société SLH Ingénierie).",
+       "char_start": 39085,
+       "char_end": 39166,
+       "quote": "En comparaison, la consommation électrique annuelle de la tour s'élève à 6,7 GWh.",
+       "origin": "text_layer",
+       "supports_options": [
+        0
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-04",
+     "type": "single",
+     "difficulty": "easy",
+     "stem": "En quelle année la tour Eiffel a-t-elle perdu le titre de « plus haute structure du monde » au profit du Chrysler Building à New York ?",
+     "options": [
+      "1991",
+      "1930",
+      "1889",
+      "1957"
+     ],
+     "correct_indices": [
+      1
+     ],
+     "explanation": "Le texte indique que la tour Eiffel a porté le titre de « plus haute structure du monde » jusqu'à la construction du Chrysler Building à New York, en 1930.",
+     "citations": [
+      {
+       "passage_id": "p-0006",
+       "page": null,
+       "char_start": 3930,
+       "char_end": 4074,
+       "quote": "Sa hauteur lui a permis de porter le titre de « plus haute structure du monde » jusqu'à la construction en 1930 du Chrysler Building à New York.",
        "origin": "text_layer",
        "supports_options": [
         1
@@ -339,7 +183,39 @@
      ]
     },
     {
-     "id": "q-09",
+     "id": "q-05",
+     "type": "single",
+     "difficulty": "medium",
+     "stem": "Qu'est-ce qui a le plus probablement conduit Sully Prudhomme, signataire de la protestation des artistes contre la tour, à prononcer deux ans plus tard un discours favorable à la tour Eiffel ?",
+     "options": [
+      "La réponse ironique du ministre Lockroy à la protestation des artistes, transmise à Alphand",
+      "Les vers de François Coppée, qui ont transformé ses critiques en hommage à la tour",
+      "La popularité croissante de la tour auprès du grand public, qui a dissipé les critiques",
+      "La parution de textes pamphlétaires dans la presse tout au long de l'année 1886, avant le début des travaux"
+     ],
+     "correct_indices": [
+      2
+     ],
+     "explanation": "Le texte indique que la tour a attiré les foules après son inauguration, ce qui a peu à peu fait taire les réticences ; deux ans après avoir signé la protestation, Sully Prudhomme a prononcé un discours favorable. Les autres réponses concernent d'autres épisodes ou contredisent le texte, notamment les poèmes de Coppée, qui critiquaient la tour.",
+     "citations": [
+      {
+       "passage_id": "p-0065",
+       "page": null,
+       "char_start": 45142,
+       "char_end": 45372,
+       "quote": "La tour Eiffel a attiré les foules après son inauguration, faisant, petit à petit, taire les réticences. Ainsi, deux ans après avoir signé la « protestation des artistes », Sully Prudhomme prononce un discours favorable à la tour.",
+       "origin": "text_layer",
+       "supports_options": [
+        2
+       ],
+       "url": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+       "timestamp": null,
+       "chapter": null
+      }
+     ]
+    },
+    {
+     "id": "q-06",
      "type": "single",
      "difficulty": "easy",
      "stem": "En quelle année André Citroën a-t-il fait installer une publicité lumineuse sur la tour Eiffel ?",
@@ -371,7 +247,7 @@
      ]
     },
     {
-     "id": "q-10",
+     "id": "q-07",
      "type": "single",
      "difficulty": "easy",
      "stem": "Combien de tuyaux de fonte permettent d'écouler l'électricité lorsque la tour Eiffel est frappée par la foudre ?",
@@ -405,16 +281,16 @@
    ]
   },
   "report": {
-   "requested": 10,
-   "delivered": 10,
+   "requested": 7,
+   "delivered": 7,
    "by_type": {
-    "single": 10,
+    "single": 7,
     "multiple": 0
    },
    "by_difficulty": {
     "easy": 3,
-    "medium": 5,
-    "hard": 2
+    "medium": 3,
+    "hard": 1
    },
    "attempts": 12,
    "regenerations": 2,
@@ -483,5 +359,34 @@
    "request_id": "demo-tour-eiffel",
    "trace_id": "01a25cd3-85fd-7113-ba8c-026ed01afd07"
   }
+ },
+ "curation": {
+  "date": "2026-12-11",
+  "note": "Hand-picked for the demo after generation: weak questions removed, the best ones first, a few light edits. The report counts only the kept questions (requested and delivered); requested_at_generation is the original count. Ids are renumbered in the new order; generated_as gives each question's id in the generated quiz. Coverage, cost and time describe the generation.",
+  "requested_at_generation": 10,
+  "generated_as": {
+   "q-01": "q-02",
+   "q-02": "q-07",
+   "q-03": "q-05",
+   "q-04": "q-01",
+   "q-05": "q-06",
+   "q-06": "q-09",
+   "q-07": "q-10"
+  },
+  "removed": [
+   {
+    "id": "q-03",
+    "reason": "guessable from the options or the stem alone (the right option restates the Washington obelisk example)"
+   },
+   {
+    "id": "q-04",
+    "reason": "the article's own figures disagree (7.8 M francs is not 1.5 M above 3.155 M), so the ratio is not a sound fact"
+   },
+   {
+    "id": "q-08",
+    "reason": "guessable from the options or the stem alone (the right option defines 'cache-misère')"
+   }
+  ],
+  "edited": []
  }
 }
