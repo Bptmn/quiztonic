@@ -20,6 +20,7 @@ evals/datasets/bench-v*/downloads
 # Claude Code: local launch settings, personal settings and worktrees (never shared).
 .claude/launch.json
 .claude/settings.local.json
+CLAUDE.local.md
 .claude/worktrees/
 # The quiz memory of start.sh and make run (C-66): quizzes and scores, never versioned.
 /data/
