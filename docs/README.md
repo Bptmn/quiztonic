@@ -43,11 +43,11 @@ At its core it is an API: a client (a learning platform, a script, the bundled w
 
 ### A quiz in numbers
 
-Orders of magnitude from the quality bench, 2026-12-07; each figure is kept with its conditions in [status.md](status.md):
+Orders of magnitude from the quality bench, 2026-12-07; each figure is kept with its conditions in [status.md](status.md), and [EVALUATION.md](../EVALUATION.md) explains why two runs give different timings:
 
 - **Cost:** about $0.002 a question, $0.02 for 10, plus about $0.0015 per page read by OCR.
-- **Time:** tens of seconds; the slowest quiz of a bench run takes 81 s on average (target: 90 s; every request stops at 120 s).
-- **Delivery:** 544 questions out of 545 asked.
+- **Time:** tens of seconds, 43 s on average on the bench; the slowest quizzes (95th percentile) take 59 to 95 s depending on the run (target: 90 s; every request stops at 120 s).
+- **Delivery:** all 182 questions asked in the latest run of the default settings; 544 out of 545 over the three runs of the reference.
 - **Weak spots:** hard questions rarely need real multi-step reasoning (8 %); easy ones are often guessable (8 in 10).
 
 ## A request's journey
@@ -171,7 +171,7 @@ flowchart LR
 - **Reading bench:** how files are read, with no model, free and offline.
 - **Cheapest first:** replay stored questions when only checking changes; run `smoke`, then `dev`, when generation changes.
 
-→ Reference: [the quality bench, explained](quality-bench.md) · [bench datasheet](../evals/datasets/bench-v1/README.md)
+→ For a visitor: [the evaluation in two minutes](../EVALUATION.md) · Reference: [the quality bench, explained](quality-bench.md) · [bench datasheet](../evals/datasets/bench-v1/README.md)
 
 ## Reading a result
 

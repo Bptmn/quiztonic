@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 288" width="800" height="288" role="img" aria-label="Questions passing every check and document coverage, QuizTonic against four plain models">
+<style>text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;fill:#14213D}.heading{font-size:16px;font-weight:700}.title{font-size:13px;font-weight:600}.label,.value{font-size:13px}.strong{font-weight:700}.note{font-size:11px;fill:#3D4A63}.track{fill:#E6ECE8}.qt{fill:#1F7A4D}.other{fill:#8A94A6}@media (prefers-color-scheme: dark){text{fill:#E6EDF3}.note{fill:#9DA7B3}.track{fill:#21262D}.qt{fill:#3FB27F}.other{fill:#6E7681}}</style>
+<g transform="translate(10,0)">
+<text class="heading" x="0" y="22">QuizTonic against one call to a plain model, same 16 documents, 182 questions asked</text>
+<text class="title" x="0" y="56">Questions passing every check (of 182)</text>
+<text class="label strong" x="160" y="93" text-anchor="end">QuizTonic</text>
+<rect class="track" x="170" y="82" width="170" height="16" rx="4"/>
+<rect class="qt" x="170" y="82" width="170.0" height="16" rx="4"/>
+<text class="value strong" x="348" y="94">182</text>
+<text class="label" x="160" y="127" text-anchor="end">Opus 5.5 alone</text>
+<rect class="track" x="170" y="116" width="170" height="16" rx="4"/>
+<rect class="other" x="170" y="116" width="149.5" height="16" rx="4"/>
+<text class="value" x="348" y="128">160</text>
+<text class="label" x="160" y="161" text-anchor="end">Haiku 5.5 alone</text>
+<rect class="track" x="170" y="150" width="170" height="16" rx="4"/>
+<rect class="other" x="170" y="150" width="109.3" height="16" rx="4"/>
+<text class="value" x="348" y="162">117</text>
+<text class="label" x="160" y="195" text-anchor="end">GPT-6 Luna alone</text>
+<rect class="track" x="170" y="184" width="170" height="16" rx="4"/>
+<rect class="other" x="170" y="184" width="154.1" height="16" rx="4"/>
+<text class="value" x="348" y="196">165</text>
+<text class="label" x="160" y="229" text-anchor="end">Gemini 3.8 Flash alone</text>
+<rect class="track" x="170" y="218" width="170" height="16" rx="4"/>
+<rect class="other" x="170" y="218" width="146.6" height="16" rx="4"/>
+<text class="value" x="348" y="230">157</text>
+<text class="title" x="400" y="56">Share of the document covered</text>
+<text class="label strong" x="560" y="93" text-anchor="end">QuizTonic</text>
+<rect class="track" x="570" y="82" width="170" height="16" rx="4"/>
+<rect class="qt" x="570" y="82" width="159.8" height="16" rx="4"/>
+<text class="value strong" x="748" y="94">94 %</text>
+<text class="label" x="560" y="127" text-anchor="end">Opus 5.5 alone</text>
+<rect class="track" x="570" y="116" width="170" height="16" rx="4"/>
+<rect class="other" x="570" y="116" width="145.7" height="16" rx="4"/>
+<text class="value" x="748" y="128">86 %</text>
+<text class="label" x="560" y="161" text-anchor="end">Haiku 5.5 alone</text>
+<rect class="track" x="570" y="150" width="170" height="16" rx="4"/>
+<rect class="other" x="570" y="150" width="131.1" height="16" rx="4"/>
+<text class="value" x="748" y="162">77 %</text>
+<text class="label" x="560" y="195" text-anchor="end">GPT-6 Luna alone</text>
+<rect class="track" x="570" y="184" width="170" height="16" rx="4"/>
+<rect class="other" x="570" y="184" width="135.2" height="16" rx="4"/>
+<text class="value" x="748" y="196">80 %</text>
+<text class="label" x="560" y="229" text-anchor="end">Gemini 3.8 Flash alone</text>
+<rect class="track" x="570" y="218" width="170" height="16" rx="4"/>
+<rect class="other" x="570" y="218" width="129.2" height="16" rx="4"/>
+<text class="value" x="748" y="230">76 %</text>
+<text class="note" x="0" y="280">One run per system, December 2026; gaps under about 6 points are noise. Source: evals/results/bench-v1/PLAIN_LLM.md</text>
+</g>
+</svg>
