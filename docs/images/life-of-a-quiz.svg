@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">The life of a quiz</title>
+  <desc id="desc">A LangGraph workflow. The document is read, its passages indexed, and a plan splits it into one zone per question. Each question is then solved in parallel: generate, precheck in code, verify with a model of another family, blind check, accept or rewrite with the reasons of the refusal. Failed questions are replaced, and the quiz is assembled with its report.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#14213D"/>
+    </marker>
+    <marker id="arrow-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#D5DCEA"/>
+    </marker>
+    <marker id="arrow-marker" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFE066"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="418" rx="22" fill="#EDF4EE" stroke="#14213D" stroke-width="2"/>
+
+  <!-- Row 1: read, index, plan -->
+  <g stroke="#14213D" stroke-width="2">
+    <rect x="22" y="44" width="112" height="76" rx="14" fill="#FFF6C7" stroke-dasharray="6 4"/>
+    <rect x="162" y="44" width="128" height="76" rx="14" fill="#fff"/>
+    <rect x="318" y="44" width="128" height="76" rx="14" fill="#fff"/>
+    <rect x="474" y="44" width="136" height="76" rx="14" fill="#fff"/>
+  </g>
+  <g fill="#14213D" text-anchor="middle">
+    <text x="78" y="78" font-size="17" font-weight="800">Document</text>
+    <text x="78" y="99" font-size="12.5" fill="#3D4A63">PDF, book, web…</text>
+    <text x="226" y="76" font-size="17" font-weight="800">1 · Read</text>
+    <text x="226" y="96" font-size="12.5" fill="#3D4A63">text, OCR,</text>
+    <text x="226" y="111" font-size="12.5" fill="#3D4A63">located passages</text>
+    <text x="382" y="76" font-size="17" font-weight="800">2 · Index</text>
+    <text x="382" y="96" font-size="12.5" fill="#3D4A63">in memory,</text>
+    <text x="382" y="111" font-size="12.5" fill="#3D4A63">this quiz only</text>
+    <text x="542" y="76" font-size="17" font-weight="800">3 · Plan</text>
+    <text x="542" y="96" font-size="12.5" fill="#3D4A63">one zone per</text>
+    <text x="542" y="111" font-size="12.5" fill="#3D4A63">question, seeded</text>
+  </g>
+  <g stroke="#14213D" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M134 82 H158"/>
+    <path d="M290 82 H314"/>
+    <path d="M446 82 H470"/>
+    <path d="M610 82 H646"/>
+  </g>
+
+  <!-- Middle caption -->
+  <g fill="#3D4A63" font-size="14.5">
+    <text x="22" y="178" font-size="16" font-weight="800" fill="#14213D">A LangGraph workflow, not an agent</text>
+    <text x="22" y="202">The models never choose the steps, so each stage's</text>
+    <text x="22" y="222">cost and failure are known. Code checks every quote</text>
+    <text x="22" y="242">word for word; models give verdicts, code decides.</text>
+  </g>
+
+  <!-- 4: solve_slot, in parallel -->
+  <rect x="656" y="22" width="322" height="376" rx="18" fill="#14213D" stroke="#14213D" stroke-width="2"/>
+  <text x="676" y="54" font-size="17" font-weight="800" fill="#fff">4 · Solve each question</text>
+  <text x="676" y="74" font-size="13" fill="#FFE066" font-family="ui-monospace, Menlo, Consolas, monospace">solve_slot × N, in parallel</text>
+  <g stroke="#14213D" stroke-width="2">
+    <rect x="676" y="92" width="252" height="48" rx="12" fill="#FFE066"/>
+    <rect x="676" y="152" width="252" height="48" rx="12" fill="#fff"/>
+    <rect x="676" y="212" width="252" height="48" rx="12" fill="#fff"/>
+    <rect x="676" y="272" width="252" height="48" rx="12" fill="#fff"/>
+    <rect x="676" y="332" width="252" height="48" rx="12" fill="#D7F0DF"/>
+  </g>
+  <g fill="#14213D" font-size="14">
+    <text x="692" y="121"><tspan font-weight="800">Write</tspan> a question and its quotes</text>
+    <text x="692" y="181"><tspan font-weight="800">Precheck in code</tspan>: exact quotes</text>
+    <text x="692" y="241"><tspan font-weight="800">Verify</tspan>: a model of another family</text>
+    <text x="692" y="301"><tspan font-weight="800">Blind check</tspan>: options left in doubt</text>
+    <text x="692" y="361"><tspan font-weight="800">Accept</tspan>, unless a duplicate</text>
+  </g>
+  <g stroke="#D5DCEA" stroke-width="2" fill="none" marker-end="url(#arrow-light)">
+    <path d="M802 140 V150"/>
+    <path d="M802 200 V210"/>
+    <path d="M802 260 V270"/>
+    <path d="M802 320 V330"/>
+  </g>
+  <path d="M928 356 H934 Q944 356 944 346 V126 Q944 116 934 116 H932" stroke="#FFE066" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow-marker)"/>
+  <text x="969" y="236" font-size="12" fill="#FFE066" text-anchor="middle" transform="rotate(-90 969 236)">refused: rewrite with the reasons</text>
+
+  <!-- Row 2, right to left: replace, assemble, quiz -->
+  <g stroke="#14213D" stroke-width="2">
+    <rect x="474" y="292" width="136" height="76" rx="14" fill="#fff"/>
+    <rect x="318" y="292" width="128" height="76" rx="14" fill="#fff"/>
+    <rect x="22" y="292" width="268" height="76" rx="14" fill="#D7F0DF"/>
+  </g>
+  <g fill="#14213D" text-anchor="middle">
+    <text x="542" y="324" font-size="17" font-weight="800">5 · Replace</text>
+    <text x="542" y="344" font-size="12.5" fill="#3D4A63">failed questions,</text>
+    <text x="542" y="359" font-size="12.5" fill="#3D4A63">within a budget</text>
+    <text x="382" y="324" font-size="17" font-weight="800">6 · Assemble</text>
+    <text x="382" y="344" font-size="12.5" fill="#3D4A63">one report:</text>
+    <text x="382" y="359" font-size="12.5" fill="#3D4A63">cost, coverage</text>
+    <text x="156" y="326" font-size="17" font-weight="800">The quiz</text>
+    <text x="156" y="348" font-size="12.5" fill="#3D4A63">every answer quoted and checked</text>
+  </g>
+  <g stroke="#14213D" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M656 330 H614"/>
+    <path d="M474 330 H450"/>
+    <path d="M318 330 H294"/>
+  </g>
+</svg>

@@ -12,7 +12,7 @@ A FastAPI + LangGraph service that turns a PDF, an office file, a book, subtitle
 
 Try it without installing anything: the [live demo](https://demo.quiztonic.bvelabs.dev) holds ready-made quizzes to take, with nothing to sign up for.
 
-**[Live demo →](https://demo.quiztonic.bvelabs.dev)** · [Website](https://quiztonic.bvelabs.dev) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation)
+**[Live demo →](https://demo.quiztonic.bvelabs.dev)** · [Website](https://quiztonic.bvelabs.dev) · [Guide →](docs/README.md) · [Features](#-features) · [How it works](#-how-it-works) · [Architecture](#-architecture) · [Quality](#-how-quality-is-measured) · [Quick start](#-quick-start) · [Security](#-security) · [Documentation](#-documentation) · [Author](#-author)
 
 </div>
 
@@ -34,6 +34,8 @@ Unlike asking a chatbot for a quiz, QuizTonic proves each answer from the text, 
 ## 🧭 How it works
 
 A quiz is a [LangGraph](https://github.com/langchain-ai/langgraph) workflow. The models never choose the steps, so every stage's cost and failure mode are known:
+
+![The life of a quiz: read the document, index its passages, plan one zone per question, solve each question in parallel (write, precheck in code, verify with a model of another family, blind check, accept or rewrite), replace the failed ones, assemble the quiz and its report](docs/images/life-of-a-quiz.svg)
 
 1. **Read** (`ingestion/`): the text layer of each page, OCR by a vision model for pages without one, then sections and passages of 1,200 characters with absolute offsets.
 2. **Index** (`retrieval/`): an in-memory embeddings index of the passages, built for this request and thrown away after.
@@ -156,3 +158,11 @@ Start with the guide; the other pages are exhaustive on purpose, for the AI agen
 ## 📝 License
 
 Code: [MIT](LICENSE). Benchmark and corpus documents keep their own licences (CC0, CC BY, CC BY-SA for some data files, Licence Ouverte, public domain), with attribution in each dataset's `LICENSE.md`.
+
+## 👋 Author
+
+**Baptiste Veyrard**, freelance AI engineer: LLM agents and workflows, from the first prototype to production.
+
+I built QuizTonic with [Claude Code](https://claude.com/claude-code) used as a team of coding agents (hence the `claude/…` branches and [`AGENTS.md`](AGENTS.md)/`CLAUDE.md` at the root), framed by written rules, CI, about 2,000 offline tests and a frozen benchmark.
+
+Available for freelance LLM and automation projects: [contact me on LinkedIn](https://www.linkedin.com/in/baptiste-veyrard-6315a5a0/) · [GitHub](https://github.com/Bptmn)
