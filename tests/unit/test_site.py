@@ -9,23 +9,18 @@ PAGE = SITE / "index.html"
 API_FONTS = ROOT / "src" / "quiztonic" / "api" / "static" / "fonts"
 
 
-# The one script from another site: the GoatCounter visit counter (C-76).
+# The one script, from another site: the GoatCounter visit counter (C-76).
 COUNTER = (
-    '<script data-goatcounter="https://bvelabs.goatcounter.com/count" async'
+    '<script data-goatcounter="https://quiztonic.goatcounter.com/count" async'
     ' src="https://gc.zgo.at/count.js"></script>'
-)
-COUNTER_PATH = (
-    "<script>window.goatcounter = {path: function (p) { return location.host + p }}</script>"
 )
 
 
 def test_landing_page_loads_nothing_from_another_site() -> None:
     page = PAGE.read_text(encoding="utf-8")
-    # Only the visit counter's two scripts; no third-party stylesheet or font: links to GitHub
-    # are plain anchors.
+    # Only the visit counter; no third-party stylesheet or font: links to GitHub are plain anchors.
     assert page.count(COUNTER) == 1
-    assert page.count(COUNTER_PATH) == 1
-    assert page.count("<script") == 2
+    assert page.count("<script") == 1
     assert '<link rel="stylesheet"' not in page
     assert "fonts.googleapis.com" not in page
     for url in re.findall(r"url\(\"?([^\")]+)\"?\)", page):

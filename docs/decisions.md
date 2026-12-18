@@ -1842,10 +1842,9 @@ On a demo instance (C-72) the API refuses `POST /v1/quizzes/{id}/attempts` with 
 
 *Decided 2026-12-18.*
 
-`site/index.html` loads the GoatCounter script (`https://gc.zgo.at/count.js`), which counts page views on the maintainer's `bvelabs` account. It is the only script of the page and the only file it loads from another site (C-65); `tests/unit/test_site.py` checks that exact pair of tags.
+`site/index.html` loads the GoatCounter script (`https://gc.zgo.at/count.js`), which counts page views on the project's own `quiztonic` site of the maintainer's GoatCounter account. It is the only script of the page and the only file it loads from another site (C-65); `tests/unit/test_site.py` checks that exact tag.
 
 - **No cookie and no personal data:** GoatCounter keeps the page, the referring site, the browser size, the country and a visitor hash it forgets after a few hours; the page needs no consent banner.
-- **Pages are recorded with the host** (`quiztonic.bvelabs.dev/`), so other sites counted on the same account keep their own rows.
 - **The maintainer's own visits are left out** by opening the page once with `#toggle-goatcounter` in each browser.
 - **The web app counts nothing:** `/app` keeps its `'self'`-only Content-Security-Policy, and a self-hosted copy never reports to anyone.
 
