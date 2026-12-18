@@ -1646,7 +1646,7 @@ The project's landing page is one static HTML file, `site/index.html`, with its 
 
 - It presents the project and leads to the repository: features, the LangGraph workflow, the cost of a quiz, the comparison with a single model call, the architecture, the security.
 - It uses the test page's Carnet style (C-63): the same palette and the same font files, kept identical by `tests/unit/test_site.py`.
-- No script and nothing loaded from another site; the figures are those of the README and its reports.
+- Nothing loaded from another site except the visit counter (C-76); the figures are those of the README and its reports.
 - Links to it show a large preview image, `site/og.png` (Open Graph and X card tags), rendered from `scripts/og-image.html` by `scripts/render_og_image.sh` with a local headless Chrome.
 
 **Alternatives set aside:**
@@ -1837,3 +1837,20 @@ On a demo instance (C-72) the API refuses `POST /v1/quizzes/{id}/attempts` with 
 - Remove the numbers from the demo: "My quizzes" would lose the facts that sell the product (questions checked, cost per quiz).
 
 **Limits accepted:** a visitor's rounds do not follow them to another browser, and a private window keeps them until it closes (the results say so when the browser refuses storage).
+
+#### C-76 — The landing page counts its visits with GoatCounter
+
+*Decided 2026-12-18.*
+
+`site/index.html` loads the GoatCounter script (`https://gc.zgo.at/count.js`), which counts page views on the maintainer's `bvelabs` account. It is the only script of the page and the only file it loads from another site (C-65); `tests/unit/test_site.py` checks that exact pair of tags.
+
+- **No cookie and no personal data:** GoatCounter keeps the page, the referring site, the browser size, the country and a visitor hash it forgets after a few hours; the page needs no consent banner.
+- **Pages are recorded with the host** (`quiztonic.bvelabs.dev/`), so other sites counted on the same account keep their own rows.
+- **The maintainer's own visits are left out** by opening the page once with `#toggle-goatcounter` in each browser.
+- **The web app counts nothing:** `/app` keeps its `'self'`-only Content-Security-Policy, and a self-hosted copy never reports to anyone.
+
+**Alternatives set aside:**
+
+- Cloudflare Web Analytics: free and cookie-free too, but it cannot leave out the maintainer's own visits.
+- Umami on the maintainer's server: one more service to run and update for a static page.
+- Plausible: the same features, paid.
